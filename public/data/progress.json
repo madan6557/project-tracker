@@ -262,7 +262,7 @@
           "summary": "Sola terbangun di tabung Cosmic Tunnel (tekankan gerak garis lengkung & lingkaran tabung + passing particle cepat ala kartun/anime berlari). Di latar belakang, gelombang kosmik meregang hingga linear lalu...",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH01.webp",
           "stages": {
-            "blocking": "in_review"
+            "blocking": "review"
           }
         },
         {
@@ -1158,10 +1158,10 @@
         "updatedAt": "2026-11-27T16:34:23Z"
       },
       "SQ04-SH01": {
-        "status": "in_review",
+        "status": "review",
         "version": "v006",
         "note": "Blocking Sola, kilapan ledakan, Cosmic Tangle, Cosmic Explosion dan transisi tunnel siap direview pada frame 2211–2700.",
-        "updatedAt": "2026-11-29T12:17:12Z"
+        "updatedAt": "2026-11-29T12:27:48.512558+00:00"
       },
       "SQ04-SH02": {
         "status": "in_progress",
@@ -1484,5 +1484,5 @@
     "compositing": {},
     "delivery": {}
   },
-  "updatedAt": "2026-11-27T08:53:26.489468+00:00"
+  "updatedAt": "2026-11-29T12:27:48.512558+00:00"
 }
