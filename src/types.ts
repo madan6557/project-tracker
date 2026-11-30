@@ -1,5 +1,26 @@
 export type ProgressStatus = 'todo' | 'in_progress' | 'review' | 'done';
 
+export interface DriveConfig {
+  rootFolderId?: string;
+  apiKey?: string;
+  oauthClientId?: string;
+  stageFolders?: Record<string, string>;
+}
+
+export interface DriveVideoRef {
+  fileId: string;
+  name?: string;
+  mimeType?: string;
+  durationSec?: number;
+  updatedAt?: string;
+}
+
+export interface MediaGroupEntry {
+  reelVideo?: DriveVideoRef;
+  note?: string;
+  updatedAt?: string;
+}
+
 export interface ProjectMeta {
   projectName: string;
   subtitle: string;
@@ -19,6 +40,7 @@ export interface StageDefinition {
   name: string;
   shortName: string;
   description: string;
+  deliverables?: string[];
   accentColor: string;
 }
 
@@ -51,6 +73,8 @@ export interface ProgressEntry {
   version?: string;
   note?: string;
   thumbnail?: string;
+  thumbDriveId?: string;
+  video?: DriveVideoRef;
   updatedAt?: string;
 }
 
@@ -61,11 +85,33 @@ export interface ResolvedThumbnail {
   refUrl?: string;
 }
 
+export interface PlaylistItem {
+  id: string;
+  label: string;
+  sublabel: string;
+  fileId: string;
+  posterUrl?: string;
+  sqId?: string;
+  shotId?: string;
+  durationSec?: number;
+  version?: string;
+}
+
+export interface PlaybackBundle {
+  title: string;
+  subtitle: string;
+  reel?: PlaylistItem;
+  playlist: PlaylistItem[];
+}
+
 export interface ProjectProgressDocument {
   schemaVersion: number;
   meta: ProjectMeta;
+  drive?: DriveConfig;
   stages: StageDefinition[];
   sequences: SequenceDefinition[];
+  stageMedia?: Record<string, MediaGroupEntry>;
+  sequenceMedia?: Record<string, Record<string, MediaGroupEntry>>;
   progress: Record<string, Record<string, ProgressEntry>>;
 }
 

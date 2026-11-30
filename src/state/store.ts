@@ -1,4 +1,9 @@
+import { getDriveThumbUrl, type DriveScanResult } from '../services/googleDrive';
 import type {
+  DriveConfig,
+  MediaGroupEntry,
+  PlaybackBundle,
+  PlaylistItem,
   ProgressEntry,
   ProgressStatus,
   ProjectProgressDocument,
@@ -9,8 +14,16 @@ import type {
   StageStats,
 } from '../types';
 
-const DRAFT_STORAGE_KEY = 'twinkle_tracker_draft_v1';
+const DRAFT_STORAGE_KEY_V2 = 'twinkle_tracker_draft_v2';
+const LEGACY_DRAFT_STORAGE_KEY_V1 = 'twinkle_tracker_draft_v1';
 const ADMIN_SESSION_KEY = 'twinkle_tracker_admin_v1';
+
+interface SavedDraftPayload {
+  progress?: Record<string, Record<string, ProgressEntry>>;
+  drive?: DriveConfig;
+  stageMedia?: Record<string, MediaGroupEntry>;
+  sequenceMedia?: Record<string, Record<string, MediaGroupEntry>>;
+}
 
 export const STATUS_ORDER: ProgressStatus[] = ['todo', 'in_progress', 'review', 'done'];
 
@@ -67,25 +80,47 @@ class TrackerStore {
 
   private applySavedDraftIfAny(): void {
     if (!this.doc) return;
-    const savedDraft = localStorage.getItem(DRAFT_STORAGE_KEY);
-    if (!savedDraft) return;
-    try {
-      const draftProgress = JSON.parse(savedDraft) as Record<string, Record<string, ProgressEntry>>;
-      if (draftProgress && typeof draftProgress === 'object') {
-        this.doc.progress = draftProgress;
-        this.hasDraft = true;
+    const savedV2 = localStorage.getItem(DRAFT_STORAGE_KEY_V2);
+    if (savedV2) {
+      try {
+        const parsed = JSON.parse(savedV2) as SavedDraftPayload;
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.progress) this.doc.progress = parsed.progress;
+          if (parsed.drive) this.doc.drive = parsed.drive;
+          if (parsed.stageMedia) this.doc.stageMedia = parsed.stageMedia;
+          if (parsed.sequenceMedia) this.doc.sequenceMedia = parsed.sequenceMedia;
+          this.hasDraft = true;
+          return;
+        }
+      } catch {
+        localStorage.removeItem(DRAFT_STORAGE_KEY_V2);
       }
-    } catch {
-      localStorage.removeItem(DRAFT_STORAGE_KEY);
+    }
+
+    const legacyV1 = localStorage.getItem(LEGACY_DRAFT_STORAGE_KEY_V1);
+    if (legacyV1) {
+      try {
+        const draftProgress = JSON.parse(legacyV1) as Record<string, Record<string, ProgressEntry>>;
+        if (draftProgress && typeof draftProgress === 'object') {
+          this.doc.progress = draftProgress;
+          this.hasDraft = true;
+        }
+      } catch {
+        localStorage.removeItem(LEGACY_DRAFT_STORAGE_KEY_V1);
+      }
     }
   }
 
   async init(): Promise<void> {
     const resp = await fetch('./data/progress.json', { cache: 'no-cache' });
     if (!resp.ok) {
-      throw new Error(`Gagal memuat data progres (${resp.status})`);
+      throw new Error(`Failed to load production progress data (HTTP ${resp.status}).`);
     }
     const raw = (await resp.json()) as ProjectProgressDocument;
+    if (!raw.drive) raw.drive = {};
+    if (!raw.stageMedia) raw.stageMedia = {};
+    if (!raw.sequenceMedia) raw.sequenceMedia = {};
+
     this.publishedDoc = structuredClone(raw);
     this.doc = structuredClone(raw);
 
@@ -217,6 +252,55 @@ class TrackerStore {
     this.emit();
   }
 
+  getDriveConfig(): DriveConfig {
+    return this.doc?.drive ?? {};
+  }
+
+  updateDriveConfig(patch: Partial<DriveConfig>): void {
+    if (!this.doc) return;
+    this.doc.drive = { ...(this.doc.drive ?? {}), ...patch };
+    this.persistDraft();
+  }
+
+  getStageMedia(stageId: string): MediaGroupEntry {
+    return this.doc?.stageMedia?.[stageId] ?? {};
+  }
+
+  updateStageMedia(stageId: string, patch: Partial<MediaGroupEntry>): void {
+    if (!this.doc) return;
+    if (!this.doc.stageMedia) this.doc.stageMedia = {};
+    const prev = this.doc.stageMedia[stageId] ?? {};
+    const next: MediaGroupEntry = {
+      ...prev,
+      ...patch,
+      updatedAt: new Date().toISOString(),
+    };
+    if (!next.reelVideo?.fileId) delete next.reelVideo;
+    if (!next.note?.trim()) delete next.note;
+    this.doc.stageMedia[stageId] = next;
+    this.persistDraft();
+  }
+
+  getSequenceMedia(stageId: string, sqId: string): MediaGroupEntry {
+    return this.doc?.sequenceMedia?.[stageId]?.[sqId] ?? {};
+  }
+
+  updateSequenceMedia(stageId: string, sqId: string, patch: Partial<MediaGroupEntry>): void {
+    if (!this.doc) return;
+    if (!this.doc.sequenceMedia) this.doc.sequenceMedia = {};
+    if (!this.doc.sequenceMedia[stageId]) this.doc.sequenceMedia[stageId] = {};
+    const prev = this.doc.sequenceMedia[stageId][sqId] ?? {};
+    const next: MediaGroupEntry = {
+      ...prev,
+      ...patch,
+      updatedAt: new Date().toISOString(),
+    };
+    if (!next.reelVideo?.fileId) delete next.reelVideo;
+    if (!next.note?.trim()) delete next.note;
+    this.doc.sequenceMedia[stageId][sqId] = next;
+    this.persistDraft();
+  }
+
   getShotEntry(stageId: string, shotKey: string): ProgressEntry {
     const entry = this.doc?.progress?.[stageId]?.[shotKey];
     if (!entry) return { status: 'todo' };
@@ -230,9 +314,10 @@ class TrackerStore {
     const activeStage = stageIdx >= 0 ? doc.stages[stageIdx] : undefined;
     const entry = this.getShotEntry(stageId, shot.id);
 
-    if (entry.thumbnail) {
+    const directUrl = entry.thumbDriveId ? getDriveThumbUrl(entry.thumbDriveId, 960) : entry.thumbnail;
+    if (directUrl) {
       return {
-        url: entry.thumbnail,
+        url: directUrl,
         badge: `Stage: ${activeStage?.shortName ?? stageId}`,
         isFallback: false,
         refUrl: shot.refThumbnail,
@@ -250,9 +335,12 @@ class TrackerStore {
     for (let i = stageIdx - 1; i >= 0; i--) {
       const prevStage = doc.stages[i];
       const prevEntry = this.getShotEntry(prevStage.id, shot.id);
-      if (prevEntry.thumbnail) {
+      const prevUrl = prevEntry.thumbDriveId
+        ? getDriveThumbUrl(prevEntry.thumbDriveId, 960)
+        : prevEntry.thumbnail;
+      if (prevUrl) {
         return {
-          url: prevEntry.thumbnail,
+          url: prevUrl,
           badge: `Fallback: ${prevStage.shortName}`,
           isFallback: true,
           refUrl: shot.refThumbnail,
@@ -269,6 +357,110 @@ class TrackerStore {
     }
 
     return null;
+  }
+
+  resolveShotVideo(stageId: string, sqId: string, shot: ShotDefinition): PlaylistItem | null {
+    const entry = this.getShotEntry(stageId, shot.id);
+    if (!entry.video?.fileId) return null;
+    const poster = this.resolveShotThumbnail(stageId, shot)?.url;
+    return {
+      id: `${stageId}-${shot.id}`,
+      label: shot.fullCode,
+      sublabel: `${shot.timeRange} · ${shot.durationSec.toFixed(1)}s${entry.version ? ` · ${entry.version}` : ''}`,
+      fileId: entry.video.fileId,
+      posterUrl: poster,
+      sqId,
+      shotId: shot.id,
+      durationSec: entry.video.durationSec ?? shot.durationSec,
+      version: entry.version,
+    };
+  }
+
+  resolveSequencePlayback(stageId: string, seq: SequenceDefinition): PlaybackBundle {
+    const doc = this.doc;
+    const stageName = doc?.stages.find((s) => s.id === stageId)?.shortName ?? stageId;
+    const sqMedia = this.getSequenceMedia(stageId, seq.id);
+    const firstPoster = seq.shots[0] ? this.resolveShotThumbnail(stageId, seq.shots[0])?.url : undefined;
+
+    const reel: PlaylistItem | undefined = sqMedia.reelVideo?.fileId
+      ? {
+          id: `${stageId}-${seq.id}-reel`,
+          label: `${seq.id} Full Reel · ${seq.title}`,
+          sublabel: `${stageName} · ${seq.timeRange} (${seq.durationSec.toFixed(1)}s)`,
+          fileId: sqMedia.reelVideo.fileId,
+          posterUrl: firstPoster,
+          sqId: seq.id,
+          durationSec: sqMedia.reelVideo.durationSec ?? seq.durationSec,
+        }
+      : undefined;
+
+    const playlist: PlaylistItem[] = [];
+    for (const shot of seq.shots) {
+      const item = this.resolveShotVideo(stageId, seq.id, shot);
+      if (item) playlist.push(item);
+    }
+
+    return {
+      title: `${seq.id} — ${seq.title}`,
+      subtitle: `${stageName} · ${seq.shots.length} shots · ${seq.durationSec.toFixed(1)}s`,
+      reel,
+      playlist,
+    };
+  }
+
+  resolveStagePlayback(stageId: string): PlaybackBundle {
+    const doc = this.doc;
+    if (!doc) {
+      return { title: stageId, subtitle: '', playlist: [] };
+    }
+    const stage = doc.stages.find((s) => s.id === stageId) ?? doc.stages[0];
+    const stMedia = this.getStageMedia(stageId);
+    const firstShot = doc.sequences[0]?.shots[0];
+    const firstPoster = firstShot ? this.resolveShotThumbnail(stageId, firstShot)?.url : undefined;
+
+    const reel: PlaylistItem | undefined = stMedia.reelVideo?.fileId
+      ? {
+          id: `${stageId}-stage-reel`,
+          label: `${stage.name} · Full Stage Reel`,
+          sublabel: `${doc.meta.totalSequences} sequences · ${doc.meta.totalDurationSec.toFixed(1)}s`,
+          fileId: stMedia.reelVideo.fileId,
+          posterUrl: firstPoster,
+          durationSec: stMedia.reelVideo.durationSec ?? doc.meta.totalDurationSec,
+        }
+      : undefined;
+
+    const playlist: PlaylistItem[] = [];
+    for (const seq of doc.sequences) {
+      const sqBundle = this.resolveSequencePlayback(stageId, seq);
+      if (sqBundle.playlist.length > 0) {
+        playlist.push(...sqBundle.playlist);
+      } else if (sqBundle.reel) {
+        playlist.push(sqBundle.reel);
+      }
+    }
+
+    return {
+      title: `${stage.name} — Stage Playback`,
+      subtitle: `${playlist.length} playable clip(s) across ${doc.meta.totalSequences} sequences`,
+      reel,
+      playlist,
+    };
+  }
+
+  hasShotVideo(stageId: string, shotId: string): boolean {
+    return Boolean(this.getShotEntry(stageId, shotId).video?.fileId);
+  }
+
+  hasSequenceVideo(stageId: string, seq: SequenceDefinition): boolean {
+    if (this.getSequenceMedia(stageId, seq.id).reelVideo?.fileId) return true;
+    return seq.shots.some((sh) => this.hasShotVideo(stageId, sh.id));
+  }
+
+  hasStageVideo(stageId: string): boolean {
+    if (this.getStageMedia(stageId).reelVideo?.fileId) return true;
+    const doc = this.doc;
+    if (!doc) return false;
+    return doc.sequences.some((seq) => this.hasSequenceVideo(stageId, seq));
   }
 
   getSequenceStats(stageId: string, seq: SequenceDefinition): SequenceStats {
@@ -340,8 +532,15 @@ class TrackerStore {
 
   private persistDraft(): void {
     if (!this.doc) return;
+    this.doc.schemaVersion = 2;
     this.doc.meta.updatedAt = new Date().toISOString();
-    localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(this.doc.progress));
+    const payload: SavedDraftPayload = {
+      progress: this.doc.progress,
+      drive: this.doc.drive,
+      stageMedia: this.doc.stageMedia,
+      sequenceMedia: this.doc.sequenceMedia,
+    };
+    localStorage.setItem(DRAFT_STORAGE_KEY_V2, JSON.stringify(payload));
     this.hasDraft = true;
     this.emit();
   }
@@ -358,6 +557,8 @@ class TrackerStore {
     if (!next.version) delete next.version;
     if (!next.note) delete next.note;
     if (!next.thumbnail) delete next.thumbnail;
+    if (!next.thumbDriveId) delete next.thumbDriveId;
+    if (!next.video?.fileId) delete next.video;
     this.doc.progress[stageId][shotKey] = next;
     if (stageId === this.activeStageId && next.status !== 'todo') {
       const ownerSeq = this.doc.sequences.find((sq) => sq.shots.some((sh) => sh.id === shotKey));
@@ -399,9 +600,49 @@ class TrackerStore {
     this.persistDraft();
   }
 
+  applyDriveScan(scan: DriveScanResult): void {
+    if (!this.doc) return;
+    if (!this.doc.drive) this.doc.drive = {};
+    this.doc.drive.stageFolders = { ...(this.doc.drive.stageFolders ?? {}), ...scan.stageFolders };
+
+    if (!this.doc.stageMedia) this.doc.stageMedia = {};
+    for (const [sid, reel] of Object.entries(scan.stageReels)) {
+      const prev = this.doc.stageMedia[sid] ?? {};
+      this.doc.stageMedia[sid] = { ...prev, reelVideo: reel, updatedAt: new Date().toISOString() };
+    }
+
+    if (!this.doc.sequenceMedia) this.doc.sequenceMedia = {};
+    for (const [sid, sqMap] of Object.entries(scan.sequenceReels)) {
+      if (!this.doc.sequenceMedia[sid]) this.doc.sequenceMedia[sid] = {};
+      for (const [sqId, reel] of Object.entries(sqMap)) {
+        const prev = this.doc.sequenceMedia[sid][sqId] ?? {};
+        this.doc.sequenceMedia[sid][sqId] = { ...prev, reelVideo: reel, updatedAt: new Date().toISOString() };
+      }
+    }
+
+    for (const [sid, shMap] of Object.entries(scan.shotVideos)) {
+      if (!this.doc.progress[sid]) this.doc.progress[sid] = {};
+      for (const [shotKey, video] of Object.entries(shMap)) {
+        const prev = this.doc.progress[sid][shotKey] ?? { status: 'todo' };
+        this.doc.progress[sid][shotKey] = { ...prev, video, updatedAt: new Date().toISOString() };
+      }
+    }
+
+    for (const [sid, thMap] of Object.entries(scan.shotThumbs)) {
+      if (!this.doc.progress[sid]) this.doc.progress[sid] = {};
+      for (const [shotKey, thumbDriveId] of Object.entries(thMap)) {
+        const prev = this.doc.progress[sid][shotKey] ?? { status: 'todo' };
+        this.doc.progress[sid][shotKey] = { ...prev, thumbDriveId, updatedAt: new Date().toISOString() };
+      }
+    }
+
+    this.persistDraft();
+  }
+
   resetDraft(): void {
     if (!this.publishedDoc) return;
-    localStorage.removeItem(DRAFT_STORAGE_KEY);
+    localStorage.removeItem(DRAFT_STORAGE_KEY_V2);
+    localStorage.removeItem(LEGACY_DRAFT_STORAGE_KEY_V1);
     this.doc = structuredClone(this.publishedDoc);
     this.hasDraft = false;
     this.expandedSeqs = this.computeDefaultExpandedSeqs(this.activeStageId);
@@ -415,7 +656,7 @@ class TrackerStore {
   importJsonString(raw: string): void {
     const parsed = JSON.parse(raw) as ProjectProgressDocument;
     if (!parsed || !Array.isArray(parsed.stages) || !Array.isArray(parsed.sequences) || !parsed.progress) {
-      throw new Error('Format file progress.json tidak valid.');
+      throw new Error('Invalid progress.json file format.');
     }
     this.doc = parsed;
     this.expandedSeqs = this.computeDefaultExpandedSeqs(this.activeStageId);

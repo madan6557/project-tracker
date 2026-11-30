@@ -3,6 +3,7 @@ import type { ProgressStatus, SequenceDefinition, ShotDefinition } from '../type
 import { escapeHtml } from '../utils/dialogHelpers';
 
 export interface CanvasCallbacks {
+  onSelectStage: (stageId: string) => void;
   onSelectShot: (sqId: string, shot: ShotDefinition) => void;
   onSelectSequence: (seq: SequenceDefinition) => void;
 }
@@ -195,6 +196,12 @@ export class ProgressionCanvas {
         return;
       }
 
+      const openStageBtn = target.closest<HTMLButtonElement>('[data-open-stage]');
+      if (openStageBtn?.dataset.openStage) {
+        this.callbacks.onSelectStage(openStageBtn.dataset.openStage);
+        return;
+      }
+
       const sqBtn = target.closest<HTMLButtonElement>('[data-sq-btn]');
       if (sqBtn?.dataset.sqBtn) {
         const seq = store.getDoc()?.sequences.find((s) => s.id === sqBtn.dataset.sqBtn);
@@ -219,6 +226,12 @@ export class ProgressionCanvas {
         if (seq && shot) this.callbacks.onSelectShot(seq.id, shot);
         return;
       }
+      const openStageBtn = target.closest<HTMLButtonElement>('[data-open-stage]');
+      if (openStageBtn?.dataset.openStage) {
+        this.callbacks.onSelectStage(openStageBtn.dataset.openStage);
+        return;
+      }
+
       const sqBtn = target.closest<HTMLButtonElement>('[data-sq-btn]');
       if (sqBtn?.dataset.sqBtn) {
         const seq = store.getDoc()?.sequences.find((s) => s.id === sqBtn.dataset.sqBtn);
@@ -403,13 +416,21 @@ export class ProgressionCanvas {
     const nodeHtml: string[] = [];
     const jumpHtml: string[] = [];
 
-    // Stage Core Node
+    // Interactive Stage Core Card
+    const stageHasVideo = store.hasStageVideo(stageId);
     nodeHtml.push(`
-      <div class="stage-core-node" style="--nx:${layout.coreX}px; --ny:${layout.coreY}px; border-color:${escapeHtml(stageAccent)};">
+      <button
+        type="button"
+        class="stage-core-node"
+        style="--nx:${layout.coreX}px; --ny:${layout.coreY}px; border-color:${escapeHtml(stageAccent)};"
+        data-open-stage="${escapeHtml(stageId)}"
+        aria-label="${escapeHtml(stageShortName)} stage overview and playback, ${stageStats.done} of ${stageStats.total} shots completed"
+      >
         <div class="stage-core-kicker">Active Stage</div>
         <div class="stage-core-name">${escapeHtml(stageShortName)}</div>
         <div class="stage-core-stat">${stageStats.done}/${stageStats.total} Shots · ${stageStats.percent}%</div>
-      </div>
+        <div class="stage-core-cta">${stageHasVideo ? '▶ Watch Reel / Clips' : 'Stage Overview ↗'}</div>
+      </button>
     `);
 
     let prevAnchorX = layout.coreX + 86;
@@ -443,17 +464,19 @@ export class ProgressionCanvas {
       prevAnchorY = item.y;
 
       const glyph = STATUS_GLYPHS[sqStats.derivedStatus];
+      const sqHasVideo = store.hasSequenceVideo(stageId, item.seq);
       nodeHtml.push(`
         <div class="sq-node-wrap ${seqMatchesFilter ? '' : 'is-dimmed'}" style="--nx:${item.x}px; --ny:${item.y}px;">
           <button
             type="button"
             class="sq-node status-${sqStats.derivedStatus}"
             data-sq-btn="${escapeHtml(item.seq.id)}"
-            aria-label="${escapeHtml(item.seq.id)} ${escapeHtml(item.seq.title)}, ${STATUS_LABELS[sqStats.derivedStatus]}, ${sqStats.done} dari ${sqStats.total} shot selesai"
+            aria-label="${escapeHtml(item.seq.id)} ${escapeHtml(item.seq.title)}, ${STATUS_LABELS[sqStats.derivedStatus]}, ${sqStats.done} of ${sqStats.total} shots completed"
           >
             <div class="sq-code-row">
               <span class="status-glyph" aria-hidden="true">${glyph}</span>
               <span class="sq-code">${escapeHtml(item.seq.id)}</span>
+              ${sqHasVideo ? `<span class="node-video-dot" title="Video ready" aria-label="Video ready">▶</span>` : ''}
             </div>
             <span class="sq-count">${sqStats.done}/${sqStats.total}</span>
             <div class="sq-title" title="${escapeHtml(item.seq.title)}">${escapeHtml(item.seq.title)}</div>
@@ -467,8 +490,8 @@ export class ProgressionCanvas {
             class="sq-expand-btn"
             data-expand-sq="${escapeHtml(item.seq.id)}"
             aria-expanded="${item.expanded ? 'true' : 'false'}"
-            aria-label="${item.expanded ? 'Tutup' : 'Buka'} cabang shot ${escapeHtml(item.seq.id)}"
-            title="${item.expanded ? 'Tutup cabang shot' : 'Buka cabang shot'}"
+            aria-label="${item.expanded ? 'Collapse' : 'Expand'} shots for ${escapeHtml(item.seq.id)}"
+            title="${item.expanded ? 'Collapse shot branch' : 'Expand shot branch'}"
           >
             <svg class="sq-expand-icon" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
               <path d="${item.expanded ? 'M2 6h8' : 'M2 6h8M6 2v8'}" />
@@ -490,6 +513,7 @@ export class ProgressionCanvas {
         );
 
         const sGlyph = STATUS_GLYPHS[entry.status];
+        const shHasVideo = store.hasShotVideo(stageId, shot.id);
         nodeHtml.push(`
           <button
             type="button"
@@ -497,10 +521,10 @@ export class ProgressionCanvas {
             style="--nx:${x}px; --ny:${y}px;"
             data-sq-id="${escapeHtml(item.seq.id)}"
             data-shot-id="${escapeHtml(shot.id)}"
-            aria-label="${escapeHtml(shot.fullCode)}, status ${STATUS_LABELS[entry.status]}, durasi ${shot.durationSec.toFixed(1)} detik"
+            aria-label="${escapeHtml(shot.fullCode)}, status ${STATUS_LABELS[entry.status]}, duration ${shot.durationSec.toFixed(1)} seconds"
           >
             <div class="shot-top">
-              <span class="shot-code">${escapeHtml(shot.code)}</span>
+              <span class="shot-code">${escapeHtml(shot.code)}${shHasVideo ? ' ▶' : ''}</span>
               <span class="status-glyph" aria-hidden="true">${sGlyph}</span>
             </div>
             <div class="shot-bottom">
@@ -579,6 +603,6 @@ export class ProgressionCanvas {
     this.treeSection.innerHTML =
       cards.length > 0
         ? cards.join('')
-        : `<p style="color:var(--text-secondary); padding:20px;">Tidak ada SQ atau Shot yang cocok dengan filter saat ini.</p>`;
+        : `<p style="color:var(--text-secondary); padding:20px;">No sequences or shots match the current filter.</p>`;
   }
 }

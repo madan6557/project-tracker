@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
-  <title>TWINkle — Production Progression Tracker</title>
-  <meta name="description" content="Peta progres produksi interaktif film pendek animasi TWINkle (Kilapan Kembar) — 8 Stage, 14 Sequence, 66 Shot." />
+  <title>TWINkle — Interactive Production Tracker</title>
+  <meta name="description" content="Interactive 3D production progression tracker, video review player, story overview, and technical specs for the animated short film TWINkle (Twin Sparkle)." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,32 +44,39 @@
         </div>
         <div class="brand-titles">
           <div class="title-row">
-            <h1 class="project-title" id="project-title"><span class="title-twin">TWIN</span><span class="title-kle">kle</span></h1>
+            <h1 class="project-title" id="project-title" aria-label="TWINkle"><span class="title-twin">TWIN</span><span class="title-kle">kle</span></h1>
+            <span class="title-latin-badge">TWINkle</span>
           </div>
           <div class="subbrand-row">
             <img src="./assets/morneven-logo.png" alt="Morneven" class="morneven-logo" width="18" height="18" />
             <span>Powered by Morneven</span>
             <span class="dot-sep" aria-hidden="true">•</span>
-            <span id="meta-specs">14 SQ · 66 Shot · 60 fps</span>
+            <span>Twin Sparkle</span>
+            <span class="dot-sep" aria-hidden="true">•</span>
+            <span id="meta-specs">14 SQ · 66 Shots · 60 fps</span>
           </div>
         </div>
       </div>
 
-      <div class="hud-telemetry" aria-label="Ringkasan Progres Keseluruhan">
+      <div class="hud-telemetry" aria-label="Overall campaign progress">
         <div class="overall-pill" id="overall-progress-pill">
           <span class="pill-label">Campaign Overall</span>
           <strong class="pill-value" id="overall-percent">0%</strong>
           <div class="mini-meter" aria-hidden="true">
             <div class="mini-meter-fill" id="overall-meter-fill"></div>
           </div>
-          <span class="pill-sub" id="overall-count">0/528 unit</span>
+          <span class="pill-sub" id="overall-count">0/528 units</span>
         </div>
       </div>
 
       <div class="hud-actions">
+        <button type="button" class="btn btn-about" id="btn-open-about">
+          <span class="btn-icon" aria-hidden="true">✦</span>
+          <span>About Film · Story &amp; Specs</span>
+        </button>
         <span class="draft-badge" id="draft-badge" hidden>
           <span class="status-glyph" aria-hidden="true">◆</span>
-          Draf Lokal Aktif
+          Local Draft Active
         </span>
         <button type="button" class="btn btn-toggle" id="btn-edit-mode" aria-pressed="false" hidden>
           <span class="btn-icon" aria-hidden="true">✎</span>
@@ -77,42 +84,43 @@
         </button>
         <button type="button" class="btn btn-primary" id="btn-open-sync" hidden>
           <span class="btn-icon" aria-hidden="true">⇅</span>
-          <span>Sync / Export</span>
+          <span>Sync &amp; Drive</span>
         </button>
       </div>
     </header>
 
     <!-- 8-Stage Macro Campaign Spine -->
-    <nav class="stage-spine-wrap" aria-label="Tahap Produksi (8 Stage)">
-      <div class="stage-spine scroller" id="stage-spine" role="tablist" aria-label="Pilih Stage Produksi"></div>
+    <nav class="stage-spine-wrap" aria-label="Production Pipeline (8 Stages)">
+      <div class="stage-spine scroller" id="stage-spine" role="tablist" aria-label="Select Production Stage"></div>
     </nav>
 
     <!-- Active Stage Summary & Controls Toolbar -->
-    <section class="toolbar-bar" aria-label="Kontrol Peta Konstelasi">
+    <section class="toolbar-bar" aria-label="Stage Overview and Map Controls">
       <div class="active-stage-brief">
         <div class="stage-badge-row">
           <span class="stage-step-pill" id="active-stage-index">STAGE 01</span>
-          <h2 class="active-stage-title" id="active-stage-title">Blocking / Layout</h2>
-          <span class="stage-completion-pill" id="active-stage-stats">0 / 66 Shot (0%)</span>
+          <h2 class="active-stage-title" id="active-stage-title">Blocking &amp; Layout</h2>
+          <span class="stage-completion-pill" id="active-stage-stats">0 / 66 Shots (0%)</span>
+          <button type="button" class="btn btn-chip btn-stage-overview" id="btn-stage-overview">▶ Stage Overview &amp; Reel</button>
         </div>
         <p class="active-stage-desc" id="active-stage-desc"></p>
       </div>
 
       <div class="toolbar-controls">
-        <label class="search-box" aria-label="Cari SQ atau Shot">
+        <label class="search-box" aria-label="Search sequences or shots">
           <span class="search-icon" aria-hidden="true">⌕</span>
-          <input type="search" id="search-input" placeholder="Cari SQ01, SH02, Sola..." autocomplete="off" />
+          <input type="search" id="search-input" placeholder="Search SQ01, SH02, Sola..." autocomplete="off" />
         </label>
 
-        <div class="filter-group" role="group" aria-label="Filter Status">
-          <button type="button" class="filter-chip is-active" data-filter="all">Semua</button>
-          <button type="button" class="filter-chip" data-filter="done"><span aria-hidden="true">★</span> Selesai</button>
-          <button type="button" class="filter-chip" data-filter="review"><span aria-hidden="true">◆</span> Review</button>
-          <button type="button" class="filter-chip" data-filter="in_progress"><span aria-hidden="true">◐</span> Proses</button>
-          <button type="button" class="filter-chip" data-filter="todo"><span aria-hidden="true">○</span> Belum</button>
+        <div class="filter-group" role="group" aria-label="Status Filter">
+          <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+          <button type="button" class="filter-chip" data-filter="done"><span aria-hidden="true">★</span> Completed</button>
+          <button type="button" class="filter-chip" data-filter="review"><span aria-hidden="true">◆</span> In Review</button>
+          <button type="button" class="filter-chip" data-filter="in_progress"><span aria-hidden="true">◐</span> In Progress</button>
+          <button type="button" class="filter-chip" data-filter="todo"><span aria-hidden="true">○</span> Uncharted</button>
         </div>
 
-        <div class="view-switch" role="group" aria-label="Mode Tampilan">
+        <div class="view-switch" role="group" aria-label="Display Mode">
           <button type="button" class="btn btn-chip is-active" id="btn-view-map" aria-pressed="true">Star Map</button>
           <button type="button" class="btn btn-chip" id="btn-view-tree" aria-pressed="false">Scene Tree</button>
         </div>
@@ -121,9 +129,9 @@
 
     <!-- Main Interactive Workspace -->
     <main class="workspace-main" id="workspace-main">
-      <!-- Interactive Game Constellation Map -->
-      <section class="star-map-section" id="star-map-section" aria-label="Diagram Progres Konstelasi SQ ke Shot">
-        <div class="map-viewport" id="map-viewport" tabindex="0" aria-label="Kanvas Konstelasi Interaktif (drag untuk geser, scroll untuk zoom)">
+      <!-- Interactive Constellation Map -->
+      <section class="star-map-section" id="star-map-section" aria-label="Sequence to Shot Constellation Progress Map">
+        <div class="map-viewport" id="map-viewport" tabindex="0" aria-label="Interactive Constellation Canvas (drag to pan, scroll to zoom)">
           <div class="map-world" id="map-world">
             <svg class="map-conduits" id="map-conduits" aria-hidden="true"></svg>
             <div class="map-nodes" id="map-nodes"></div>
@@ -132,45 +140,55 @@
 
         <!-- Floating Canvas HUD Controls -->
         <div class="map-hud-top-right">
-          <button type="button" class="hud-tool-btn" id="btn-expand-all" title="Buka semua cabang shot SQ">Expand All</button>
-          <button type="button" class="hud-tool-btn" id="btn-collapse-all" title="Tutup semua cabang shot SQ">Collapse All</button>
+          <button type="button" class="hud-tool-btn" id="btn-expand-all" title="Expand all sequence shot branches">Expand All</button>
+          <button type="button" class="hud-tool-btn" id="btn-collapse-all" title="Collapse all sequence shot branches">Collapse All</button>
         </div>
 
-        <div class="map-hud-bottom-right" role="group" aria-label="Kontrol Zoom Kanvas">
-          <button type="button" class="hud-icon-btn" id="btn-zoom-out" aria-label="Perkecil zoom">−</button>
+        <div class="map-hud-bottom-right" role="group" aria-label="Canvas Zoom Controls">
+          <button type="button" class="hud-icon-btn" id="btn-zoom-out" aria-label="Zoom out">−</button>
           <span class="zoom-readout" id="zoom-readout">100%</span>
-          <button type="button" class="hud-icon-btn" id="btn-zoom-in" aria-label="Perbesar zoom">+</button>
+          <button type="button" class="hud-icon-btn" id="btn-zoom-in" aria-label="Zoom in">+</button>
           <button type="button" class="hud-tool-btn" id="btn-fit-view">Fit View</button>
         </div>
 
         <!-- Quick SQ Jump Strip -->
-        <div class="sq-jump-strip scroller" id="sq-jump-strip" aria-label="Lompat cepat ke Sequence"></div>
+        <div class="sq-jump-strip scroller" id="sq-jump-strip" aria-label="Quick Jump to Sequence"></div>
       </section>
 
       <!-- Compact Accessible Tree View -->
-      <section class="tree-view-section scroller" id="tree-view-section" hidden aria-label="Scene Tree Sequence ke Shot"></section>
+      <section class="tree-view-section scroller" id="tree-view-section" hidden aria-label="Sequence and Shot List View"></section>
     </main>
 
     <!-- Footer Legend -->
     <footer class="hud-footer">
-      <div class="legend-items" aria-label="Legenda Status Node">
+      <div class="legend-items" aria-label="Node Status Legend">
         <span class="legend-chip status-done"><span aria-hidden="true">★</span> Completed</span>
         <span class="legend-chip status-review"><span aria-hidden="true">◆</span> In Review</span>
         <span class="legend-chip status-in_progress"><span aria-hidden="true">◐</span> In Progress</span>
         <span class="legend-chip status-todo"><span aria-hidden="true">○</span> Uncharted</span>
       </div>
       <div class="footer-hint" id="footer-hint">
-        Drag kanvas untuk menggeser · Scroll untuk zoom · Klik node SQ / Shot untuk detail &amp; progres 8 stage
+        Drag to pan · Scroll to zoom · Click Active Stage, SQ, or Shot cards for video playback &amp; 8-stage progress
       </div>
     </footer>
   </div>
 
-  <!-- Node Inspector Native Modal -->
+  <!-- Node Inspector Native Modal (Stage / SQ / SH) -->
   <dialog id="inspector-dialog" class="cosmic-dialog" closedby="any" aria-labelledby="inspector-title">
     <div class="dialog-surface" id="inspector-content"></div>
   </dialog>
 
-  <!-- Data Sync / Export / Import / GitHub Publish Native Modal -->
+  <!-- Large Cinema / Still Lightbox Modal -->
+  <dialog id="cinema-dialog" class="cosmic-dialog cinema-dialog" closedby="any" aria-labelledby="cinema-title">
+    <div class="dialog-surface" id="cinema-content"></div>
+  </dialog>
+
+  <!-- Public About Film / Story / Characters / Tech Specs Hub Modal -->
+  <dialog id="about-dialog" class="cosmic-dialog about-dialog" closedby="any" aria-labelledby="about-title">
+    <div class="dialog-surface" id="about-content"></div>
+  </dialog>
+
+  <!-- Admin Data Sync / Drive / GitHub Publish Native Modal -->
   <dialog id="sync-dialog" class="cosmic-dialog" closedby="any" aria-labelledby="sync-dialog-title">
     <div class="dialog-surface" id="sync-content"></div>
   </dialog>

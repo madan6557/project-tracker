@@ -1,6 +1,8 @@
 import './styles/tokens.css';
 import './styles/main.css';
 
+import { AboutDialog } from './components/AboutDialog';
+import { CinemaDialog } from './components/CinemaDialog';
 import { DataSyncDialog } from './components/DataSyncDialog';
 import { InspectorDialog } from './components/InspectorDialog';
 import { ProgressionCanvas } from './components/ProgressionCanvas';
@@ -22,8 +24,10 @@ async function bootstrap(): Promise<void> {
   const overallCountEl = must<HTMLElement>('#overall-count');
   const draftBadgeEl = must<HTMLElement>('#draft-badge');
 
+  const btnOpenAbout = must<HTMLButtonElement>('#btn-open-about');
   const btnEditMode = must<HTMLButtonElement>('#btn-edit-mode');
   const btnOpenSync = must<HTMLButtonElement>('#btn-open-sync');
+  const btnStageOverview = must<HTMLButtonElement>('#btn-stage-overview');
 
   const activeStageIndexEl = must<HTMLElement>('#active-stage-index');
   const activeStageTitleEl = must<HTMLElement>('#active-stage-title');
@@ -41,15 +45,23 @@ async function bootstrap(): Promise<void> {
   const btnZoomOut = must<HTMLButtonElement>('#btn-zoom-out');
   const btnFitView = must<HTMLButtonElement>('#btn-fit-view');
 
-  const stageSpine = new StageSpine(must<HTMLElement>('#stage-spine'));
+  const cinema = new CinemaDialog(
+    must<HTMLDialogElement>('#cinema-dialog'),
+    must<HTMLElement>('#cinema-content'),
+  );
   const inspector = new InspectorDialog(
     must<HTMLDialogElement>('#inspector-dialog'),
     must<HTMLElement>('#inspector-content'),
+    cinema,
   );
   const syncDialog = new DataSyncDialog(
     must<HTMLDialogElement>('#sync-dialog'),
     must<HTMLElement>('#sync-content'),
   );
+
+  const stageSpine = new StageSpine(must<HTMLElement>('#stage-spine'), (stageId) => {
+    inspector.openStage(stageId);
+  });
 
   const canvas = new ProgressionCanvas(
     {
@@ -63,8 +75,19 @@ async function bootstrap(): Promise<void> {
       zoomReadout: must<HTMLElement>('#zoom-readout'),
     },
     {
+      onSelectStage: (stageId) => inspector.openStage(stageId),
       onSelectShot: (sqId, shot) => inspector.openShot(sqId, shot),
       onSelectSequence: (seq) => inspector.openSequence(seq),
+    },
+  );
+
+  const aboutDialog = new AboutDialog(
+    must<HTMLDialogElement>('#about-dialog'),
+    must<HTMLElement>('#about-content'),
+    cinema,
+    (sqId) => {
+      store.setViewMode('map');
+      requestAnimationFrame(() => canvas.focusSequence(sqId));
     },
   );
 
@@ -72,12 +95,12 @@ async function bootstrap(): Promise<void> {
     const doc = store.getDoc();
     if (!doc) return;
 
-    metaSpecsEl.textContent = `${doc.meta.totalSequences} SQ · ${doc.meta.totalShots} Shot · ${doc.meta.totalFrames.toLocaleString('id-ID')}f @ ${doc.meta.fps} fps`;
+    metaSpecsEl.textContent = `${doc.meta.totalSequences} SQ · ${doc.meta.totalShots} Shots · ${doc.meta.totalFrames.toLocaleString('en-US')}f @ ${doc.meta.fps} fps`;
 
     const overall = store.getOverallStats();
     overallPercentEl.textContent = `${overall.percent}%`;
     overallMeterFillEl.style.width = `${overall.percent}%`;
-    overallCountEl.textContent = `${overall.completedUnits}/${overall.totalUnits} unit`;
+    overallCountEl.textContent = `${overall.completedUnits}/${overall.totalUnits} units`;
 
     const adminUnlocked = store.isAdminUnlocked();
     btnEditMode.hidden = !adminUnlocked;
@@ -101,7 +124,7 @@ async function bootstrap(): Promise<void> {
     const stageStats = store.getStageStats(activeStage.id);
     activeStageIndexEl.textContent = `STAGE ${String(stageIdx + 1).padStart(2, '0')} / ${String(doc.stages.length).padStart(2, '0')}`;
     activeStageTitleEl.textContent = activeStage.name;
-    activeStageStatsEl.textContent = `${stageStats.done} / ${stageStats.total} Shot (${stageStats.percent}%)`;
+    activeStageStatsEl.textContent = `${stageStats.done} / ${stageStats.total} Shots (${stageStats.percent}%)`;
     activeStageDescEl.textContent = activeStage.description;
 
     const currentFilter = store.getFilterStatus();
@@ -116,6 +139,8 @@ async function bootstrap(): Promise<void> {
   store.subscribe(renderAll);
 
   // Header & Toolbar Listeners
+  btnOpenAbout.addEventListener('click', () => aboutDialog.open('overview'));
+  btnStageOverview.addEventListener('click', () => inspector.openStage(store.getActiveStageId()));
   btnEditMode.addEventListener('click', () => store.toggleEditMode());
   btnOpenSync.addEventListener('click', () => syncDialog.open());
 
@@ -173,7 +198,7 @@ async function bootstrap(): Promise<void> {
   } catch (err) {
     const main = must<HTMLElement>('#workspace-main');
     const msg = err instanceof Error ? err.message : String(err);
-    main.innerHTML = `<div class="sync-card"><h3>Gagal Memuat Tracker</h3><p>${escapeHtml(msg)}</p></div>`;
+    main.innerHTML = `<div class="sync-card"><h3>Failed to Load Tracker</h3><p>${escapeHtml(msg)}</p></div>`;
   }
 }
 

@@ -3,14 +3,22 @@ import { escapeHtml } from '../utils/dialogHelpers';
 
 export class StageSpine {
   private container: HTMLElement;
+  private onOpenStage?: (stageId: string) => void;
 
-  constructor(container: HTMLElement) {
+  constructor(container: HTMLElement, onOpenStage?: (stageId: string) => void) {
     this.container = container;
+    this.onOpenStage = onOpenStage;
+
     this.container.addEventListener('click', (e) => {
       const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-stage-id]');
       if (!btn) return;
       const stageId = btn.dataset.stageId;
-      if (stageId) store.setActiveStage(stageId);
+      if (!stageId) return;
+      if (stageId === store.getActiveStageId()) {
+        this.onOpenStage?.(stageId);
+      } else {
+        store.setActiveStage(stageId);
+      }
     });
 
     this.container.addEventListener('keydown', (e) => {
@@ -41,6 +49,7 @@ export class StageSpine {
     doc.stages.forEach((stage, idx) => {
       const stats = store.getStageStats(stage.id);
       const isActive = stage.id === activeStageId;
+      const hasVideo = store.hasStageVideo(stage.id);
       const strokeOffset = circumference * (1 - stats.weightedPercent / 100);
       const stageNum = String(idx + 1).padStart(2, '0');
 
@@ -53,6 +62,7 @@ export class StageSpine {
           class="stage-node ${isActive ? 'is-active' : ''}"
           data-stage-id="${escapeHtml(stage.id)}"
           style="--stage-accent: ${escapeHtml(stage.accentColor)};"
+          title="${isActive ? `Click again to open ${escapeHtml(stage.name)} overview & media` : `Switch to ${escapeHtml(stage.name)}`}"
         >
           <span class="stage-ring" aria-hidden="true">
             <svg viewBox="0 0 38 38">
@@ -68,7 +78,7 @@ export class StageSpine {
             </svg>
             <span class="stage-num">${stageNum}</span>
           </span>
-          <span class="stage-name">${escapeHtml(stage.shortName)}</span>
+          <span class="stage-name">${escapeHtml(stage.shortName)}${hasVideo ? ' ▶' : ''}</span>
           <span class="stage-meta">${stats.done}/${stats.total} · ${stats.percent}%</span>
         </button>
       `);
