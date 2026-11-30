@@ -294,7 +294,7 @@
           "summary": "Tabung Cosmic Tunnel bertabrakan dengan trajektori Cosmic Cloud; Sola memberi pelindung ke Sora sebelum masuk awan. Tekankan perjalanan di tabung lewat gerak garis lengkung & lingkaran dinding tabung plus...",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH03.webp",
           "stages": {
-            "blocking": "in_progress"
+            "blocking": "review"
           }
         },
         {
@@ -1170,10 +1170,10 @@
         "updatedAt": "2026-11-30T02:49:41Z"
       },
       "SQ04-SH03": {
-        "status": "in_progress",
-        "version": "v001",
-        "note": "Setup dari pose dan posisi SQ03 SH03 pada frame 2210. Aset siap diblocking mulai frame 2771, tanpa keyframe bawaan.",
-        "updatedAt": "2026-11-27T17:11:13Z"
+        "status": "review",
+        "version": "v006",
+        "note": "POV Sola dengan Straight Tunnel, shield Sora, dan path cloud khusus SH03. Blocking siap direview pada frame 2771–2870.",
+        "updatedAt": "2026-11-30T06:11:14Z"
       },
       "SQ04-SH04": {
         "status": "in_progress",
