@@ -278,7 +278,7 @@
           "summary": "Sola memandang ke depan sambil terus melaju di dalam tabung Cosmic Tunnel (lingkaran di animatic = dinding tabung). Wajib tekankan pergerakan kontinu garis lengkung & lingkaran tabung serta passing...",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH02.webp",
           "stages": {
-            "blocking": "in_review"
+            "blocking": "review"
           }
         },
         {
@@ -1164,7 +1164,7 @@
         "updatedAt": "2026-11-29T12:27:48.512558+00:00"
       },
       "SQ04-SH02": {
-        "status": "in_review",
+        "status": "review",
         "version": "v006",
         "note": "Straight Tunnel aktif kembali dari posisi awal SH01. Blocking siap direview pada frame 2701–2770.",
         "updatedAt": "2026-11-30T02:49:41Z"
