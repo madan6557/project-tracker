@@ -300,7 +300,10 @@
           "timeRange": "00:36.8 – 00:45.0",
           "durationSec": 8.2,
           "summary": "Sola wakes inside the Cosmic Tunnel while an approaching cosmic wave stretches flat behind them and detonates into an infinity-shaped burst. A green shockwave closes in, forcing them through a blue-violet wormhole shift.",
-          "refThumbnail": "./thumbnails/animatic/SQ04-SH01.webp"
+          "refThumbnail": "./thumbnails/animatic/SQ04-SH01.webp",
+          "stages": {
+            "blocking": "done"
+          }
         },
         {
           "id": "SQ04-SH02",
@@ -313,7 +316,10 @@
           "timeRange": "00:45.0 – 00:46.2",
           "durationSec": 1.2,
           "summary": "Symmetrical front medium inside the Cosmic Tunnel: Sola holds focus forward while the tunnel's curved rib lines, concentric rings, and dense speed particles whip past.",
-          "refThumbnail": "./thumbnails/animatic/SQ04-SH02.webp"
+          "refThumbnail": "./thumbnails/animatic/SQ04-SH02.webp",
+          "stages": {
+            "blocking": "done"
+          }
         },
         {
           "id": "SQ04-SH03",
@@ -326,7 +332,10 @@
           "timeRange": "00:46.2 – 00:47.8",
           "durationSec": 1.7,
           "summary": "The Cosmic Tunnel intersects a storming Cosmic Cloud. Sola throws an energy barrier over Sora just before impact, framed against sweeping curved tunnel lines and rushing speed particles.",
-          "refThumbnail": "./thumbnails/animatic/SQ04-SH03.webp"
+          "refThumbnail": "./thumbnails/animatic/SQ04-SH03.webp",
+          "stages": {
+            "blocking": "done"
+          }
         },
         {
           "id": "SQ04-SH04",
@@ -341,7 +350,7 @@
           "summary": "Inside the Cosmic Cloud storm: lightning flickers through swirling micro-particles as Sola shields their face and bright yellow surface motes shear off under particle drag.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH04.webp",
           "stages": {
-            "blocking": "review"
+            "blocking": "done"
           }
         },
         {
@@ -357,7 +366,7 @@
           "summary": "Near the far edge of the Cosmic Cloud, Sora vanishes into thick storm mist and reappears down an alternate Cosmic Tunnel branch, plunging into another wormhole with Sola close behind.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH05.webp",
           "stages": {
-            "blocking": "review"
+            "blocking": "done"
           }
         }
       ]
@@ -1191,34 +1200,34 @@
         "updatedAt": "2026-11-27T16:34:23Z"
       },
       "SQ04-SH01": {
-        "status": "review",
+        "status": "done",
         "version": "v006",
-        "note": "Sola's awakening, cosmic tangle wave, explosion flash, and tunnel transition blocked and ready for review on frames 2211–2700.",
-        "updatedAt": "2026-11-29T12:27:48.512558+00:00"
+        "note": "Sola's awakening, cosmic tangle wave, explosion flash, and tunnel transition blocked and approved on frames 2211–2700.",
+        "updatedAt": "2026-12-01T04:59:39Z"
       },
       "SQ04-SH02": {
-        "status": "review",
+        "status": "done",
         "version": "v006",
-        "note": "Straight Tunnel re-engaged from SH01's starting position. Blocking ready for review on frames 2701–2770.",
-        "updatedAt": "2026-11-30T02:49:41Z"
+        "note": "Straight Tunnel re-engaged from SH01's starting position. Blocking completed on frames 2701–2770.",
+        "updatedAt": "2026-12-01T04:59:39Z"
       },
       "SQ04-SH03": {
-        "status": "review",
+        "status": "done",
         "version": "v006",
-        "note": "Sola POV inside Straight Tunnel with Sora's barrier and dedicated SH03 cloud path. Blocking ready for review on frames 2771–2870.",
-        "updatedAt": "2026-11-30T06:11:14Z"
+        "note": "Sola POV inside Straight Tunnel with Sora's barrier and dedicated SH03 cloud path. Blocking completed on frames 2771–2870.",
+        "updatedAt": "2026-12-01T04:59:39Z"
       },
       "SQ04-SH04": {
-        "status": "review",
+        "status": "done",
         "version": "v006",
-        "note": "Sola menahan benturan di Cosmic Cloud. Blocking siap direview pada frame 2871–2970.",
-        "updatedAt": "2026-12-01T03:23:27Z"
+        "note": "Sola menahan benturan di Cosmic Cloud. Blocking selesai pada frame 2871–2970.",
+        "updatedAt": "2026-12-01T04:59:39Z"
       },
       "SQ04-SH05": {
-        "status": "review",
+        "status": "done",
         "version": "v006",
-        "note": "Sola melihat Sora masuk warp di cabang tunnel, lalu melewati transition ring. Blocking siap direview pada frame 2971–3270.",
-        "updatedAt": "2026-12-01T04:45:39Z"
+        "note": "Sola melihat Sora masuk warp di cabang tunnel, lalu melewati transition ring. Blocking selesai pada frame 2971–3270.",
+        "updatedAt": "2026-12-01T04:59:39Z"
       },
       "SQ05-SH01": {
         "status": "todo",

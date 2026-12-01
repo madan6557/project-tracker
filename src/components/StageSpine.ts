@@ -84,7 +84,7 @@ export class StageSpine {
       `);
 
       if (idx < doc.stages.length - 1) {
-        const isLit = stats.done > 0 || stats.review > 0 || stats.inProgress > 0;
+        const isLit = stats.todo < stats.total;
         parts.push(`<div class="stage-connector ${isLit ? 'is-lit' : ''}" aria-hidden="true"></div>`);
       }
     });

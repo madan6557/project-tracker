@@ -25,6 +25,8 @@
   --sora-zircon-soft: color-mix(in oklab, var(--sora-zircon) 18%, var(--bg-panel));
   --nebula-violet: #c09bff;
   --nebula-violet-soft: color-mix(in oklab, var(--nebula-violet) 20%, var(--bg-panel));
+  --mint-finalizing: #82e2b4;
+  --mint-finalizing-soft: color-mix(in oklab, var(--mint-finalizing) 18%, var(--bg-panel));
   --slate-uncharted: #8c9cba;
   --slate-uncharted-soft: color-mix(in oklab, var(--slate-uncharted) 14%, var(--bg-panel));
 

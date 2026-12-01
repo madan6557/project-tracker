@@ -152,6 +152,10 @@ export class InspectorDialog {
           <span class="spec-value status-done">★ ${stats.done} / ${stats.total}</span>
         </div>
         <div class="spec-box">
+          <span class="spec-label">Finalizing</span>
+          <span class="spec-value status-finalizing">✦ ${stats.finalizing}</span>
+        </div>
+        <div class="spec-box">
           <span class="spec-label">In Review</span>
           <span class="spec-value status-review">◆ ${stats.review}</span>
         </div>

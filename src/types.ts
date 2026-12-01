@@ -1,4 +1,4 @@
-export type ProgressStatus = 'todo' | 'in_progress' | 'review' | 'done';
+export type ProgressStatus = 'todo' | 'in_progress' | 'review' | 'finalizing' | 'done';
 
 export interface DriveConfig {
   rootFolderId?: string;
@@ -119,6 +119,7 @@ export interface SequenceStats {
   total: number;
   done: number;
   review: number;
+  finalizing: number;
   inProgress: number;
   todo: number;
   percent: number;
@@ -129,6 +130,7 @@ export interface StageStats {
   total: number;
   done: number;
   review: number;
+  finalizing: number;
   inProgress: number;
   todo: number;
   percent: number;

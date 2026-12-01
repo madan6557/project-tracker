@@ -25,12 +25,13 @@ interface SavedDraftPayload {
   sequenceMedia?: Record<string, Record<string, MediaGroupEntry>>;
 }
 
-export const STATUS_ORDER: ProgressStatus[] = ['todo', 'in_progress', 'review', 'done'];
+export const STATUS_ORDER: ProgressStatus[] = ['todo', 'in_progress', 'review', 'finalizing', 'done'];
 
 export const STATUS_LABELS: Record<ProgressStatus, string> = {
   todo: 'Uncharted',
   in_progress: 'In Progress',
   review: 'In Review',
+  finalizing: 'Finalizing',
   done: 'Completed',
 };
 
@@ -38,8 +39,26 @@ export const STATUS_GLYPHS: Record<ProgressStatus, string> = {
   todo: '○',
   in_progress: '◐',
   review: '◆',
+  finalizing: '✦',
   done: '★',
 };
+
+const STATUS_WEIGHTS: Record<ProgressStatus, number> = {
+  todo: 0,
+  in_progress: 0.4,
+  review: 0.75,
+  finalizing: 0.9,
+  done: 1,
+};
+
+function weightedProgress(stats: Pick<StageStats, 'done' | 'finalizing' | 'review' | 'inProgress'>): number {
+  return (
+    stats.done * STATUS_WEIGHTS.done +
+    stats.finalizing * STATUS_WEIGHTS.finalizing +
+    stats.review * STATUS_WEIGHTS.review +
+    stats.inProgress * STATUS_WEIGHTS.in_progress
+  );
+}
 
 type Listener = () => void;
 
@@ -62,7 +81,7 @@ class TrackerStore {
     for (const seq of this.doc.sequences) {
       const hasActiveShot = seq.shots.some((shot) => {
         const status = this.getShotEntry(stageId, shot.id).status;
-        return status === 'in_progress' || status === 'review' || status === 'done';
+        return status !== 'todo';
       });
       if (hasActiveShot) next.add(seq.id);
     }
@@ -466,6 +485,7 @@ class TrackerStore {
   getSequenceStats(stageId: string, seq: SequenceDefinition): SequenceStats {
     let done = 0;
     let review = 0;
+    let finalizing = 0;
     let inProgress = 0;
     let todo = 0;
 
@@ -473,29 +493,32 @@ class TrackerStore {
       const status = this.getShotEntry(stageId, shot.id).status;
       if (status === 'done') done++;
       else if (status === 'review') review++;
+      else if (status === 'finalizing') finalizing++;
       else if (status === 'in_progress') inProgress++;
       else todo++;
     }
 
     const total = seq.shots.length;
-    const weighted = done + review * 0.75 + inProgress * 0.4;
+    const weighted = weightedProgress({ done, finalizing, review, inProgress });
     const percent = total > 0 ? Math.round((weighted / total) * 100) : 0;
 
     let derivedStatus: ProgressStatus = 'todo';
     if (done === total && total > 0) derivedStatus = 'done';
-    else if (review > 0 && done + review === total) derivedStatus = 'review';
-    else if (done > 0 || review > 0 || inProgress > 0) derivedStatus = 'in_progress';
+    else if (finalizing > 0 && done + finalizing === total) derivedStatus = 'finalizing';
+    else if (review > 0 && done + finalizing + review === total) derivedStatus = 'review';
+    else if (done + finalizing + review + inProgress > 0) derivedStatus = 'in_progress';
 
-    return { total, done, review, inProgress, todo, percent, derivedStatus };
+    return { total, done, review, finalizing, inProgress, todo, percent, derivedStatus };
   }
 
   getStageStats(stageId: string): StageStats {
     if (!this.doc) {
-      return { total: 0, done: 0, review: 0, inProgress: 0, todo: 0, percent: 0, weightedPercent: 0 };
+      return { total: 0, done: 0, review: 0, finalizing: 0, inProgress: 0, todo: 0, percent: 0, weightedPercent: 0 };
     }
     let total = 0;
     let done = 0;
     let review = 0;
+    let finalizing = 0;
     let inProgress = 0;
     let todo = 0;
 
@@ -505,6 +528,7 @@ class TrackerStore {
         const st = this.getShotEntry(stageId, shot.id).status;
         if (st === 'done') done++;
         else if (st === 'review') review++;
+        else if (st === 'finalizing') finalizing++;
         else if (st === 'in_progress') inProgress++;
         else todo++;
       }
@@ -512,8 +536,8 @@ class TrackerStore {
 
     const percent = total > 0 ? Math.round((done / total) * 100) : 0;
     const weightedPercent =
-      total > 0 ? Math.round(((done + review * 0.75 + inProgress * 0.4) / total) * 100) : 0;
-    return { total, done, review, inProgress, todo, percent, weightedPercent };
+      total > 0 ? Math.round(((weightedProgress({ done, finalizing, review, inProgress })) / total) * 100) : 0;
+    return { total, done, review, finalizing, inProgress, todo, percent, weightedPercent };
   }
 
   getOverallStats(): { completedUnits: number; totalUnits: number; percent: number } {
@@ -524,7 +548,7 @@ class TrackerStore {
     for (const stage of this.doc.stages) {
       const st = this.getStageStats(stage.id);
       completedUnits += st.done;
-      weightedUnits += st.done + st.review * 0.75 + st.inProgress * 0.4;
+      weightedUnits += weightedProgress(st);
     }
     const percent = totalUnits > 0 ? Math.round((weightedUnits / totalUnits) * 100) : 0;
     return { completedUnits, totalUnits, percent };

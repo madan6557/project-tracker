@@ -663,6 +663,11 @@ select {
   stroke-dasharray: 4 4;
 }
 
+.conduit-branch.status-finalizing {
+  stroke: var(--mint-finalizing);
+  stroke-dasharray: 4 4;
+}
+
 .conduit-branch.status-todo {
   stroke: #40527d;
   stroke-dasharray: 4 6;
@@ -762,6 +767,11 @@ select {
 .sq-node.status-review {
   border-color: var(--nebula-violet);
   background: linear-gradient(160deg, color-mix(in oklab, var(--nebula-violet) 16%, var(--bg-card)), var(--bg-panel));
+}
+
+.sq-node.status-finalizing {
+  border-color: var(--mint-finalizing);
+  background: linear-gradient(160deg, color-mix(in oklab, var(--mint-finalizing) 16%, var(--bg-card)), var(--bg-panel));
 }
 
 .sq-code-row {
@@ -879,6 +889,11 @@ select {
   background: var(--nebula-violet-soft);
 }
 
+.shot-node.status-finalizing {
+  border-color: var(--mint-finalizing);
+  background: var(--mint-finalizing-soft);
+}
+
 .shot-node.status-todo {
   border-style: dashed;
   border-color: #54668f;
@@ -938,6 +953,12 @@ select {
 .status-review .status-glyph,
 .legend-chip.status-review {
   color: var(--nebula-violet);
+}
+
+.status-finalizing .status-glyph,
+.legend-chip.status-finalizing,
+.spec-value.status-finalizing {
+  color: var(--mint-finalizing);
 }
 .status-todo .status-glyph,
 .legend-chip.status-todo {
@@ -1028,6 +1049,11 @@ select {
 .sq-jump-btn.status-review {
   border-color: var(--nebula-violet);
   color: var(--nebula-violet);
+}
+
+.sq-jump-btn.status-finalizing {
+  border-color: var(--mint-finalizing);
+  color: var(--mint-finalizing);
 }
 
 /* Compact Scene Tree List View */
@@ -1124,6 +1150,10 @@ select {
 
 .tree-shot-btn.status-review {
   border-color: color-mix(in oklab, var(--nebula-violet) 65%, var(--border-subtle));
+}
+
+.tree-shot-btn.status-finalizing {
+  border-color: color-mix(in oklab, var(--mint-finalizing) 65%, var(--border-subtle));
 }
 
 /* Footer */
@@ -1744,6 +1774,10 @@ button.stage-core-node:hover {
 
 .stage-sq-card.status-review {
   border-color: color-mix(in oklab, var(--nebula-violet) 65%, var(--border-subtle));
+}
+
+.stage-sq-card.status-finalizing {
+  border-color: color-mix(in oklab, var(--mint-finalizing) 65%, var(--border-subtle));
 }
 
 .stage-sq-card.status-in_progress {

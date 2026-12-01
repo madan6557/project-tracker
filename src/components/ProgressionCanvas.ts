@@ -454,7 +454,7 @@ export class ProgressionCanvas {
       const spineClass =
         sqStats.derivedStatus === 'done'
           ? 'conduit-spine is-done'
-          : sqStats.derivedStatus === 'in_progress' || sqStats.derivedStatus === 'review'
+          : sqStats.derivedStatus !== 'todo'
             ? 'conduit-spine is-active'
             : 'conduit-spine';
       svgPaths.push(
