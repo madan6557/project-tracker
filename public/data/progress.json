@@ -339,7 +339,10 @@
           "timeRange": "00:47.8 – 00:49.5",
           "durationSec": 1.7,
           "summary": "Inside the Cosmic Cloud storm: lightning flickers through swirling micro-particles as Sola shields their face and bright yellow surface motes shear off under particle drag.",
-          "refThumbnail": "./thumbnails/animatic/SQ04-SH04.webp"
+          "refThumbnail": "./thumbnails/animatic/SQ04-SH04.webp",
+          "stages": {
+            "blocking": "review"
+          }
         },
         {
           "id": "SQ04-SH05",
@@ -1203,10 +1206,10 @@
         "updatedAt": "2026-11-30T06:11:14Z"
       },
       "SQ04-SH04": {
-        "status": "in_progress",
-        "version": "v001",
-        "note": "Seeded from SQ03 SH03's ending pose and position at frame 2210. Assets staged for blocking from frame 2871 with clean keyframes.",
-        "updatedAt": "2026-11-27T17:11:13Z"
+        "status": "review",
+        "version": "v006",
+        "note": "Sola menahan benturan di Cosmic Cloud. Blocking siap direview pada frame 2871–2970.",
+        "updatedAt": "2026-12-01T03:23:27Z"
       },
       "SQ04-SH05": {
         "status": "in_progress",
