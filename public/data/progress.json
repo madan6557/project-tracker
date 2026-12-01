@@ -11,9 +11,21 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-12-01T06:07:12+00:00"
+    "updatedAt": "2026-12-01T06:26:14+00:00"
   },
-  "drive": {},
+  "drive": {
+    "rootFolderId": "1H0i5avPzvEcv7XsEic6-7kNs5FrOsoGo",
+    "stageFolders": {
+      "blocking": "1r2HiTeAauCmaddHyLylrYmI7X1U1uxPg",
+      "animation": "1RqxYCALAqTnnjdg5y36a8r6YYfl3WQ3_",
+      "lookdev": "1cNV5kJG8FS_7bJjPK9b7csrWaUKIah-2",
+      "vfx": "1LaD0g_E5Wn5QiXpYp0b-8marve93fgLy",
+      "lighting": "1JuR6YxaDpEXewo_5fWr9ngSzYYC7zPh1",
+      "rendering": "1HZQ6RiTuBfV5TZY1OGPOl0v1m2mOxRWc",
+      "compositing": "1419YlqlT6ShE8K0fgigJy2jq-DDqlLQS",
+      "delivery": "1r60UD8en1yEGLr_oW7UCwRIFqrt75IrL"
+    }
+  },
   "stages": [
     {
       "id": "blocking",
@@ -1135,99 +1147,259 @@
       ]
     }
   ],
-  "stageMedia": {},
-  "sequenceMedia": {},
+  "stageMedia": {
+    "blocking": {
+      "reelVideo": {
+        "fileId": "1l2y4Be9N1JGJQGkZMVxa9bv1G8lfy6eN",
+        "name": "Blocking_Reel.mp4",
+        "mimeType": "video/mp4",
+        "durationSec": 54.5,
+        "updatedAt": "2026-12-01T06:26:14+00:00"
+      },
+      "note": "Latest approved SQ01–SQ04 Blocking over Animatic reel (60 fps).",
+      "updatedAt": "2026-12-01T06:26:14+00:00"
+    }
+  },
+  "sequenceMedia": {
+    "blocking": {
+      "SQ01": {
+        "reelVideo": {
+          "fileId": "1pZacsqN6CEAGWv_OH8iwIgsZ8-1nPUdI",
+          "name": "SQ01_Reel.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 16.0,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        },
+        "updatedAt": "2026-12-01T06:26:14+00:00"
+      },
+      "SQ02": {
+        "reelVideo": {
+          "fileId": "1ZPdRd1p_9Alq0uwg01F26PHW9kBG1Bwo",
+          "name": "SQ02_Reel.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 10.5,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        },
+        "updatedAt": "2026-12-01T06:26:14+00:00"
+      },
+      "SQ03": {
+        "reelVideo": {
+          "fileId": "1I79m9fro23pB7LlzFfSUKBEvJa9umSWB",
+          "name": "SQ03_Reel.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 10.33,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        },
+        "updatedAt": "2026-12-01T06:26:14+00:00"
+      },
+      "SQ04": {
+        "reelVideo": {
+          "fileId": "1zP4f_lXlMeuy6hxiZHKe8iXT8BFstZA0",
+          "name": "SQ04_Reel.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 17.67,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        },
+        "updatedAt": "2026-12-01T06:26:14+00:00"
+      }
+    }
+  },
   "progress": {
     "blocking": {
       "SQ01-SH01": {
         "status": "finalizing",
         "version": "v006",
         "note": "TWINkle_SQ01_SH01_Range_v006.blend + viewport_rendersq01.mp4",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1ELAJk0hdPS53K8iW2xIX4Fn6mbpvlK-I",
+          "name": "SQ01_SH01.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 7.0,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ01-SH02": {
         "status": "finalizing",
         "version": "v006",
         "note": "TWINkle_SQ01_SH01_Range_v006.blend + viewport_rendersq01.mp4",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1iHGc1afuWMKkJkEC-9tmgP1NvWRwCaRb",
+          "name": "SQ01_SH02.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 4.17,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ01-SH03": {
         "status": "finalizing",
         "version": "v006",
         "note": "TWINkle_SQ01_SH01_Range_v006.blend + viewport_rendersq01.mp4",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1fzuWwQhcvm3nItneBiSjzWFnTE8Cpamq",
+          "name": "SQ01_SH03.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 2.17,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ01-SH04": {
         "status": "finalizing",
         "version": "v006",
         "note": "TWINkle_SQ01_SH01_Range_v006.blend + viewport_rendersq01.mp4",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1UTOtlkT_IPFd9zP1TQ7YFeqGwRh_vgPA",
+          "name": "SQ01_SH04.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 2.67,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ02-SH01": {
         "status": "finalizing",
         "version": "v003",
         "note": "Fragment blocking and trails assembled in Master. Review frames 961–1110.",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "15I16j9iXuolUBLibgO8RfL2Tj8q-IsXZ",
+          "name": "SQ02_SH01.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 2.5,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ02-SH02": {
         "status": "finalizing",
         "version": "v024",
         "note": "Impact, Sola's energy web, and separation share the combined SH02–SH03 file. Review frames 1111–1410.",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1_5IHtEq_Efs2jIynNNc7AIlAZeWxu54t",
+          "name": "SQ02_SH02.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 5.0,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ02-SH03": {
         "status": "finalizing",
         "version": "v024",
         "note": "Top-down framing and passing debris share the combined SH02–SH03 file. Review frames 1411–1590.",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1GHhgCvMPoGYwHnamnS2NguP_w7XE4kLp",
+          "name": "SQ02_SH03.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 3.0,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ03-SH01": {
         "status": "finalizing",
         "version": "v002",
         "note": "Combined SH01–SH02 file driven by a single camera path moving alongside Sola, with background debris passes. Frames 1591–1880.",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1WppTDKKOU4DJdbLJpypTLiIoQYPq5RR9",
+          "name": "SQ03_SH01.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 4.83,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ03-SH02": {
         "status": "finalizing",
         "version": "v002",
         "note": "Continues directly from SH01 in the same file; Sola and Sora's trails turn off at the Inside Tunnel marker (F1890). Frames 1881–2120.",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1biFZkOodVLSmLmR8fOx_mQtIU-YgNI7R",
+          "name": "SQ03_SH02.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 4.0,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ03-SH03": {
         "status": "finalizing",
         "version": "v002",
         "note": "Sola and Sora set up with separate tumble pivots following Tunnel_path with the camera. Frames 2121–2210.",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1jdeBsT_M9bFe83bIuMBQLfh17_GgIJaO",
+          "name": "SQ03_SH03.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 1.5,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ04-SH01": {
         "status": "finalizing",
         "version": "v006",
         "note": "Sola's awakening, cosmic tangle wave, explosion flash, and tunnel transition blocked and approved on frames 2211–2700.",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1E8fFmxctkk_VRgDtspEoGPF-VIewaogq",
+          "name": "SQ04_SH01.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 8.17,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ04-SH02": {
         "status": "finalizing",
         "version": "v006",
         "note": "Straight Tunnel re-engaged from SH01's starting position. Blocking completed on frames 2701–2770.",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1SAz453GGOK3yApm9FiYGoRt4BsgMA5ha",
+          "name": "SQ04_SH02.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 1.17,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ04-SH03": {
         "status": "finalizing",
         "version": "v006",
         "note": "Sola POV inside Straight Tunnel with Sora's barrier and dedicated SH03 cloud path. Blocking completed on frames 2771–2870.",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "11xE-ujVdewXh8mZDGgBirEdpkuX9ZeMD",
+          "name": "SQ04_SH03.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 1.67,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ04-SH04": {
         "status": "finalizing",
         "version": "v006",
         "note": "Sola menahan benturan di Cosmic Cloud. Blocking selesai pada frame 2871–2970.",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1MsmW7VmYyQyPekH1P-KS0M2RxE6wj-QD",
+          "name": "SQ04_SH04.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 1.67,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ04-SH05": {
         "status": "finalizing",
         "version": "v006",
         "note": "Sola melihat Sora masuk warp di cabang tunnel, lalu melewati transition ring. Blocking selesai pada frame 2971–3270.",
-        "updatedAt": "2026-12-01T06:07:12+00:00"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "video": {
+          "fileId": "1Wpyb7O5c_6M5v07FAiAAZe3Qu_v2-4J-",
+          "name": "SQ04_SH05.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 5.0,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       },
       "SQ05-SH01": {
         "status": "todo",
@@ -1508,8 +1680,15 @@
         "status": "in_progress",
         "version": "Light_v017",
         "note": "Lookdev/lighting test Argon_v003 & Light_v017",
-        "updatedAt": "2026-11-25T13:54:31+00:00",
-        "thumbnail": "./thumbnails/lookdev/SQ01-SH01.webp"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "thumbnail": "./thumbnails/lookdev/SQ01-SH01.webp",
+        "video": {
+          "fileId": "1svHRCnoMICaNjMi_ewYASLTxu5Fqouct",
+          "name": "SQ01_SH01.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 3.04,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       }
     },
     "vfx": {},
@@ -1518,8 +1697,15 @@
         "status": "in_progress",
         "version": "Light_v017",
         "note": "Lookdev/lighting test Argon_v003 & Light_v017",
-        "updatedAt": "2026-11-25T13:54:31+00:00",
-        "thumbnail": "./thumbnails/lookdev/SQ01-SH01.webp"
+        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "thumbnail": "./thumbnails/lookdev/SQ01-SH01.webp",
+        "video": {
+          "fileId": "1ojP_bXwiTnRwdMBuVRtPsf4hVISHblTb",
+          "name": "SQ01_SH01.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 3.0,
+          "updatedAt": "2026-12-01T06:26:14+00:00"
+        }
       }
     },
     "rendering": {},

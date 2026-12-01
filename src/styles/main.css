@@ -197,6 +197,13 @@ select {
 }
 
 /* Telemetry Overall Pill */
+.hud-telemetry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
 .overall-pill {
   display: grid;
   grid-template-columns: auto auto;
@@ -206,6 +213,25 @@ select {
   background: var(--bg-deep);
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
+}
+
+.updated-pill {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 14px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+}
+
+.updated-value {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
 }
 
 .pill-label {

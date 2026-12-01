@@ -22,6 +22,8 @@ async function bootstrap(): Promise<void> {
   const overallPercentEl = must<HTMLElement>('#overall-percent');
   const overallMeterFillEl = must<HTMLElement>('#overall-meter-fill');
   const overallCountEl = must<HTMLElement>('#overall-count');
+  const lastUpdatedPillEl = must<HTMLElement>('#last-updated-pill');
+  const lastUpdatedValueEl = must<HTMLTimeElement>('#last-updated-value');
   const draftBadgeEl = must<HTMLElement>('#draft-badge');
 
   const btnOpenAbout = must<HTMLButtonElement>('#btn-open-about');
@@ -101,6 +103,27 @@ async function bootstrap(): Promise<void> {
     overallPercentEl.textContent = `${overall.percent}%`;
     overallMeterFillEl.style.width = `${overall.percent}%`;
     overallCountEl.textContent = `${overall.completedUnits}/${overall.totalUnits} units`;
+
+    const updatedRaw = doc.meta.updatedAt;
+    if (updatedRaw) {
+      const parsed = new Date(updatedRaw);
+      if (!Number.isNaN(parsed.getTime())) {
+        const formatted = parsed.toLocaleString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        });
+        lastUpdatedValueEl.textContent = formatted;
+        lastUpdatedValueEl.dateTime = updatedRaw;
+        lastUpdatedPillEl.title = `Last updated: ${parsed.toLocaleString()} (${updatedRaw})`;
+      } else {
+        lastUpdatedValueEl.textContent = updatedRaw;
+        lastUpdatedPillEl.title = `Last updated: ${updatedRaw}`;
+      }
+    }
 
     const adminUnlocked = store.isAdminUnlocked();
     btnEditMode.hidden = !adminUnlocked;
