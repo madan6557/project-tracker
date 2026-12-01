@@ -1,10 +1,4 @@
-import {
-  clearAdminToken,
-  connectDriveAdmin,
-  extractDriveId,
-  getCachedAdminToken,
-  scanDriveTree,
-} from '../services/googleDrive';
+import { extractDriveId, scanDriveTree } from '../services/googleDrive';
 import { store } from '../state/store';
 import { escapeHtml, wireModalDialog } from '../utils/dialogHelpers';
 
@@ -39,7 +33,6 @@ export class DataSyncDialog {
     const hasDraft = store.getHasDraft();
     const savedGhToken = localStorage.getItem(GH_TOKEN_STORAGE_KEY) ?? '';
     const driveCfg = store.getDriveConfig();
-    const driveToken = getCachedAdminToken();
 
     this.content.innerHTML = `
       <header class="dialog-header">
@@ -53,42 +46,32 @@ export class DataSyncDialog {
       ${this.statusMsg ? `<div class="feedback-banner" role="status">${escapeHtml(this.statusMsg)}</div>` : ''}
 
       <div class="sync-card">
-        <h3>1. Google Drive Media Storage &amp; Auto-Scan</h3>
+        <h3>1. Google Drive Review Media</h3>
         <p>
-          Visitors stream videos &amp; thumbnails read-only from your shared Google Drive folder (organized by Stage &amp; Sequence, e.g. <code>01_Blocking/SQ01/SH01.mp4</code>). Admin signs in with Google OAuth to upload files directly or scan updates into <code>progress.json</code>.
+          The tracker reads shared videos and thumbnails. Manage files in Drive, then link review media in Edit Mode or scan a shared review folder.
         </p>
 
         <label class="form-field">
-          <span>Root Google Drive Folder URL or ID (shared as "Anyone with the link → Viewer")</span>
+          <span>Review folder URL or ID (optional, for folder scanning)</span>
           <input type="text" id="drive-root-input" value="${escapeHtml(driveCfg.rootFolderId ?? '')}" placeholder="https://drive.google.com/drive/folders/... or Folder ID" />
         </label>
 
         <label class="form-field">
-          <span>Google Drive Public Read-Only API Key (enables HTML5 timeline scrubbing + 60 fps frame stepping for visitors)</span>
+          <span>Google Drive API key (optional, for folder scanning and direct playback)</span>
           <input type="text" id="drive-apikey-input" value="${escapeHtml(driveCfg.apiKey ?? '')}" placeholder="AIza... (restrict by HTTP referrer in Google Cloud)" />
-        </label>
-
-        <label class="form-field">
-          <span>Google OAuth 2.0 Web Client ID (Admin Read/Write only — used to upload &amp; manage folders)</span>
-          <input type="text" id="drive-clientid-input" value="${escapeHtml(driveCfg.oauthClientId ?? '')}" placeholder="123456-abc.apps.googleusercontent.com" />
         </label>
 
         <div class="dialog-actions" style="justify-content:flex-start;">
           <button type="button" class="btn btn-primary" id="btn-save-drive-cfg">Save Drive Settings</button>
-          <button type="button" class="btn btn-toggle" id="btn-drive-oauth">
-            ${driveToken ? '✓ Google Drive Connected (Reconnect)' : '🔑 Sign in with Google (Admin)'}
-          </button>
-          ${driveToken ? `<button type="button" class="btn" id="btn-drive-signout">Sign Out Drive</button>` : ''}
           <button type="button" class="btn" id="btn-drive-scan">🔍 Auto-Scan Drive Folders</button>
         </div>
 
         <details class="setup-guide-details">
-          <summary>Quick Setup Guide: Google Drive Folder Layout &amp; Cloud Credentials (2 min)</summary>
+          <summary>How to link review media</summary>
           <ol class="setup-guide-list">
-            <li>Create one root folder in Google Drive (e.g. <code>TWINkle_Tracker_Media</code>), click <strong>Share → Anyone with the link → Viewer</strong>, and paste its link/ID above.</li>
-            <li>Inside it, organize by stage &amp; sequence (or let the Admin upload button auto-create them): <code>01_Blocking/SQ01/SH01.mp4</code>, optional sequence reel <code>SQ01_Reel.mp4</code>, and optional stage reel <code>Blocking_Reel.mp4</code> directly in the stage folder.</li>
-            <li>For YouTube-style custom scrubbing &amp; frame stepping: enable <strong>Google Drive API</strong> in Google Cloud Console, create an <strong>API Key</strong> restricted to <em>Google Drive API</em> + referrers <code>twinkle.morneven.com/*</code> and <code>madan6557.github.io/*</code>. (Even before setting an API Key, videos still play via Drive’s built-in preview embed!)</li>
-            <li>For direct browser uploads: create an <strong>OAuth 2.0 Client ID (Web application)</strong> with Authorized JavaScript Origins <code>http://twinkle.morneven.com</code> and <code>https://twinkle.morneven.com</code>.</li>
+            <li>For public playback, share each review file with <strong>Anyone with the link → Viewer</strong>. Paste the file link into the stage, sequence, or shot in Edit Mode, then publish. These videos play in Drive’s preview player with no API key.</li>
+            <li>For folder scanning, use a folder reserved for shared review files, organized as <code>01_Blocking/SQ01/SH01.mp4</code>. An optional sequence reel can be named <code>SQ01_Reel.mp4</code>. Put a stage reel such as <code>Blocking_Reel.mp4</code> directly in the stage folder.</li>
+            <li>Folder scanning and the tracker’s direct video player use an API key. In Google Cloud, restrict the key to <strong>Google Drive API</strong> and the tracker’s HTTPS website referrer.</li>
           </ol>
         </details>
       </div>
@@ -136,31 +119,12 @@ export class DataSyncDialog {
     const readDriveInputs = () => ({
       rootFolderId: extractDriveId((this.content.querySelector('#drive-root-input') as HTMLInputElement).value),
       apiKey: (this.content.querySelector('#drive-apikey-input') as HTMLInputElement).value.trim(),
-      oauthClientId: (this.content.querySelector('#drive-clientid-input') as HTMLInputElement).value.trim(),
     });
 
     this.content.querySelector('#btn-save-drive-cfg')?.addEventListener('click', () => {
       const patch = readDriveInputs();
       store.updateDriveConfig(patch);
       this.statusMsg = 'Google Drive settings saved to local draft. Click Publish to make them live for visitors.';
-      this.render();
-    });
-
-    this.content.querySelector('#btn-drive-oauth')?.addEventListener('click', async () => {
-      const patch = readDriveInputs();
-      store.updateDriveConfig(patch);
-      try {
-        await connectDriveAdmin(patch.oauthClientId);
-        this.statusMsg = 'Signed in to Google Drive (Admin Read/Write active for this session).';
-      } catch (err) {
-        this.statusMsg = err instanceof Error ? err.message : 'Google Drive sign-in failed.';
-      }
-      this.render();
-    });
-
-    this.content.querySelector('#btn-drive-signout')?.addEventListener('click', () => {
-      clearAdminToken();
-      this.statusMsg = 'Signed out of Google Drive Admin session.';
       this.render();
     });
 
@@ -180,7 +144,6 @@ export class DataSyncDialog {
         const res = await scanDriveTree({
           rootFolderId: patch.rootFolderId,
           apiKey: patch.apiKey || undefined,
-          token: getCachedAdminToken() || undefined,
           stages: doc.stages,
           sequences: doc.sequences,
         });

@@ -1,10 +1,4 @@
-import {
-  connectDriveAdmin,
-  ensureStageSqFolder,
-  extractDriveId,
-  getCachedAdminToken,
-  uploadFileToDrive,
-} from '../services/googleDrive';
+import { extractDriveId } from '../services/googleDrive';
 import { STATUS_GLYPHS, STATUS_LABELS, STATUS_ORDER, store } from '../state/store';
 import type { ProgressStatus, SequenceDefinition, ShotDefinition } from '../types';
 import { escapeHtml, wireModalDialog } from '../utils/dialogHelpers';
@@ -19,7 +13,7 @@ export class InspectorDialog {
   private cinema: CinemaDialog;
   private activePlayer: VideoPlayer | null = null;
   private shotMediaTab: ShotMediaTab = 'stage_still';
-  private uploadStatusMsg = '';
+  private editStatusMsg = '';
 
   constructor(dialog: HTMLDialogElement, content: HTMLElement, cinema: CinemaDialog) {
     this.dialog = dialog;
@@ -40,36 +34,20 @@ export class InspectorDialog {
     }
   }
 
-  private async resolveUploadToken(): Promise<{ token: string; rootFolderId: string }> {
-    const cfg = store.getDriveConfig();
-    const rootFolderId = extractDriveId(cfg.rootFolderId ?? '');
-    if (!rootFolderId) {
-      throw new Error('Set your Google Drive Root Folder ID in Sync & Drive Settings first.');
-    }
-    let token = getCachedAdminToken();
-    if (!token) {
-      if (!cfg.oauthClientId?.trim()) {
-        throw new Error('Set your Google OAuth Client ID in Sync & Drive Settings to upload from the browser.');
-      }
-      token = await connectDriveAdmin(cfg.oauthClientId);
-    }
-    return { token, rootFolderId };
-  }
-
   openStage(stageId: string): void {
-    this.uploadStatusMsg = '';
+    this.editStatusMsg = '';
     this.renderStageModal(stageId);
     if (!this.dialog.open) this.dialog.showModal();
   }
 
   openSequence(seq: SequenceDefinition): void {
-    this.uploadStatusMsg = '';
+    this.editStatusMsg = '';
     this.renderSequenceModal(seq);
     if (!this.dialog.open) this.dialog.showModal();
   }
 
   openShot(sqId: string, shot: ShotDefinition): void {
-    this.uploadStatusMsg = '';
+    this.editStatusMsg = '';
     const stageId = store.getActiveStageId();
     const hasVideo = store.hasShotVideo(stageId, shot.id);
     this.shotMediaTab = hasVideo ? 'video' : 'stage_still';
@@ -128,14 +106,14 @@ export class InspectorDialog {
         <button type="button" class="btn" id="inspector-close-top" autofocus>Close</button>
       </header>
 
-      ${this.uploadStatusMsg ? `<div class="feedback-banner" role="status">${escapeHtml(this.uploadStatusMsg)}</div>` : ''}
+      ${this.editStatusMsg ? `<div class="feedback-banner" role="status">${escapeHtml(this.editStatusMsg)}</div>` : ''}
 
       ${
         hasPlayable
           ? `<div id="stage-video-host"></div>`
           : `<div class="empty-media-card">
                <strong>No Drive video linked for ${escapeHtml(activeStage.shortName)} yet</strong>
-               <p>Once a stage reel or sequence/shot clips are uploaded to this stage's Google Drive folder, you can stream the entire stage right here.</p>
+               <p>Link a stage reel or individual sequence and shot clips to play them here.</p>
              </div>`
       }
 
@@ -175,15 +153,8 @@ export class InspectorDialog {
                <div style="font-size:0.84rem; font-weight:600; color:var(--sola-topaz);">
                  Admin: Stage Reel &amp; Media (${escapeHtml(activeStage.shortName)})
                </div>
-               <div class="upload-row">
-                 <label class="btn btn-primary" style="cursor:pointer;">
-                   ⬆ Upload Stage Reel Video to Drive
-                   <input type="file" id="stage-video-file" accept="video/*,.mp4,.webm,.mov" hidden />
-                 </label>
-                 <span class="upload-progress-text" id="stage-upload-progress">Auto-places inside ${String(stageIdx + 1).padStart(2, '0')}_${escapeHtml(activeStage.shortName)}</span>
-               </div>
                <label class="form-field">
-                 <span>Or paste Stage Reel Google Drive URL / File ID</span>
+                 <span>Stage Reel Google Drive URL / File ID</span>
                  <input type="text" id="stage-reel-id-input" value="${escapeHtml(stageMedia.reelVideo?.fileId ?? '')}" placeholder="https://drive.google.com/file/d/.../view or File ID" />
                </label>
                <label class="form-field">
@@ -196,7 +167,7 @@ export class InspectorDialog {
              </div>`
           : adminUnlocked
             ? `<div class="sync-card">
-                 <p>Enable <strong>Edit Mode</strong> to upload a Stage Reel video or attach a Google Drive link for this stage.</p>
+                 <p>Enable <strong>Edit Mode</strong> to link a Stage Reel from Google Drive.</p>
                  <div><button type="button" class="btn btn-toggle" id="enable-edit-stage">✎ Enable Edit Mode</button></div>
                </div>`
             : ''
@@ -231,7 +202,7 @@ export class InspectorDialog {
       btn.addEventListener('click', () => {
         const seq = doc.sequences.find((s) => s.id === btn.dataset.openSeq);
         if (seq) {
-          this.uploadStatusMsg = '';
+          this.editStatusMsg = '';
           this.renderSequenceModal(seq);
         }
       });
@@ -252,41 +223,8 @@ export class InspectorDialog {
             : undefined,
           note,
         });
-        this.uploadStatusMsg = 'Saved stage media changes to local draft.';
+        this.editStatusMsg = 'Saved stage media changes to local draft.';
         this.renderStageModal(stageId);
-      });
-
-      this.content.querySelector<HTMLInputElement>('#stage-video-file')?.addEventListener('change', async (e) => {
-        const file = (e.target as HTMLInputElement).files?.[0];
-        if (!file) return;
-        const progEl = this.content.querySelector<HTMLElement>('#stage-upload-progress');
-        try {
-          if (progEl) progEl.textContent = 'Connecting to Google Drive...';
-          const { token, rootFolderId } = await this.resolveUploadToken();
-          const folderId = await ensureStageSqFolder({
-            token,
-            rootFolderId,
-            stageIdx,
-            stage: activeStage,
-          });
-          const ext = file.name.includes('.') ? file.name.slice(file.name.lastIndexOf('.')) : '.mp4';
-          const targetName = `${activeStage.shortName}_Reel${ext}`;
-          const uploaded = await uploadFileToDrive({
-            token,
-            parentFolderId: folderId,
-            file,
-            targetName,
-            onProgress: (pct) => {
-              if (progEl) progEl.textContent = `Uploading ${targetName}: ${pct}%`;
-            },
-          });
-          store.updateStageMedia(activeStage.id, { reelVideo: uploaded });
-          this.uploadStatusMsg = `Uploaded ${targetName} to Google Drive and linked it to ${activeStage.shortName}. Remember to Sync & Publish when ready.`;
-          this.renderStageModal(stageId);
-        } catch (err) {
-          this.uploadStatusMsg = err instanceof Error ? err.message : 'Google Drive upload failed.';
-          this.renderStageModal(stageId);
-        }
       });
     }
   }
@@ -360,14 +298,14 @@ export class InspectorDialog {
         </div>
       </header>
 
-      ${this.uploadStatusMsg ? `<div class="feedback-banner" role="status">${escapeHtml(this.uploadStatusMsg)}</div>` : ''}
+      ${this.editStatusMsg ? `<div class="feedback-banner" role="status">${escapeHtml(this.editStatusMsg)}</div>` : ''}
 
       ${
         hasPlayable
           ? `<div id="sq-video-host"></div>`
           : `<div class="empty-media-card">
                <strong>No Drive video linked for ${escapeHtml(seq.id)} in ${escapeHtml(activeStage.shortName)} yet</strong>
-               <p>Click any shot card below to inspect its storyboard frame and stage still, or upload a sequence reel / shot clip in Admin Mode.</p>
+               <p>Select a shot below to see its storyboard frame, stage still, and any linked video.</p>
              </div>`
       }
 
@@ -398,13 +336,6 @@ export class InspectorDialog {
                <div style="font-size:0.84rem; font-weight:600; color:var(--sola-topaz);">
                  Admin: Sequence Reel &amp; Bulk Status — ${escapeHtml(seq.id)} (${escapeHtml(activeStage.shortName)})
                </div>
-               <div class="upload-row">
-                 <label class="btn btn-primary" style="cursor:pointer;">
-                   ⬆ Upload ${escapeHtml(seq.id)} Reel to Drive
-                   <input type="file" id="sq-video-file" accept="video/*,.mp4,.webm,.mov" hidden />
-                 </label>
-                 <span class="upload-progress-text" id="sq-upload-progress">Folder: ${escapeHtml(activeStage.shortName)}/${escapeHtml(seq.id)}</span>
-               </div>
                <div class="inline-save-row">
                  <label class="form-field" style="flex:1;">
                    <span>Sequence Reel Google Drive URL / File ID</span>
@@ -416,7 +347,7 @@ export class InspectorDialog {
              </div>`
           : adminUnlocked
             ? `<div class="sync-card">
-                 <p>Enable <strong>Edit Mode</strong> to upload a Sequence Reel video or bulk-update all ${seq.shots.length} shots in ${escapeHtml(seq.id)}.</p>
+                 <p>Enable <strong>Edit Mode</strong> to link a Sequence Reel or bulk-update all ${seq.shots.length} shots in ${escapeHtml(seq.id)}.</p>
                  <div><button type="button" class="btn btn-toggle" id="enable-edit-sq">✎ Enable Edit Mode</button></div>
                </div>`
             : ''
@@ -443,7 +374,7 @@ export class InspectorDialog {
 
     this.content.querySelector('#inspector-close-top')?.addEventListener('click', () => this.dialog.close());
     this.content.querySelector('#back-to-stage-btn')?.addEventListener('click', () => {
-      this.uploadStatusMsg = '';
+      this.editStatusMsg = '';
       this.renderStageModal(activeStage.id);
     });
     this.content.querySelector('#enable-edit-sq')?.addEventListener('click', () => {
@@ -479,42 +410,8 @@ export class InspectorDialog {
               }
             : undefined,
         });
-        this.uploadStatusMsg = `Updated ${seq.id} reel link in local draft.`;
+        this.editStatusMsg = `Updated ${seq.id} reel link in local draft.`;
         this.renderSequenceModal(seq);
-      });
-
-      this.content.querySelector<HTMLInputElement>('#sq-video-file')?.addEventListener('change', async (e) => {
-        const file = (e.target as HTMLInputElement).files?.[0];
-        if (!file) return;
-        const progEl = this.content.querySelector<HTMLElement>('#sq-upload-progress');
-        try {
-          if (progEl) progEl.textContent = 'Connecting to Google Drive...';
-          const { token, rootFolderId } = await this.resolveUploadToken();
-          const folderId = await ensureStageSqFolder({
-            token,
-            rootFolderId,
-            stageIdx,
-            stage: activeStage,
-            sqFolderName: seq.folderName,
-          });
-          const ext = file.name.includes('.') ? file.name.slice(file.name.lastIndexOf('.')) : '.mp4';
-          const targetName = `${seq.id}_Reel${ext}`;
-          const uploaded = await uploadFileToDrive({
-            token,
-            parentFolderId: folderId,
-            file,
-            targetName,
-            onProgress: (pct) => {
-              if (progEl) progEl.textContent = `Uploading ${targetName}: ${pct}%`;
-            },
-          });
-          store.updateSequenceMedia(activeStage.id, seq.id, { reelVideo: uploaded });
-          this.uploadStatusMsg = `Uploaded ${targetName} to Google Drive and linked it to ${seq.id}.`;
-          this.renderSequenceModal(seq);
-        } catch (err) {
-          this.uploadStatusMsg = err instanceof Error ? err.message : 'Google Drive upload failed.';
-          this.renderSequenceModal(seq);
-        }
       });
     }
   }
@@ -632,7 +529,7 @@ export class InspectorDialog {
         </div>
       </header>
 
-      ${this.uploadStatusMsg ? `<div class="feedback-banner" role="status">${escapeHtml(this.uploadStatusMsg)}</div>` : ''}
+      ${this.editStatusMsg ? `<div class="feedback-banner" role="status">${escapeHtml(this.editStatusMsg)}</div>` : ''}
 
       ${mediaHtml}
 
@@ -684,17 +581,6 @@ export class InspectorDialog {
                  <span>Review / Technical Note</span>
                  <textarea id="shot-note-input" rows="2" placeholder="Camera framing, render budget, or review feedback...">${escapeHtml(entry.note ?? '')}</textarea>
                </label>
-               <div class="upload-row">
-                 <label class="btn btn-primary" style="cursor:pointer;">
-                   ⬆ Upload ${escapeHtml(shot.code)} Video to Drive
-                   <input type="file" id="shot-video-file" accept="video/*,.mp4,.webm,.mov" hidden />
-                 </label>
-                 <label class="btn" style="cursor:pointer;">
-                   ⬆ Upload Thumb to Drive
-                   <input type="file" id="shot-thumb-file" accept="image/*,.webp,.png,.jpg" hidden />
-                 </label>
-                 <span class="upload-progress-text" id="shot-upload-progress">${escapeHtml(activeStage.shortName)}/${escapeHtml(sqId)}</span>
-               </div>
                <label class="form-field">
                  <span>Google Drive Video URL / File ID (optional)</span>
                  <input type="text" id="shot-video-id-input" value="${escapeHtml(entry.video?.fileId ?? '')}" placeholder="https://drive.google.com/file/d/.../view or File ID" />
@@ -818,58 +704,8 @@ export class InspectorDialog {
           thumbDriveId: thumbDriveId || isDriveThumbUrl || undefined,
           thumbnail: thumbDriveId || isDriveThumbUrl ? undefined : rawThumb,
         });
-        this.uploadStatusMsg = `Saved changes for ${shot.fullCode}.`;
+        this.editStatusMsg = `Saved changes for ${shot.fullCode}.`;
         this.renderShotModal(sqId, shot);
-      });
-
-      const handleShotUpload = async (file: File, kind: 'video' | 'thumb') => {
-        const progEl = this.content.querySelector<HTMLElement>('#shot-upload-progress');
-        try {
-          if (progEl) progEl.textContent = 'Connecting to Google Drive...';
-          const { token, rootFolderId } = await this.resolveUploadToken();
-          const folderId = await ensureStageSqFolder({
-            token,
-            rootFolderId,
-            stageIdx,
-            stage: activeStage,
-            sqFolderName: seq?.folderName ?? sqId,
-          });
-          const defaultExt = kind === 'video' ? '.mp4' : '.webp';
-          const ext = file.name.includes('.') ? file.name.slice(file.name.lastIndexOf('.')) : defaultExt;
-          const targetName = `${shot.code}${ext}`;
-          const uploaded = await uploadFileToDrive({
-            token,
-            parentFolderId: folderId,
-            file,
-            targetName,
-            onProgress: (pct) => {
-              if (progEl) progEl.textContent = `Uploading ${targetName}: ${pct}%`;
-            },
-          });
-          if (kind === 'video') {
-            store.updateShotEntry(activeStage.id, shot.id, {
-              video: { ...uploaded, durationSec: shot.durationSec },
-            });
-            this.shotMediaTab = 'video';
-          } else {
-            store.updateShotEntry(activeStage.id, shot.id, { thumbDriveId: uploaded.fileId });
-            this.shotMediaTab = 'stage_still';
-          }
-          this.uploadStatusMsg = `Uploaded ${targetName} to Google Drive (${activeStage.shortName}/${sqId}).`;
-          this.renderShotModal(sqId, shot);
-        } catch (err) {
-          this.uploadStatusMsg = err instanceof Error ? err.message : 'Google Drive upload failed.';
-          this.renderShotModal(sqId, shot);
-        }
-      };
-
-      this.content.querySelector<HTMLInputElement>('#shot-video-file')?.addEventListener('change', (e) => {
-        const f = (e.target as HTMLInputElement).files?.[0];
-        if (f) void handleShotUpload(f, 'video');
-      });
-      this.content.querySelector<HTMLInputElement>('#shot-thumb-file')?.addEventListener('change', (e) => {
-        const f = (e.target as HTMLInputElement).files?.[0];
-        if (f) void handleShotUpload(f, 'thumb');
       });
     }
   }

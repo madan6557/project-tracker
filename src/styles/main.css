@@ -1807,19 +1807,6 @@ button.stage-core-node:hover {
   color: var(--text-muted);
 }
 
-.upload-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
-}
-
-.upload-progress-text {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: var(--sora-zircon);
-}
-
 .inline-save-row {
   display: flex;
   flex-wrap: wrap;

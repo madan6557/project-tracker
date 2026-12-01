@@ -18,6 +18,12 @@ const DRAFT_STORAGE_KEY_V2 = 'twinkle_tracker_draft_v2';
 const LEGACY_DRAFT_STORAGE_KEY_V1 = 'twinkle_tracker_draft_v1';
 const ADMIN_SESSION_KEY = 'twinkle_tracker_admin_v1';
 
+function readDriveConfig(config?: DriveConfig): DriveConfig {
+  if (!config) return {};
+  const { rootFolderId, apiKey, stageFolders } = config;
+  return { rootFolderId, apiKey, stageFolders };
+}
+
 interface SavedDraftPayload {
   progress?: Record<string, Record<string, ProgressEntry>>;
   drive?: DriveConfig;
@@ -105,7 +111,7 @@ class TrackerStore {
         const parsed = JSON.parse(savedV2) as SavedDraftPayload;
         if (parsed && typeof parsed === 'object') {
           if (parsed.progress) this.doc.progress = parsed.progress;
-          if (parsed.drive) this.doc.drive = parsed.drive;
+          if (parsed.drive) this.doc.drive = readDriveConfig(parsed.drive);
           if (parsed.stageMedia) this.doc.stageMedia = parsed.stageMedia;
           if (parsed.sequenceMedia) this.doc.sequenceMedia = parsed.sequenceMedia;
           this.hasDraft = true;
@@ -136,7 +142,7 @@ class TrackerStore {
       throw new Error(`Failed to load production progress data (HTTP ${resp.status}).`);
     }
     const raw = (await resp.json()) as ProjectProgressDocument;
-    if (!raw.drive) raw.drive = {};
+    raw.drive = readDriveConfig(raw.drive);
     if (!raw.stageMedia) raw.stageMedia = {};
     if (!raw.sequenceMedia) raw.sequenceMedia = {};
 
@@ -682,6 +688,7 @@ class TrackerStore {
     if (!parsed || !Array.isArray(parsed.stages) || !Array.isArray(parsed.sequences) || !parsed.progress) {
       throw new Error('Invalid progress.json file format.');
     }
+    parsed.drive = readDriveConfig(parsed.drive);
     this.doc = parsed;
     this.expandedSeqs = this.computeDefaultExpandedSeqs(this.activeStageId);
     this.persistDraft();

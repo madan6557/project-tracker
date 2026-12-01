@@ -3,7 +3,6 @@ export type ProgressStatus = 'todo' | 'in_progress' | 'review' | 'finalizing' | 
 export interface DriveConfig {
   rootFolderId?: string;
   apiKey?: string;
-  oauthClientId?: string;
   stageFolders?: Record<string, string>;
 }
 
