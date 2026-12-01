@@ -86,6 +86,10 @@
           <span class="btn-icon" aria-hidden="true">✎</span>
           <span>Edit Mode</span>
         </button>
+        <button type="button" class="btn" id="btn-open-feedback" hidden>
+          <span class="btn-icon" aria-hidden="true">✉</span>
+          <span>Feedback Inbox</span>
+        </button>
         <button type="button" class="btn btn-primary" id="btn-open-sync" hidden>
           <span class="btn-icon" aria-hidden="true">⇅</span>
           <span>Sync &amp; Drive</span>
@@ -197,6 +201,11 @@
   <!-- Admin Data Sync / Drive / GitHub Publish Native Modal -->
   <dialog id="sync-dialog" class="cosmic-dialog" closedby="any" aria-labelledby="sync-dialog-title">
     <div class="dialog-surface" id="sync-content"></div>
+  </dialog>
+
+  <!-- Admin Feedback Review Inbox Native Modal -->
+  <dialog id="feedback-dialog" class="cosmic-dialog feedback-dialog" closedby="any" aria-labelledby="feedback-dialog-title">
+    <div class="dialog-surface" id="feedback-content"></div>
   </dialog>
 
   <script type="module" src="./src/main.ts"></script>

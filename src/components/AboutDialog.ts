@@ -1,4 +1,6 @@
+import { FEEDBACK_CONFIG } from '../config/feedbackConfig';
 import { CHARACTER_PROFILES, FEEDBACK_TOPICS, PROJECT_OVERVIEW, STORY_ACTS } from '../data/projectLore';
+import { store } from '../state/store';
 import { escapeHtml, wireModalDialog } from '../utils/dialogHelpers';
 import type { CinemaDialog } from './CinemaDialog';
 
@@ -9,18 +11,29 @@ export class AboutDialog {
   private content: HTMLElement;
   private cinema: CinemaDialog;
   private onFocusSequence: (sqId: string) => void;
+  private onOpenAdminFeedback?: () => void;
   private activeTab: AboutTab = 'overview';
+
+  private fbAnonymous = true;
+  private fbReviewer = '';
+  private fbTopic = FEEDBACK_CONFIG.topics[0];
+  private fbTargetRef = '';
+  private fbMessage = '';
+  private fbSubmitting = false;
+  private fbBanner: { kind: 'success' | 'error'; text: string } | null = null;
 
   constructor(
     dialog: HTMLDialogElement,
     content: HTMLElement,
     cinema: CinemaDialog,
     onFocusSequence: (sqId: string) => void,
+    onOpenAdminFeedback?: () => void,
   ) {
     this.dialog = dialog;
     this.content = content;
     this.cinema = cinema;
     this.onFocusSequence = onFocusSequence;
+    this.onOpenAdminFeedback = onOpenAdminFeedback;
     wireModalDialog(this.dialog);
   }
 
@@ -125,10 +138,102 @@ export class AboutDialog {
         </div>
       `;
     } else {
+      const adminUnlocked = store.isAdminUnlocked();
+      const doc = store.getDoc();
+      const targetOptions: string[] = [''];
+      if (doc) {
+        for (const seq of doc.sequences) {
+          targetOptions.push(`${seq.id} — ${seq.title}`);
+          for (const sh of seq.shots) {
+            targetOptions.push(`${sh.id} (${seq.title})`);
+          }
+        }
+      }
+
       bodyHtml = `
-        <p class="about-intro-note">
-          This tracker is public so Blender artists and technical directors can inspect the film’s progression honestly — including rough blocking proxies and early lighting tests — and share blunt, actionable critique.
-        </p>
+        <div class="feedback-intro-row">
+          <p class="about-intro-note" style="margin:0;">
+            This tracker is public so Blender artists and technical directors can inspect the film’s progression honestly — including rough blocking proxies and early lighting tests — and share blunt, actionable critique.
+          </p>
+          ${
+            adminUnlocked && this.onOpenAdminFeedback
+              ? `<button type="button" class="btn btn-primary btn-chip" id="btn-about-open-inbox">✉ Open Feedback Inbox</button>`
+              : ''
+          }
+        </div>
+
+        <form class="sync-card feedback-form-card" id="public-feedback-form" novalidate>
+          <div class="feedback-form-head">
+            <div>
+              <h3>Send Production Feedback</h3>
+              <p class="about-muted-note" style="margin:0;">
+                Submitted directly to the TWINkle review form — no login required, completely anonymous by default.
+              </p>
+            </div>
+            <a class="btn btn-chip" href="${escapeHtml(FEEDBACK_CONFIG.formViewUrl)}" target="_blank" rel="noopener noreferrer">Open Google Form ↗</a>
+          </div>
+
+          ${
+            this.fbBanner
+              ? `<div class="feedback-banner ${this.fbBanner.kind === 'error' ? 'is-error' : ''}" role="status">${escapeHtml(this.fbBanner.text)}</div>`
+              : ''
+          }
+
+          <label class="feedback-anon-toggle">
+            <input type="checkbox" id="fb-anonymous-check" ${this.fbAnonymous ? 'checked' : ''} />
+            <span>Submit anonymously (no name or account recorded)</span>
+          </label>
+
+          <div class="feedback-form-grid">
+            ${
+              this.fbAnonymous
+                ? ''
+                : `<label class="form-field">
+                     <span>Your Name / Handle (optional)</span>
+                     <input type="text" id="fb-reviewer-input" value="${escapeHtml(this.fbReviewer)}" placeholder="e.g. Blender artist, @handle, or leave blank" maxlength="100" />
+                   </label>`
+            }
+            <label class="form-field">
+              <span>Topic / Area</span>
+              <select id="fb-topic-select">
+                ${FEEDBACK_CONFIG.topics
+                  .map(
+                    (topic) =>
+                      `<option value="${escapeHtml(topic)}" ${this.fbTopic === topic ? 'selected' : ''}>${escapeHtml(topic)}</option>`,
+                  )
+                  .join('')}
+              </select>
+            </label>
+            <label class="form-field">
+              <span>Sequence / Shot (optional)</span>
+              <select id="fb-target-select">
+                <option value="" ${this.fbTargetRef === '' ? 'selected' : ''}>General / Not shot-specific</option>
+                ${targetOptions
+                  .filter(Boolean)
+                  .map(
+                    (opt) =>
+                      `<option value="${escapeHtml(opt)}" ${this.fbTargetRef === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`,
+                  )
+                  .join('')}
+              </select>
+            </label>
+          </div>
+
+          <label class="form-field">
+            <span>Feedback / Critique *</span>
+            <textarea id="fb-message-input" rows="4" required placeholder="Share blunt, actionable thoughts on framing, timing, Cycles/OptiX tricks, Geometry Nodes, shading, or audio...">${escapeHtml(this.fbMessage)}</textarea>
+          </label>
+
+          <div class="dialog-actions" style="justify-content:space-between; align-items:center;">
+            <span class="about-muted-note" style="font-size:0.75rem;">
+              ${this.fbAnonymous ? 'Mode: Anonymous' : `Mode: Named (${escapeHtml(this.fbReviewer.trim() || 'Anonymous')})`}
+            </span>
+            <button type="submit" class="btn btn-primary" id="btn-submit-feedback" ${this.fbSubmitting ? 'disabled' : ''}>
+              ${this.fbSubmitting ? 'Sending...' : '✦ Send Feedback'}
+            </button>
+          </div>
+        </form>
+
         <div class="story-acts-list">
           ${FEEDBACK_TOPICS.map(
             (topic) => `
@@ -214,6 +319,78 @@ export class AboutDialog {
         this.dialog.close();
         this.onFocusSequence(sqId);
       });
+    });
+
+    this.content.querySelector('#btn-about-open-inbox')?.addEventListener('click', () => {
+      this.dialog.close();
+      this.onOpenAdminFeedback?.();
+    });
+
+    this.content.querySelector<HTMLInputElement>('#fb-anonymous-check')?.addEventListener('change', (e) => {
+      this.fbAnonymous = (e.target as HTMLInputElement).checked;
+      this.fbBanner = null;
+      this.render();
+    });
+
+    this.content.querySelector<HTMLInputElement>('#fb-reviewer-input')?.addEventListener('input', (e) => {
+      this.fbReviewer = (e.target as HTMLInputElement).value;
+    });
+
+    this.content.querySelector<HTMLSelectElement>('#fb-topic-select')?.addEventListener('change', (e) => {
+      this.fbTopic = (e.target as HTMLSelectElement).value;
+    });
+
+    this.content.querySelector<HTMLSelectElement>('#fb-target-select')?.addEventListener('change', (e) => {
+      this.fbTargetRef = (e.target as HTMLSelectElement).value;
+    });
+
+    this.content.querySelector<HTMLTextAreaElement>('#fb-message-input')?.addEventListener('input', (e) => {
+      this.fbMessage = (e.target as HTMLTextAreaElement).value;
+    });
+
+    this.content.querySelector<HTMLFormElement>('#public-feedback-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (this.fbSubmitting) return;
+      const msg = this.fbMessage.trim();
+      if (msg.length < 3) {
+        this.fbBanner = { kind: 'error', text: 'Please write your feedback or critique before submitting.' };
+        this.render();
+        return;
+      }
+
+      this.fbSubmitting = true;
+      this.fbBanner = null;
+      this.render();
+
+      try {
+        const body = new URLSearchParams();
+        body.set(FEEDBACK_CONFIG.fields.reviewer, this.fbAnonymous ? 'Anonymous' : this.fbReviewer.trim() || 'Anonymous');
+        body.set(FEEDBACK_CONFIG.fields.topic, this.fbTopic);
+        body.set(FEEDBACK_CONFIG.fields.targetRef, this.fbTargetRef);
+        body.set(FEEDBACK_CONFIG.fields.message, msg);
+
+        await fetch(FEEDBACK_CONFIG.formResponseUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: body.toString(),
+        });
+
+        this.fbMessage = '';
+        this.fbTargetRef = '';
+        this.fbBanner = {
+          kind: 'success',
+          text: '✓ Feedback submitted! Thank you for helping shape TWINkle.',
+        };
+      } catch {
+        this.fbBanner = {
+          kind: 'error',
+          text: 'Could not reach Google Forms directly (blocked by network/extension). Please use the "Open Google Form ↗" button above.',
+        };
+      } finally {
+        this.fbSubmitting = false;
+        this.render();
+      }
     });
   }
 }

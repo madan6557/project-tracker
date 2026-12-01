@@ -4,6 +4,7 @@ import './styles/main.css';
 import { AboutDialog } from './components/AboutDialog';
 import { CinemaDialog } from './components/CinemaDialog';
 import { DataSyncDialog } from './components/DataSyncDialog';
+import { FeedbackDialog } from './components/FeedbackDialog';
 import { InspectorDialog } from './components/InspectorDialog';
 import { ProgressionCanvas } from './components/ProgressionCanvas';
 import { StageSpine } from './components/StageSpine';
@@ -28,6 +29,7 @@ async function bootstrap(): Promise<void> {
 
   const btnOpenAbout = must<HTMLButtonElement>('#btn-open-about');
   const btnEditMode = must<HTMLButtonElement>('#btn-edit-mode');
+  const btnOpenFeedback = must<HTMLButtonElement>('#btn-open-feedback');
   const btnOpenSync = must<HTMLButtonElement>('#btn-open-sync');
   const btnStageOverview = must<HTMLButtonElement>('#btn-stage-overview');
 
@@ -60,6 +62,10 @@ async function bootstrap(): Promise<void> {
     must<HTMLDialogElement>('#sync-dialog'),
     must<HTMLElement>('#sync-content'),
   );
+  const feedbackDialog = new FeedbackDialog(
+    must<HTMLDialogElement>('#feedback-dialog'),
+    must<HTMLElement>('#feedback-content'),
+  );
 
   const stageSpine = new StageSpine(must<HTMLElement>('#stage-spine'), (stageId) => {
     inspector.openStage(stageId);
@@ -91,6 +97,7 @@ async function bootstrap(): Promise<void> {
       store.setViewMode('map');
       requestAnimationFrame(() => canvas.focusSequence(sqId));
     },
+    () => feedbackDialog.open(),
   );
 
   const renderAll = (): void => {
@@ -127,6 +134,7 @@ async function bootstrap(): Promise<void> {
 
     const adminUnlocked = store.isAdminUnlocked();
     btnEditMode.hidden = !adminUnlocked;
+    btnOpenFeedback.hidden = !adminUnlocked;
     btnOpenSync.hidden = !adminUnlocked;
     draftBadgeEl.hidden = !adminUnlocked || !store.getHasDraft();
 
@@ -165,6 +173,7 @@ async function bootstrap(): Promise<void> {
   btnOpenAbout.addEventListener('click', () => aboutDialog.open('overview'));
   btnStageOverview.addEventListener('click', () => inspector.openStage(store.getActiveStageId()));
   btnEditMode.addEventListener('click', () => store.toggleEditMode());
+  btnOpenFeedback.addEventListener('click', () => feedbackDialog.open());
   btnOpenSync.addEventListener('click', () => syncDialog.open());
 
   // Secret owner unlock: Ctrl+Shift+E on desktop, or 5 rapid taps on brand logo/emblem on mobile

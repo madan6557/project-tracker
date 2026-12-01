@@ -2310,16 +2310,176 @@ dialog.about-dialog {
   gap: 6px;
 }
 
+/* Public Anonymous Feedback Form & Admin Feedback Inbox Modal */
+.feedback-intro-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.feedback-form-card {
+  display: grid;
+  gap: 12px;
+  border-color: color-mix(in oklab, var(--sola-topaz) 38%, var(--border-subtle));
+  background: linear-gradient(
+    165deg,
+    color-mix(in oklab, var(--sola-topaz) 6%, var(--bg-panel)),
+    color-mix(in oklab, var(--bg-deep) 92%, transparent)
+  );
+}
+
+.feedback-form-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.feedback-anon-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.feedback-anon-toggle input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--sola-topaz);
+  cursor: pointer;
+}
+
+.feedback-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.feedback-banner.is-error {
+  border-color: color-mix(in oklab, #ff6b81 65%, var(--border-subtle));
+  background: color-mix(in oklab, #ff6b81 14%, var(--bg-deep));
+  color: #ffc2cc;
+}
+
+dialog.feedback-dialog {
+  width: min(1080px, calc(100vw - 24px));
+  max-height: 90dvh;
+}
+
+.feedback-inbox-body {
+  display: grid;
+  gap: 12px;
+}
+
+.feedback-sheet-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.feedback-sheet-frame-wrap {
+  width: 100%;
+  height: min(58dvh, 560px);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  background: #0b1224;
+}
+
+.feedback-sheet-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.feedback-import-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.feedback-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.4fr) minmax(150px, 1fr) minmax(140px, 0.8fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.feedback-inline-input,
+.feedback-inline-select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+}
+
+.feedback-cards-list {
+  display: grid;
+  gap: 10px;
+}
+
+.feedback-item-card.is-reviewed {
+  opacity: 0.68;
+  border-color: color-mix(in oklab, var(--mint-finalizing) 40%, var(--border-subtle));
+}
+
+.feedback-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.feedback-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+}
+
+.feedback-item-time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.feedback-item-body {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
 @media (max-width: 780px) {
   .about-hero-card,
-  .character-card {
+  .character-card,
+  .feedback-filter-bar {
     grid-template-columns: minmax(0, 1fr);
   }
   .character-portrait-btn {
     max-height: 280px;
   }
   dialog.cinema-dialog,
-  dialog.about-dialog {
+  dialog.about-dialog,
+  dialog.feedback-dialog {
     width: calc(100vw - 14px);
     max-height: 94dvh;
   }
