@@ -11,7 +11,7 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-11-30T08:52:05+00:00"
+    "updatedAt": "2026-12-01T06:07:12+00:00"
   },
   "drive": {},
   "stages": [
@@ -302,7 +302,7 @@
           "summary": "Sola wakes inside the Cosmic Tunnel while an approaching cosmic wave stretches flat behind them and detonates into an infinity-shaped burst. A green shockwave closes in, forcing them through a blue-violet wormhole shift.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH01.webp",
           "stages": {
-            "blocking": "done"
+            "blocking": "finalizing"
           }
         },
         {
@@ -318,7 +318,7 @@
           "summary": "Symmetrical front medium inside the Cosmic Tunnel: Sola holds focus forward while the tunnel's curved rib lines, concentric rings, and dense speed particles whip past.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH02.webp",
           "stages": {
-            "blocking": "done"
+            "blocking": "finalizing"
           }
         },
         {
@@ -334,7 +334,7 @@
           "summary": "The Cosmic Tunnel intersects a storming Cosmic Cloud. Sola throws an energy barrier over Sora just before impact, framed against sweeping curved tunnel lines and rushing speed particles.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH03.webp",
           "stages": {
-            "blocking": "done"
+            "blocking": "finalizing"
           }
         },
         {
@@ -350,7 +350,7 @@
           "summary": "Inside the Cosmic Cloud storm: lightning flickers through swirling micro-particles as Sola shields their face and bright yellow surface motes shear off under particle drag.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH04.webp",
           "stages": {
-            "blocking": "done"
+            "blocking": "finalizing"
           }
         },
         {
@@ -366,7 +366,7 @@
           "summary": "Near the far edge of the Cosmic Cloud, Sora vanishes into thick storm mist and reappears down an alternate Cosmic Tunnel branch, plunging into another wormhole with Sola close behind.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH05.webp",
           "stages": {
-            "blocking": "done"
+            "blocking": "finalizing"
           }
         }
       ]
@@ -1140,94 +1140,94 @@
   "progress": {
     "blocking": {
       "SQ01-SH01": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v006",
         "note": "TWINkle_SQ01_SH01_Range_v006.blend + viewport_rendersq01.mp4",
-        "updatedAt": "2026-11-25T15:42:22.936Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ01-SH02": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v006",
         "note": "TWINkle_SQ01_SH01_Range_v006.blend + viewport_rendersq01.mp4",
-        "updatedAt": "2026-11-25T15:42:30.782Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ01-SH03": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v006",
         "note": "TWINkle_SQ01_SH01_Range_v006.blend + viewport_rendersq01.mp4",
-        "updatedAt": "2026-11-25T15:42:35.122Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ01-SH04": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v006",
         "note": "TWINkle_SQ01_SH01_Range_v006.blend + viewport_rendersq01.mp4",
-        "updatedAt": "2026-11-25T15:42:41.424Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ02-SH01": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v003",
         "note": "Fragment blocking and trails assembled in Master. Review frames 961–1110.",
-        "updatedAt": "2026-11-26T11:00:50Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ02-SH02": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v024",
         "note": "Impact, Sola's energy web, and separation share the combined SH02–SH03 file. Review frames 1111–1410.",
-        "updatedAt": "2026-11-26T11:00:50Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ02-SH03": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v024",
         "note": "Top-down framing and passing debris share the combined SH02–SH03 file. Review frames 1411–1590.",
-        "updatedAt": "2026-11-26T11:00:50Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ03-SH01": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v002",
         "note": "Combined SH01–SH02 file driven by a single camera path moving alongside Sola, with background debris passes. Frames 1591–1880.",
-        "updatedAt": "2026-11-27T09:04:32Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ03-SH02": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v002",
         "note": "Continues directly from SH01 in the same file; Sola and Sora's trails turn off at the Inside Tunnel marker (F1890). Frames 1881–2120.",
-        "updatedAt": "2026-11-27T09:04:32Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ03-SH03": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v002",
         "note": "Sola and Sora set up with separate tumble pivots following Tunnel_path with the camera. Frames 2121–2210.",
-        "updatedAt": "2026-11-27T16:34:23Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ04-SH01": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v006",
         "note": "Sola's awakening, cosmic tangle wave, explosion flash, and tunnel transition blocked and approved on frames 2211–2700.",
-        "updatedAt": "2026-12-01T04:59:39Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ04-SH02": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v006",
         "note": "Straight Tunnel re-engaged from SH01's starting position. Blocking completed on frames 2701–2770.",
-        "updatedAt": "2026-12-01T04:59:39Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ04-SH03": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v006",
         "note": "Sola POV inside Straight Tunnel with Sora's barrier and dedicated SH03 cloud path. Blocking completed on frames 2771–2870.",
-        "updatedAt": "2026-12-01T04:59:39Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ04-SH04": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v006",
         "note": "Sola menahan benturan di Cosmic Cloud. Blocking selesai pada frame 2871–2970.",
-        "updatedAt": "2026-12-01T04:59:39Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ04-SH05": {
-        "status": "done",
+        "status": "finalizing",
         "version": "v006",
         "note": "Sola melihat Sora masuk warp di cabang tunnel, lalu melewati transition ring. Blocking selesai pada frame 2971–3270.",
-        "updatedAt": "2026-12-01T04:59:39Z"
+        "updatedAt": "2026-12-01T06:07:12+00:00"
       },
       "SQ05-SH01": {
         "status": "todo",
