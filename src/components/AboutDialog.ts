@@ -3,6 +3,7 @@ import { CHARACTER_PROFILES, FEEDBACK_TOPICS, PROJECT_OVERVIEW, STORY_ACTS } fro
 import { store } from '../state/store';
 import { escapeHtml, wireModalDialog } from '../utils/dialogHelpers';
 import type { CinemaDialog } from './CinemaDialog';
+import { renderCosmicSelect, wireCosmicSelect, type CosmicSelectOption } from './CosmicSelect';
 
 type AboutTab = 'overview' | 'characters' | 'story' | 'feedback';
 
@@ -140,12 +141,26 @@ export class AboutDialog {
     } else {
       const adminUnlocked = store.isAdminUnlocked();
       const doc = store.getDoc();
-      const targetOptions: string[] = [''];
+      const topicSelectOptions: CosmicSelectOption[] = FEEDBACK_CONFIG.topics.map((t) => ({
+        value: t,
+        label: t,
+      }));
+      const targetSelectOptions: CosmicSelectOption[] = [
+        { value: '', label: 'General / Not shot-specific' },
+      ];
       if (doc) {
         for (const seq of doc.sequences) {
-          targetOptions.push(`${seq.id} — ${seq.title}`);
+          targetSelectOptions.push({
+            value: `${seq.id} — ${seq.title}`,
+            label: `${seq.id} — ${seq.title}`,
+            meta: `${seq.shots.length} shots`,
+          });
           for (const sh of seq.shots) {
-            targetOptions.push(`${sh.id} (${seq.title})`);
+            targetSelectOptions.push({
+              value: `${sh.id} (${seq.title})`,
+              label: `${sh.id} · ${seq.title}`,
+              meta: sh.timeRange,
+            });
           }
         }
       }
@@ -193,30 +208,26 @@ export class AboutDialog {
                      <input type="text" id="fb-reviewer-input" value="${escapeHtml(this.fbReviewer)}" placeholder="e.g. @handle or display name (leave blank for Anonymous)" maxlength="100" />
                    </label>`
             }
-            <label class="form-field">
+            <div class="form-field">
               <span>Topic / Area</span>
-              <select id="fb-topic-select">
-                ${FEEDBACK_CONFIG.topics
-                  .map(
-                    (topic) =>
-                      `<option value="${escapeHtml(topic)}" ${this.fbTopic === topic ? 'selected' : ''}>${escapeHtml(topic)}</option>`,
-                  )
-                  .join('')}
-              </select>
-            </label>
-            <label class="form-field">
+              ${renderCosmicSelect({
+                id: 'fb-topic-select',
+                value: this.fbTopic,
+                options: topicSelectOptions,
+                ariaLabel: 'Topic or area',
+              })}
+            </div>
+            <div class="form-field">
               <span>Sequence / Shot (optional)</span>
-              <select id="fb-target-select">
-                <option value="" ${this.fbTargetRef === '' ? 'selected' : ''}>General / Not shot-specific</option>
-                ${targetOptions
-                  .filter(Boolean)
-                  .map(
-                    (opt) =>
-                      `<option value="${escapeHtml(opt)}" ${this.fbTargetRef === opt ? 'selected' : ''}>${escapeHtml(opt)}</option>`,
-                  )
-                  .join('')}
-              </select>
-            </label>
+              ${renderCosmicSelect({
+                id: 'fb-target-select',
+                value: this.fbTargetRef,
+                options: targetSelectOptions,
+                searchable: true,
+                searchPlaceholder: 'Search SQ01, SH02, Wormhole...',
+                ariaLabel: 'Related sequence or shot',
+              })}
+            </div>
           </div>
 
           <label class="form-field">
@@ -336,12 +347,12 @@ export class AboutDialog {
       this.fbReviewer = (e.target as HTMLInputElement).value;
     });
 
-    this.content.querySelector<HTMLSelectElement>('#fb-topic-select')?.addEventListener('change', (e) => {
-      this.fbTopic = (e.target as HTMLSelectElement).value;
+    wireCosmicSelect(this.content, 'fb-topic-select', (val) => {
+      this.fbTopic = val;
     });
 
-    this.content.querySelector<HTMLSelectElement>('#fb-target-select')?.addEventListener('change', (e) => {
-      this.fbTargetRef = (e.target as HTMLSelectElement).value;
+    wireCosmicSelect(this.content, 'fb-target-select', (val) => {
+      this.fbTargetRef = val;
     });
 
     this.content.querySelector<HTMLTextAreaElement>('#fb-message-input')?.addEventListener('input', (e) => {

@@ -7,6 +7,7 @@ import {
 } from '../config/feedbackConfig';
 import { store } from '../state/store';
 import { escapeHtml, wireModalDialog } from '../utils/dialogHelpers';
+import { renderCosmicSelect, wireCosmicSelect, type CosmicSelectOption } from './CosmicSelect';
 
 type InboxTab = 'live_sheet' | 'card_review';
 
@@ -194,7 +195,18 @@ export class FeedbackDialog {
         </div>
       `;
     } else {
-      const topicOptions = ['all', ...Array.from(new Set([...FEEDBACK_CONFIG.topics, ...this.items.map((i) => i.topic)]))];
+      const topicSelectOptions: CosmicSelectOption[] = [
+        { value: 'all', label: 'All Topics' },
+        ...Array.from(new Set([...FEEDBACK_CONFIG.topics, ...this.items.map((i) => i.topic)])).map((t) => ({
+          value: t,
+          label: t,
+        })),
+      ];
+      const stateSelectOptions: CosmicSelectOption[] = [
+        { value: 'all', label: `All (${this.items.length})` },
+        { value: 'unreviewed', label: `Unreviewed (${unreviewedCount})` },
+        { value: 'reviewed', label: `Reviewed (${this.items.length - unreviewedCount})` },
+      ];
       bodyHtml = `
         <div class="sync-card">
           <div class="feedback-import-row">
@@ -217,19 +229,18 @@ export class FeedbackDialog {
             this.items.length > 0
               ? `<div class="feedback-filter-bar">
                    <input type="search" id="feedback-search-input" class="feedback-inline-input" value="${escapeHtml(this.searchQuery)}" placeholder="Search critique, shot, or reviewer..." />
-                   <select id="feedback-topic-filter" class="feedback-inline-select" aria-label="Filter by topic">
-                     ${topicOptions
-                       .map(
-                         (t) =>
-                           `<option value="${escapeHtml(t)}" ${this.topicFilter === t ? 'selected' : ''}>${t === 'all' ? 'All Topics' : escapeHtml(t)}</option>`,
-                       )
-                       .join('')}
-                   </select>
-                   <select id="feedback-state-filter" class="feedback-inline-select" aria-label="Filter by review state">
-                     <option value="all" ${this.showFilter === 'all' ? 'selected' : ''}>All (${this.items.length})</option>
-                     <option value="unreviewed" ${this.showFilter === 'unreviewed' ? 'selected' : ''}>Unreviewed (${unreviewedCount})</option>
-                     <option value="reviewed" ${this.showFilter === 'reviewed' ? 'selected' : ''}>Reviewed (${this.items.length - unreviewedCount})</option>
-                   </select>
+                   ${renderCosmicSelect({
+                     id: 'feedback-topic-filter',
+                     value: this.topicFilter,
+                     options: topicSelectOptions,
+                     ariaLabel: 'Filter by topic',
+                   })}
+                   ${renderCosmicSelect({
+                     id: 'feedback-state-filter',
+                     value: this.showFilter,
+                     options: stateSelectOptions,
+                     ariaLabel: 'Filter by review state',
+                   })}
                  </div>`
               : ''
           }
@@ -353,13 +364,13 @@ export class FeedbackDialog {
       }
     });
 
-    this.content.querySelector<HTMLSelectElement>('#feedback-topic-filter')?.addEventListener('change', (e) => {
-      this.topicFilter = (e.target as HTMLSelectElement).value;
+    wireCosmicSelect(this.content, 'feedback-topic-filter', (val) => {
+      this.topicFilter = val;
       this.render();
     });
 
-    this.content.querySelector<HTMLSelectElement>('#feedback-state-filter')?.addEventListener('change', (e) => {
-      this.showFilter = (e.target as HTMLSelectElement).value as 'all' | 'unreviewed' | 'reviewed';
+    wireCosmicSelect(this.content, 'feedback-state-filter', (val) => {
+      this.showFilter = val as 'all' | 'unreviewed' | 'reviewed';
       this.render();
     });
 
