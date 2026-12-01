@@ -355,7 +355,10 @@
           "timeRange": "00:49.5 – 00:54.5",
           "durationSec": 5.0,
           "summary": "Near the far edge of the Cosmic Cloud, Sora vanishes into thick storm mist and reappears down an alternate Cosmic Tunnel branch, plunging into another wormhole with Sola close behind.",
-          "refThumbnail": "./thumbnails/animatic/SQ04-SH05.webp"
+          "refThumbnail": "./thumbnails/animatic/SQ04-SH05.webp",
+          "stages": {
+            "blocking": "review"
+          }
         }
       ]
     },
@@ -1212,10 +1215,10 @@
         "updatedAt": "2026-12-01T03:23:27Z"
       },
       "SQ04-SH05": {
-        "status": "in_progress",
-        "version": "v001",
-        "note": "Seeded from SQ03 SH03's ending pose and position at frame 2210. Assets staged for blocking from frame 2971 with clean keyframes.",
-        "updatedAt": "2026-11-27T17:11:13Z"
+        "status": "review",
+        "version": "v006",
+        "note": "Sola melihat Sora masuk warp di cabang tunnel, lalu melewati transition ring. Blocking siap direview pada frame 2971–3270.",
+        "updatedAt": "2026-12-01T04:45:39Z"
       },
       "SQ05-SH01": {
         "status": "todo",
