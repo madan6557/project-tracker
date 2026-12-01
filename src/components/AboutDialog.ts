@@ -188,9 +188,9 @@ export class AboutDialog {
             ${
               this.fbAnonymous
                 ? ''
-                : `<label class="form-field">
+                : `<label class="form-field feedback-field-full">
                      <span>Your Name / Handle (optional)</span>
-                     <input type="text" id="fb-reviewer-input" value="${escapeHtml(this.fbReviewer)}" placeholder="e.g. Blender artist, @handle, or leave blank" maxlength="100" />
+                     <input type="text" id="fb-reviewer-input" value="${escapeHtml(this.fbReviewer)}" placeholder="e.g. @handle or display name (leave blank for Anonymous)" maxlength="100" />
                    </label>`
             }
             <label class="form-field">
