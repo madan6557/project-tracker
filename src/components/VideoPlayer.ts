@@ -130,6 +130,7 @@ export class VideoPlayer {
     }
 
     const driveCfg = store.getDriveConfig();
+    const adminUnlocked = store.isAdminUnlocked();
     const streamUrl = getDriveStreamUrl(activeItem.fileId, driveCfg.apiKey);
     const showEmbed = this.useEmbedFallback || !streamUrl;
     const hasBothModes = Boolean(this.bundle.reel && this.bundle.playlist.length > 0);
@@ -174,11 +175,13 @@ export class VideoPlayer {
              <strong>${escapeHtml(activeItem.label)}</strong>
              <span>${escapeHtml(activeItem.sublabel)}</span>
              ${
-               !driveCfg.apiKey
-                 ? `<span class="vp-hint-tag">Using Drive Preview player (add a Drive Public API Key in Admin for frame-by-frame scrubbing)</span>`
-                 : this.fallbackNote
-                   ? `<span class="vp-hint-tag">${escapeHtml(this.fallbackNote)}</span>`
-                   : ''
+               adminUnlocked
+                 ? !driveCfg.apiKey
+                   ? `<span class="vp-hint-tag">Using Drive Preview player (add a Drive Public API Key in Admin for frame-by-frame scrubbing)</span>`
+                   : this.fallbackNote
+                     ? `<span class="vp-hint-tag">${escapeHtml(this.fallbackNote)}</span>`
+                     : ''
+                 : ''
              }
            </div>
            <div class="vp-controls-right">

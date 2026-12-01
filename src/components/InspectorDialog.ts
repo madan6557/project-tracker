@@ -111,10 +111,15 @@ export class InspectorDialog {
       ${
         hasPlayable
           ? `<div id="stage-video-host"></div>`
-          : `<div class="empty-media-card">
-               <strong>No Drive video linked for ${escapeHtml(activeStage.shortName)} yet</strong>
-               <p>Link a stage reel or individual sequence and shot clips to play them here.</p>
-             </div>`
+          : adminUnlocked
+            ? `<div class="empty-media-card">
+                 <strong>No Drive video linked for ${escapeHtml(activeStage.shortName)} yet</strong>
+                 <p>Link a stage reel or individual sequence and shot clips to play them here.</p>
+               </div>`
+            : `<div class="empty-media-card">
+                 <strong>No preview video published for ${escapeHtml(activeStage.shortName)} yet</strong>
+                 <p>Stage reels and shot previews will appear here as this stage progresses.</p>
+               </div>`
       }
 
       <div class="sync-card">
@@ -303,10 +308,15 @@ export class InspectorDialog {
       ${
         hasPlayable
           ? `<div id="sq-video-host"></div>`
-          : `<div class="empty-media-card">
-               <strong>No Drive video linked for ${escapeHtml(seq.id)} in ${escapeHtml(activeStage.shortName)} yet</strong>
-               <p>Select a shot below to see its storyboard frame, stage still, and any linked video.</p>
-             </div>`
+          : adminUnlocked
+            ? `<div class="empty-media-card">
+                 <strong>No Drive video linked for ${escapeHtml(seq.id)} in ${escapeHtml(activeStage.shortName)} yet</strong>
+                 <p>Select a shot below to see its storyboard frame, stage still, and any linked video.</p>
+               </div>`
+            : `<div class="empty-media-card">
+                 <strong>No preview video published for ${escapeHtml(seq.id)} in ${escapeHtml(activeStage.shortName)} yet</strong>
+                 <p>Select a shot below to view its storyboard reference and production details.</p>
+               </div>`
       }
 
       <div class="spec-grid">
