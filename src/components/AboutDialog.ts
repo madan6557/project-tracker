@@ -1,5 +1,5 @@
 import { FEEDBACK_CONFIG } from '../config/feedbackConfig';
-import { CHARACTER_PROFILES, FEEDBACK_TOPICS, PROJECT_OVERVIEW, STORY_ACTS } from '../data/projectLore';
+import { CHARACTER_PROFILES, PROJECT_OVERVIEW, STORY_ACTS } from '../data/projectLore';
 import { store } from '../state/store';
 import { escapeHtml, wireModalDialog } from '../utils/dialogHelpers';
 import type { CinemaDialog } from './CinemaDialog';
@@ -46,10 +46,10 @@ export class AboutDialog {
 
   private render(): void {
     const tabBtns: Array<{ id: AboutTab; label: string }> = [
-      { id: 'overview', label: 'Overview & Specs' },
-      { id: 'characters', label: 'Characters · Sola & Sora' },
-      { id: 'story', label: 'Story & 5-Act Arc' },
-      { id: 'feedback', label: 'Feedback Guide' },
+      { id: 'overview', label: 'Overview' },
+      { id: 'characters', label: 'Characters' },
+      { id: 'story', label: 'Story' },
+      { id: 'feedback', label: 'Feedback' },
     ];
 
     let bodyHtml = '';
@@ -61,15 +61,13 @@ export class AboutDialog {
             <span class="about-zoom-chip">⛶ Enlarge</span>
           </button>
           <div class="about-hero-copy">
-            <h3>What is TWINkle?</h3>
+            <h3>Twin Sparkle</h3>
             <p>${escapeHtml(PROJECT_OVERVIEW.premise)}</p>
-            <p class="about-muted-note"><strong>Title Wordplay:</strong> ${escapeHtml(PROJECT_OVERVIEW.titleMeaning)}</p>
-            <p class="about-muted-note"><strong>Visual Direction:</strong> ${escapeHtml(PROJECT_OVERVIEW.visualTone)}</p>
           </div>
         </div>
 
         <div>
-          <h3 class="about-section-heading">Production &amp; Workstation Specs</h3>
+          <h3 class="about-section-heading">Production Specs</h3>
           <div class="spec-grid about-specs-grid">
             ${PROJECT_OVERVIEW.techSpecs
               .map(
@@ -87,7 +85,7 @@ export class AboutDialog {
     } else if (this.activeTab === 'characters') {
       bodyHtml = `
         <p class="about-intro-note">
-          <strong>Jewerlian</strong> twins — cosmic beings formed around crystalline cores who adopt humanoid shapes after leaving the opening wormhole so they can navigate tight structures and currents. Model, rig polish, and transformation transitions are currently in active development.
+          <strong>Jewerlian</strong> twins who can take humanoid form.
         </p>
         <div class="character-cards-grid">
           ${CHARACTER_PROFILES.map(
@@ -102,9 +100,7 @@ export class AboutDialog {
                     <h3>${escapeHtml(ch.name)}</h3>
                     <span class="version-pill">${escapeHtml(ch.code)} · ${escapeHtml(ch.species)}</span>
                   </div>
-                  <div class="character-gem-line">Native Form: <strong>${escapeHtml(ch.gemstone)}</strong></div>
-                  <p>${escapeHtml(ch.roleSummary)}</p>
-                  <p class="about-muted-note">${escapeHtml(ch.visualNotes)}</p>
+                  <div class="character-gem-line">Gemstone <strong>${escapeHtml(ch.gemstone)}</strong></div>
                 </div>
               </article>
             `,
@@ -113,9 +109,6 @@ export class AboutDialog {
       `;
     } else if (this.activeTab === 'story') {
       bodyHtml = `
-        <p class="about-intro-note">
-          Structured around five musical movements in <strong>Ryan Taubert — Marvel (cut)</strong> (00:00–03:00). Click any sequence pill to jump straight to that cluster on the Star Map.
-        </p>
         <div class="story-acts-list">
           ${STORY_ACTS.map(
             (act) => `
@@ -166,23 +159,20 @@ export class AboutDialog {
       }
 
       bodyHtml = `
-        <div class="feedback-intro-row">
-          <p class="about-intro-note" style="margin:0;">
-            This tracker is public so Blender artists and technical directors can inspect the film’s progression honestly — including rough blocking proxies and early lighting tests — and share blunt, actionable critique.
-          </p>
-          ${
-            adminUnlocked && this.onOpenAdminFeedback
-              ? `<button type="button" class="btn btn-primary btn-chip" id="btn-about-open-inbox">✉ Open Feedback Inbox</button>`
-              : ''
-          }
-        </div>
+        ${
+          adminUnlocked && this.onOpenAdminFeedback
+            ? `<div class="feedback-intro-row">
+                 <button type="button" class="btn btn-primary btn-chip" id="btn-about-open-inbox">Open Feedback Inbox</button>
+               </div>`
+            : ''
+        }
 
         <form class="sync-card feedback-form-card" id="public-feedback-form" novalidate>
           <div class="feedback-form-head">
             <div>
-              <h3>Send Production Feedback</h3>
+              <h3>Review Notes</h3>
               <p class="about-muted-note" style="margin:0;">
-                Submitted directly to the TWINkle review form — no login required, completely anonymous by default.
+                Name is optional.
               </p>
             </div>
             <a class="btn btn-chip" href="${escapeHtml(FEEDBACK_CONFIG.formViewUrl)}" target="_blank" rel="noopener noreferrer">Open Google Form ↗</a>
@@ -196,7 +186,7 @@ export class AboutDialog {
 
           <label class="feedback-anon-toggle">
             <input type="checkbox" id="fb-anonymous-check" ${this.fbAnonymous ? 'checked' : ''} />
-            <span>Submit anonymously (no name or account recorded)</span>
+            <span>Send without a name</span>
           </label>
 
           <div class="feedback-form-grid">
@@ -204,12 +194,12 @@ export class AboutDialog {
               this.fbAnonymous
                 ? ''
                 : `<label class="form-field feedback-field-full">
-                     <span>Your Name / Handle (optional)</span>
-                     <input type="text" id="fb-reviewer-input" value="${escapeHtml(this.fbReviewer)}" placeholder="e.g. @handle or display name (leave blank for Anonymous)" maxlength="100" />
+                     <span>Name or handle (optional)</span>
+                     <input type="text" id="fb-reviewer-input" value="${escapeHtml(this.fbReviewer)}" placeholder="@handle" maxlength="100" />
                    </label>`
             }
             <div class="form-field">
-              <span>Topic / Area</span>
+              <span>Topic</span>
               ${renderCosmicSelect({
                 id: 'fb-topic-select',
                 value: this.fbTopic,
@@ -231,39 +221,25 @@ export class AboutDialog {
           </div>
 
           <label class="form-field">
-            <span>Feedback / Critique *</span>
-            <textarea id="fb-message-input" rows="4" required placeholder="Share blunt, actionable thoughts on framing, timing, Cycles/OptiX tricks, Geometry Nodes, shading, or audio...">${escapeHtml(this.fbMessage)}</textarea>
+            <span>Note *</span>
+            <textarea id="fb-message-input" rows="4" required placeholder="What did you notice?">${escapeHtml(this.fbMessage)}</textarea>
           </label>
 
           <div class="dialog-actions" style="justify-content:space-between; align-items:center;">
-            <span class="about-muted-note" style="font-size:0.75rem;">
-              ${this.fbAnonymous ? 'Mode: Anonymous' : `Mode: Named (${escapeHtml(this.fbReviewer.trim() || 'Anonymous')})`}
-            </span>
             <button type="submit" class="btn btn-primary" id="btn-submit-feedback" ${this.fbSubmitting ? 'disabled' : ''}>
-              ${this.fbSubmitting ? 'Sending...' : '✦ Send Feedback'}
+              ${this.fbSubmitting ? 'Sending...' : 'Send Feedback'}
             </button>
           </div>
         </form>
 
-        <div class="story-acts-list">
-          ${FEEDBACK_TOPICS.map(
-            (topic) => `
-              <article class="sync-card">
-                <h3>${escapeHtml(topic.area)}</h3>
-                <p class="about-muted-note"><strong>Context:</strong> ${escapeHtml(topic.context)}</p>
-                <p><strong>What helps most:</strong> ${escapeHtml(topic.questions)}</p>
-              </article>
-            `,
-          ).join('')}
-        </div>
       `;
     }
 
     this.content.innerHTML = `
       <header class="dialog-header">
         <div>
-          <h1 class="dialog-title" id="about-title">About TWINkle · Story, Characters &amp; Specs</h1>
-          <p class="dialog-subtitle">Powered by Morneven · Twin Sparkle · 3D Short Film in Active Production</p>
+          <h1 class="dialog-title" id="about-title">About TWINkle</h1>
+          <p class="dialog-subtitle">Powered by Morneven</p>
         </div>
         <button type="button" class="btn" id="about-close-btn" autofocus>Close</button>
       </header>
@@ -317,7 +293,7 @@ export class AboutDialog {
         this.cinema.openImage({
           url: ch.imageUrl,
           title: `${ch.name} (${ch.code}) — Front Character Reference`,
-          subtitle: `${ch.species} · Native Form: ${ch.gemstone}`,
+          subtitle: `${ch.species} · Gemstone ${ch.gemstone}`,
           badge: `Character Sheet · ${ch.code}`,
         });
       });

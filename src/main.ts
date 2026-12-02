@@ -109,7 +109,7 @@ async function bootstrap(): Promise<void> {
     const overall = store.getOverallStats();
     overallPercentEl.textContent = `${overall.percent}%`;
     overallMeterFillEl.style.width = `${overall.percent}%`;
-    overallCountEl.textContent = `${overall.completedUnits}/${overall.totalUnits} units`;
+    overallCountEl.textContent = `${overall.completedUnits}/${overall.totalUnits} shot stages`;
 
     const updatedRaw = doc.meta.updatedAt;
     if (updatedRaw) {

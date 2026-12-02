@@ -113,8 +113,8 @@ export class InspectorDialog {
           ? `<div id="stage-video-host"></div>`
           : adminUnlocked
             ? `<div class="empty-media-card">
-                 <strong>No Drive video linked for ${escapeHtml(activeStage.shortName)} yet</strong>
-                 <p>Link a stage reel or individual sequence and shot clips to play them here.</p>
+                 <strong>No stage reel linked</strong>
+
                </div>`
             : `<div class="empty-media-card">
                  <strong>No preview video published for ${escapeHtml(activeStage.shortName)} yet</strong>
@@ -147,7 +147,7 @@ export class InspectorDialog {
           <span class="spec-value status-in_progress">◐ ${stats.inProgress}</span>
         </div>
         <div class="spec-box">
-          <span class="spec-label">Uncharted</span>
+          <span class="spec-label">Not Started</span>
           <span class="spec-value">○ ${stats.todo}</span>
         </div>
       </div>
@@ -172,7 +172,7 @@ export class InspectorDialog {
              </div>`
           : adminUnlocked
             ? `<div class="sync-card">
-                 <p>Enable <strong>Edit Mode</strong> to link a Stage Reel from Google Drive.</p>
+                 <p>Link a Drive reel in Edit Mode.</p>
                  <div><button type="button" class="btn btn-toggle" id="enable-edit-stage">✎ Enable Edit Mode</button></div>
                </div>`
             : ''
@@ -310,8 +310,8 @@ export class InspectorDialog {
           ? `<div id="sq-video-host"></div>`
           : adminUnlocked
             ? `<div class="empty-media-card">
-                 <strong>No Drive video linked for ${escapeHtml(seq.id)} in ${escapeHtml(activeStage.shortName)} yet</strong>
-                 <p>Select a shot below to see its storyboard frame, stage still, and any linked video.</p>
+                 <strong>No sequence reel linked</strong>
+
                </div>`
             : `<div class="empty-media-card">
                  <strong>No preview video published for ${escapeHtml(seq.id)} in ${escapeHtml(activeStage.shortName)} yet</strong>
@@ -357,7 +357,7 @@ export class InspectorDialog {
              </div>`
           : adminUnlocked
             ? `<div class="sync-card">
-                 <p>Enable <strong>Edit Mode</strong> to link a Sequence Reel or bulk-update all ${seq.shots.length} shots in ${escapeHtml(seq.id)}.</p>
+                 <p>Link a reel or update shot statuses in Edit Mode.</p>
                  <div><button type="button" class="btn btn-toggle" id="enable-edit-sq">✎ Enable Edit Mode</button></div>
                </div>`
             : ''

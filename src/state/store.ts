@@ -34,7 +34,7 @@ interface SavedDraftPayload {
 export const STATUS_ORDER: ProgressStatus[] = ['todo', 'in_progress', 'review', 'finalizing', 'done'];
 
 export const STATUS_LABELS: Record<ProgressStatus, string> = {
-  todo: 'Uncharted',
+  todo: 'Not Started',
   in_progress: 'In Progress',
   review: 'In Review',
   finalizing: 'Finalizing',

@@ -37,8 +37,8 @@ export class DataSyncDialog {
     this.content.innerHTML = `
       <header class="dialog-header">
         <div>
-          <h1 class="dialog-title" id="sync-dialog-title">Admin Sync, Google Drive &amp; Publishing</h1>
-          <p class="dialog-subtitle">Single source of truth: public/data/progress.json · GitHub Pages Auto-Deploy</p>
+          <h1 class="dialog-title" id="sync-dialog-title">Sync &amp; Drive</h1>
+          <p class="dialog-subtitle">Changes publish to GitHub Pages.</p>
         </div>
         <button type="button" class="btn" id="sync-close-btn" autofocus>Close</button>
       </header>
@@ -46,9 +46,9 @@ export class DataSyncDialog {
       ${this.statusMsg ? `<div class="feedback-banner" role="status">${escapeHtml(this.statusMsg)}</div>` : ''}
 
       <div class="sync-card">
-        <h3>1. Google Drive Review Media</h3>
+        <h3>Google Drive</h3>
         <p>
-          The tracker reads shared videos and thumbnails. Manage files in Drive, then link review media in Edit Mode or scan a shared review folder.
+          Link videos in Edit Mode or scan a shared Drive folder.
         </p>
 
         <label class="form-field">
@@ -63,23 +63,23 @@ export class DataSyncDialog {
 
         <div class="dialog-actions" style="justify-content:flex-start;">
           <button type="button" class="btn btn-primary" id="btn-save-drive-cfg">Save Drive Settings</button>
-          <button type="button" class="btn" id="btn-drive-scan">🔍 Auto-Scan Drive Folders</button>
+          <button type="button" class="btn" id="btn-drive-scan">Scan Drive Folder</button>
         </div>
 
         <details class="setup-guide-details">
           <summary>How to link review media</summary>
           <ol class="setup-guide-list">
-            <li>For public playback, share each review file with <strong>Anyone with the link → Viewer</strong>. Paste the file link into the stage, sequence, or shot in Edit Mode, then publish. These videos play in Drive’s preview player with no API key.</li>
-            <li>For folder scanning, use a folder reserved for shared review files, organized as <code>01_Blocking/SQ01/SH01.mp4</code>. An optional sequence reel can be named <code>SQ01_Reel.mp4</code>. Put a stage reel such as <code>Blocking_Reel.mp4</code> directly in the stage folder.</li>
-            <li>Folder scanning and the tracker’s direct video player use an API key. In Google Cloud, restrict the key to <strong>Google Drive API</strong> and the tracker’s HTTPS website referrer.</li>
+            <li>For public playback, share the file as <strong>Anyone with the link → Viewer</strong>. Link it in Edit Mode and publish.</li>
+            <li>Scan layout: <code>01_Blocking/SQ01/SH01.mp4</code>. Reels: <code>SQ01_Reel.mp4</code> in the sequence folder and <code>Blocking_Reel.mp4</code> in the stage folder.</li>
+            <li>Restrict any API key to <strong>Google Drive API</strong> and the tracker’s HTTPS origin.</li>
           </ol>
         </details>
       </div>
 
       <div class="sync-card">
-        <h3>2. Edit Draft &amp; JSON Backup</h3>
+        <h3>Local Draft</h3>
         <p>
-          Edits made in Admin Mode (statuses, notes, Drive video links, Drive settings) auto-save to this browser’s <code>localStorage</code> until published or exported.
+          Draft changes are saved in this browser.
         </p>
         <div class="dialog-actions" style="justify-content:flex-start;">
           <button type="button" class="btn btn-primary" id="btn-download-json">⬇ Download progress.json</button>
@@ -93,15 +93,15 @@ export class DataSyncDialog {
       </div>
 
       <div class="sync-card">
-        <h3>3. Auto-Sync Local Blender Workspace</h3>
-        <p>Run this locally to scan <code>TWINkle_Shot_Plan_v004.docx</code> and active <code>.blend</code> versions without overwriting manual statuses or Drive links:</p>
+        <h3>Sync Shot Plan</h3>
+        <p>Refresh shot data and Blender file versions.</p>
         <code class="code-block">python "d:\\MiKy LiRa\\Project\\Morneven Project\\Blender Project\\Twinkle\\07_Tools\\Scripts\\sync_twinkle_tracker.py"</code>
       </div>
 
       <div class="sync-card">
-        <h3>4. Direct Publish to GitHub Pages (No Server Required)</h3>
+        <h3>Publish</h3>
         <p>
-          Push updates directly from any browser using a GitHub Fine-Grained Personal Access Token (permission: <em>Contents: Read &amp; Write</em> on <code>${DEFAULT_OWNER}/${DEFAULT_REPO}</code>). Stored only in your local browser.
+          Requires <em>Contents: Read &amp; Write</em> on <code>${DEFAULT_OWNER}/${DEFAULT_REPO}</code>. The token is stored in this browser.
         </p>
         <label class="form-field">
           <span>GitHub Fine-Grained PAT</span>

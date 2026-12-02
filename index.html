@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
-  <title>TWINkle — Interactive Production Tracker</title>
-  <meta name="description" content="Interactive 3D production progression tracker, video review player, story overview, and technical specs for the animated short film TWINkle (Twin Sparkle)." />
+  <title>TWINkle — Production Tracker</title>
+  <meta name="description" content="Shot status and review media for the animated short TWINkle." />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,14 +58,14 @@
         </div>
       </div>
 
-      <div class="hud-telemetry" aria-label="Overall campaign progress">
+      <div class="hud-telemetry" aria-label="Production progress">
         <div class="overall-pill" id="overall-progress-pill">
-          <span class="pill-label">Campaign Overall</span>
+          <span class="pill-label">Production Progress</span>
           <strong class="pill-value" id="overall-percent">0%</strong>
           <div class="mini-meter" aria-hidden="true">
             <div class="mini-meter-fill" id="overall-meter-fill"></div>
           </div>
-          <span class="pill-sub" id="overall-count">0/528 units</span>
+          <span class="pill-sub" id="overall-count">0/528 shot stages</span>
         </div>
         <div class="updated-pill" id="last-updated-pill" title="">
           <span class="pill-label">Last Updated</span>
@@ -76,11 +76,11 @@
       <div class="hud-actions">
         <button type="button" class="btn btn-about" id="btn-open-about">
           <span class="btn-icon" aria-hidden="true">✦</span>
-          <span>About Film · Story &amp; Specs</span>
+          <span>About</span>
         </button>
         <span class="draft-badge" id="draft-badge" hidden>
           <span class="status-glyph" aria-hidden="true">◆</span>
-          Local Draft Active
+          Local Draft
         </span>
         <button type="button" class="btn btn-toggle" id="btn-edit-mode" aria-pressed="false" hidden>
           <span class="btn-icon" aria-hidden="true">✎</span>
@@ -109,7 +109,7 @@
           <span class="stage-step-pill" id="active-stage-index">STAGE 01</span>
           <h2 class="active-stage-title" id="active-stage-title">Blocking &amp; Layout</h2>
           <span class="stage-completion-pill" id="active-stage-stats">0 / 66 Shots (0%)</span>
-          <button type="button" class="btn btn-chip btn-stage-overview" id="btn-stage-overview">▶ Stage Overview &amp; Reel</button>
+          <button type="button" class="btn btn-chip btn-stage-overview" id="btn-stage-overview">Stage Overview</button>
         </div>
         <p class="active-stage-desc" id="active-stage-desc"></p>
       </div>
@@ -126,7 +126,7 @@
           <button type="button" class="filter-chip" data-filter="finalizing"><span aria-hidden="true">✦</span> Finalizing</button>
           <button type="button" class="filter-chip" data-filter="review"><span aria-hidden="true">◆</span> In Review</button>
           <button type="button" class="filter-chip" data-filter="in_progress"><span aria-hidden="true">◐</span> In Progress</button>
-          <button type="button" class="filter-chip" data-filter="todo"><span aria-hidden="true">○</span> Uncharted</button>
+          <button type="button" class="filter-chip" data-filter="todo"><span aria-hidden="true">○</span> Not Started</button>
         </div>
 
         <div class="view-switch" role="group" aria-label="Display Mode">
@@ -139,8 +139,8 @@
     <!-- Main Interactive Workspace -->
     <main class="workspace-main" id="workspace-main">
       <!-- Interactive Constellation Map -->
-      <section class="star-map-section" id="star-map-section" aria-label="Sequence to Shot Constellation Progress Map">
-        <div class="map-viewport" id="map-viewport" tabindex="0" aria-label="Interactive Constellation Canvas (drag to pan, scroll to zoom)">
+      <section class="star-map-section" id="star-map-section" aria-label="Shot Map">
+        <div class="map-viewport" id="map-viewport" tabindex="0" aria-label="Shot Map. Drag to pan. Scroll to zoom.">
           <div class="map-world" id="map-world">
             <svg class="map-conduits" id="map-conduits" aria-hidden="true"></svg>
             <div class="map-nodes" id="map-nodes"></div>
@@ -175,10 +175,10 @@
         <span class="legend-chip status-finalizing"><span aria-hidden="true">✦</span> Finalizing</span>
         <span class="legend-chip status-review"><span aria-hidden="true">◆</span> In Review</span>
         <span class="legend-chip status-in_progress"><span aria-hidden="true">◐</span> In Progress</span>
-        <span class="legend-chip status-todo"><span aria-hidden="true">○</span> Uncharted</span>
+        <span class="legend-chip status-todo"><span aria-hidden="true">○</span> Not Started</span>
       </div>
       <div class="footer-hint" id="footer-hint">
-        Drag to pan · Scroll to zoom · Click Active Stage, SQ, or Shot cards for video playback &amp; 8-stage progress
+        Drag to pan · Scroll to zoom
       </div>
     </footer>
   </div>

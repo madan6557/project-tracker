@@ -11,7 +11,7 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-12-01T06:26:14+00:00"
+    "updatedAt": "2026-12-02T04:25:02+00:00"
   },
   "drive": {
     "rootFolderId": "1H0i5avPzvEcv7XsEic6-7kNs5FrOsoGo",
@@ -31,12 +31,11 @@
       "id": "blocking",
       "name": "Blocking & Layout",
       "shortName": "Blocking",
-      "description": "Locks camera framing, focal lengths, spatial scale, primary motion paths, and editorial timing synced to the music score.",
+      "description": "Cameras, poses, paths, and timing.",
       "deliverables": [
-        "3D camera & lens layout",
-        "Primary trajectory curves & proxy rigs",
-        "Beat-synced frame ranges (60 fps)",
-        "Viewport playblast review"
+        "Shot cameras",
+        "Proxy rigs and paths",
+        "Viewport review"
       ],
       "accentColor": "#59D6FF"
     },
@@ -44,12 +43,11 @@
       "id": "animation",
       "name": "Animation Polish",
       "shortName": "Animation",
-      "description": "Refines rough layout keys into smooth performance through spline polish, body mechanics, secondary overlap, and camera settle.",
+      "description": "Character performance and camera motion.",
       "deliverables": [
-        "Polished F-curves & motion arcs",
-        "Character pose & secondary motion pass",
-        "Camera movement & shake refinement",
-        "60 fps animation playblast"
+        "Pose and spacing pass",
+        "Secondary motion",
+        "Animation playblast"
       ],
       "accentColor": "#7AE7C7"
     },
@@ -57,12 +55,11 @@
       "id": "lookdev",
       "name": "Look Development",
       "shortName": "Lookdev",
-      "description": "Builds physically plausible shaders, procedural materials, and texture maps so assets hold detail cleanly at any camera distance.",
+      "description": "Materials and textures under test lighting.",
       "deliverables": [
-        "Cycles node-based shader networks",
-        "Procedural & baked texture sets",
-        "Neutral turntable calibration checks",
-        "Shader memory & render cost audit"
+        "Shaders and textures",
+        "Turntables",
+        "Render tests"
       ],
       "accentColor": "#F6C85F"
     },
@@ -70,12 +67,11 @@
       "id": "vfx",
       "name": "VFX & Simulation",
       "shortName": "VFX",
-      "description": "Constructs and caches procedural Geometry Nodes systems, particle streams, volumetrics, and physics simulations cleanly across shots.",
+      "description": "Effects for tunnels, debris, trails, and clouds.",
       "deliverables": [
-        "Geometry Nodes & particle rigs",
-        "Versioned simulation caches",
-        "Volumetric density & step-rate tuning",
-        "Cross-shot continuity verification"
+        "FX setups",
+        "Caches where needed",
+        "Continuity across cuts"
       ],
       "accentColor": "#FF8A65"
     },
@@ -83,12 +79,10 @@
       "id": "lighting",
       "name": "Lighting",
       "shortName": "Lighting",
-      "description": "Designs per-shot light rigs, key-to-fill ratios, rim separation, and atmospheric depth to direct viewer focus and mood.",
+      "description": "Shot lighting, exposure, and separation.",
       "deliverables": [
-        "Per-shot light rigs & light linking",
-        "Silhouette & contrast readability check",
-        "Sample count & noise threshold tuning",
-        "Approved 1080p lighting stills"
+        "Light rigs",
+        "Lighting stills"
       ],
       "accentColor": "#FFD54F"
     },
@@ -96,12 +90,11 @@
       "id": "rendering",
       "name": "Final Rendering",
       "shortName": "Rendering",
-      "description": "Renders final 1080p60 Cycles frames and layered passes cleanly within strict single-GPU memory and frame-time budgets.",
+      "description": "Final frame sequences and render passes.",
       "deliverables": [
-        "1920x1080 @ 60 fps frame sequences",
-        "Multi-pass EXR / PNG render layers",
-        "8 GB VRAM & thermal stability compliance",
-        "Temporal noise & dropped-frame QC"
+        "1080p60 frames",
+        "Render passes",
+        "Frame and noise checks"
       ],
       "accentColor": "#B388FF"
     },
@@ -109,12 +102,10 @@
       "id": "compositing",
       "name": "Compositing",
       "shortName": "Compositing",
-      "description": "Integrates render layers with optical bloom, depth cues, atmospheric haze, and balanced color grading across cuts.",
+      "description": "Pass assembly, glare, and color matching.",
       "deliverables": [
-        "Blender Compositor pass assembly",
-        "Subtle optical glare, bloom & lens work",
-        "Sequence-wide color balance pass",
-        "Graded shot image sequences"
+        "Shot composites",
+        "Sequence color pass"
       ],
       "accentColor": "#F06292"
     },
@@ -122,12 +113,10 @@
       "id": "delivery",
       "name": "Edit & Delivery",
       "shortName": "Delivery",
-      "description": "Assembles finished shots onto the master timeline, locks audio and end credits, and encodes the final release master.",
+      "description": "Final edit, music, credits, and export.",
       "deliverables": [
-        "Master NLE timeline & audio sync lock",
-        "15s end-credit integration",
-        "Final loudness & gamut verification",
-        "1080p60 release master encode"
+        "Master timeline",
+        "Release master"
       ],
       "accentColor": "#4DD0E1"
     }
@@ -151,7 +140,7 @@
           "frameCount60fps": 420,
           "timeRange": "00:00.0 – 00:07.0",
           "durationSec": 7.0,
-          "summary": "Opening wide: Planet J (crystal) orbits counterclockwise inside the blue neutron star (Nstar) dust ring. Rogue Planet E arrives from deep space — flashing first before accelerating in along its curved entry path as a distant star-like glint.",
+          "summary": "Planet J orbits Nstar inside the dust ring. A distant flash marks Planet E’s approach.",
           "refThumbnail": "./thumbnails/animatic/SQ01-SH01.webp"
         },
         {
@@ -164,7 +153,7 @@
           "frameCount60fps": 250,
           "timeRange": "00:07.0 – 00:11.2",
           "durationSec": 4.2,
-          "summary": "Planet E sweeps into Planet J's orbit and collides. J raises a cyan barrier before impact, keeping its core intact while shattering part of E into green debris. Their trajectories deflect as J's crystal surfaces flicker in panic.",
+          "summary": "Planet E strikes J’s shield. Both planets deflect, and debris breaks off E.",
           "refThumbnail": "./thumbnails/animatic/SQ01-SH02.webp"
         },
         {
@@ -177,7 +166,7 @@
           "frameCount60fps": 130,
           "timeRange": "00:11.2 – 00:13.3",
           "durationSec": 2.2,
-          "summary": "Top-down aftermath: Planet J drifts left outside the dust ring and lowers its shield roughly halfway through the shot, while damaged Planet E curves inward toward Nstar leaving a trail of green debris.",
+          "summary": "From above, J drifts out of the dust ring and drops its shield. E curves toward Nstar.",
           "refThumbnail": "./thumbnails/animatic/SQ01-SH03.webp"
         },
         {
@@ -190,7 +179,7 @@
           "frameCount60fps": 160,
           "timeRange": "00:13.3 – 00:16.0",
           "durationSec": 2.7,
-          "summary": "Planet E plunges into Nstar, triggering a blinding cross flash followed by an ion blast. J tries raising a partial shield, which fractures like glass as the shockwave splits J into glowing crystal shards before an exposure whiteout.",
+          "summary": "E hits Nstar. The resulting shockwave breaks J’s shield and shatters the planet.",
           "refThumbnail": "./thumbnails/animatic/SQ01-SH04.webp"
         }
       ]
@@ -213,7 +202,7 @@
           "frameCount60fps": 150,
           "timeRange": "00:16.0 – 00:18.5",
           "durationSec": 2.5,
-          "summary": "Post-blast fallout: shattered crystal clusters of Planet J streak away on comet-like trails. The camera swings smoothly from a low bottom angle into a top-down framing tracking the second cluster from the right.",
+          "summary": "Fragments of J streak away. The camera tracks one cluster, then swings overhead.",
           "refThumbnail": "./thumbnails/animatic/SQ02-SH01.webp"
         },
         {
@@ -226,7 +215,7 @@
           "frameCount60fps": 300,
           "timeRange": "00:18.5 – 00:23.5",
           "durationSec": 5.0,
-          "summary": "Focus tightens on the main crystal fragment carrying Sola (SL) and Sora (SR) until a stray dark body clips it, knocking Sora loose. Sola launches an orange web strand to catch Sora, misses, and detaches to give chase.",
+          "summary": "A stray fragment knocks Sora loose. Sola’s web misses, and Sola breaks away to follow.",
           "refThumbnail": "./thumbnails/animatic/SQ02-SH02.webp"
         },
         {
@@ -239,7 +228,7 @@
           "frameCount60fps": 180,
           "timeRange": "00:23.5 – 00:26.5",
           "durationSec": 3.0,
-          "summary": "Extreme wide separation: the main crystal fragment recedes to the left as Sora shoots right, with Sola trailing behind across deep space, each leaving a subtle luminous comet trail.",
+          "summary": "Wide on the debris field. The main fragment recedes left as Sora and Sola exit right.",
           "refThumbnail": "./thumbnails/animatic/SQ02-SH03.webp"
         }
       ]
@@ -262,7 +251,7 @@
           "frameCount60fps": 290,
           "timeRange": "00:26.5 – 00:31.3",
           "durationSec": 4.8,
-          "summary": "Dynamic orbit from ahead of Sora around behind Sola as both crystal lights streak into a wormhole's gravity pull (white singularity core with space distortion). Thin plasma forms up front while leftover rock fragments peel away.",
+          "summary": "The camera swings from Sora to Sola as both enter the wormhole. Debris passes in the background.",
           "refThumbnail": "./thumbnails/animatic/SQ03-SH01.webp"
         },
         {
@@ -275,7 +264,7 @@
           "frameCount60fps": 240,
           "timeRange": "00:31.3 – 00:35.3",
           "durationSec": 4.0,
-          "summary": "Through the wormhole: Sola and Sora plunge down a warped sci-fi distortion corridor — dark swirling walls etched with glowing energy ribs — before light floods the throat into a white flash transition.",
+          "summary": "The twins pass through the warped tunnel. A white flash ends the shot.",
           "refThumbnail": "./thumbnails/animatic/SQ03-SH02.webp"
         },
         {
@@ -288,7 +277,7 @@
           "frameCount60fps": 90,
           "timeRange": "00:35.3 – 00:36.8",
           "durationSec": 1.5,
-          "summary": "Now in humanoid form (no transformation shown), Sola and Sora tear down the bright Cosmic Tunnel. Curved speed lines, rushing tunnel rings, and passing particles sell high-speed velocity.",
+          "summary": "Sola and Sora emerge in humanoid form. Tunnel rings rush past.",
           "refThumbnail": "./thumbnails/animatic/SQ03-SH03.webp"
         }
       ]
@@ -311,7 +300,7 @@
           "frameCount60fps": 490,
           "timeRange": "00:36.8 – 00:45.0",
           "durationSec": 8.2,
-          "summary": "Sola wakes inside the Cosmic Tunnel while an approaching cosmic wave stretches flat behind them and detonates into an infinity-shaped burst. A green shockwave closes in, forcing them through a blue-violet wormhole shift.",
+          "summary": "Sola wakes. The Cosmic Tangle pulls straight and erupts into an infinity-shaped burst.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH01.webp",
           "stages": {
             "blocking": "finalizing"
@@ -327,7 +316,7 @@
           "frameCount60fps": 70,
           "timeRange": "00:45.0 – 00:46.2",
           "durationSec": 1.2,
-          "summary": "Symmetrical front medium inside the Cosmic Tunnel: Sola holds focus forward while the tunnel's curved rib lines, concentric rings, and dense speed particles whip past.",
+          "summary": "Front medium on Sola as rings pass through the straight tunnel.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH02.webp",
           "stages": {
             "blocking": "finalizing"
@@ -343,7 +332,7 @@
           "frameCount60fps": 100,
           "timeRange": "00:46.2 – 00:47.8",
           "durationSec": 1.7,
-          "summary": "The Cosmic Tunnel intersects a storming Cosmic Cloud. Sola throws an energy barrier over Sora just before impact, framed against sweeping curved tunnel lines and rushing speed particles.",
+          "summary": "Sola’s POV. A shield forms around Sora as they approach the Cosmic Cloud.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH03.webp",
           "stages": {
             "blocking": "finalizing"
@@ -359,7 +348,7 @@
           "frameCount60fps": 100,
           "timeRange": "00:47.8 – 00:49.5",
           "durationSec": 1.7,
-          "summary": "Inside the Cosmic Cloud storm: lightning flickers through swirling micro-particles as Sola shields their face and bright yellow surface motes shear off under particle drag.",
+          "summary": "Sola covers their face as they enter the cloud. Lightning and debris pass through frame.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH04.webp",
           "stages": {
             "blocking": "finalizing"
@@ -375,7 +364,7 @@
           "frameCount60fps": 300,
           "timeRange": "00:49.5 – 00:54.5",
           "durationSec": 5.0,
-          "summary": "Near the far edge of the Cosmic Cloud, Sora vanishes into thick storm mist and reappears down an alternate Cosmic Tunnel branch, plunging into another wormhole with Sola close behind.",
+          "summary": "Sora disappears in the cloud, then enters a warp in another tunnel branch. Sola turns forward.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH05.webp",
           "stages": {
             "blocking": "finalizing"
@@ -401,7 +390,7 @@
           "frameCount60fps": 180,
           "timeRange": "00:54.5 – 00:57.5",
           "durationSec": 3.0,
-          "summary": "Wormhole transition emerging from the cloud into the Reverse Starfall region — revealing dense streaks of celestial matter shooting upward from below the frame.",
+          "summary": "A warped opening gives way to regular tunnel rings and rising debris.",
           "refThumbnail": "./thumbnails/animatic/SQ05-SH01.webp"
         },
         {
@@ -414,7 +403,7 @@
           "frameCount60fps": 80,
           "timeRange": "00:57.5 – 00:58.8",
           "durationSec": 1.3,
-          "summary": "Medium shot as Sola looks up in wonder at the Reverse Starfall, watching luminous meteorites stream upward across dark space.",
+          "summary": "Medium on Sola looking up as fragments streak past.",
           "refThumbnail": "./thumbnails/animatic/SQ05-SH02.webp"
         },
         {
@@ -427,7 +416,7 @@
           "frameCount60fps": 80,
           "timeRange": "00:58.8 – 01:00.2",
           "durationSec": 1.3,
-          "summary": "Shifted perspective framed from behind-side: Reverse Starfall meteorites skim inches past Sola at high speed just before Sola slips into the next portal.",
+          "summary": "Rear three-quarter on Sola. Rings approach one at a time as debris passes.",
           "refThumbnail": "./thumbnails/animatic/SQ05-SH03.webp"
         }
       ]
@@ -450,7 +439,7 @@
           "frameCount60fps": 180,
           "timeRange": "01:00.2 – 01:03.2",
           "durationSec": 3.0,
-          "summary": "Portal plunge into a dense, intricately branched Cosmic Tunnel network. Expanding dark rings open into multiple glowing forks packed with curved velocity lines and rushing particles.",
+          "summary": "Expanding rings open onto a network of branching tunnels.",
           "refThumbnail": "./thumbnails/animatic/SQ06-SH01.webp"
         },
         {
@@ -463,7 +452,7 @@
           "frameCount60fps": 90,
           "timeRange": "01:03.2 – 01:04.7",
           "durationSec": 1.5,
-          "summary": "Low worm's-eye angle inside the Cosmic Tunnel: Sola drifts weightlessly through sweeping curved walls and rushing particle streams, taking in the vista in quiet awe.",
+          "summary": "Low angle on Sola drifting inside the tunnel.",
           "refThumbnail": "./thumbnails/animatic/SQ06-SH02.webp"
         },
         {
@@ -476,7 +465,7 @@
           "frameCount60fps": 140,
           "timeRange": "01:04.7 – 01:07.0",
           "durationSec": 2.3,
-          "summary": "Corridor angle from ahead: Sola glides down the bright Cosmic Tunnel in wonder before spotting Sora soaring far above in an upper channel.",
+          "summary": "From ahead, Sola spots Sora in an upper branch.",
           "refThumbnail": "./thumbnails/animatic/SQ06-SH03.webp"
         },
         {
@@ -489,7 +478,7 @@
           "frameCount60fps": 470,
           "timeRange": "01:07.0 – 01:14.8",
           "durationSec": 7.8,
-          "summary": "Over-the-shoulder chase: Sola locks onto Sora racing along an intersecting branch. Sora dives into a portal and Sola follows right in — only to surface alone inside the Void Region.",
+          "summary": "Over Sola’s shoulder, Sora enters a portal. Sola follows and emerges alone.",
           "refThumbnail": "./thumbnails/animatic/SQ06-SH04.webp"
         }
       ]
@@ -512,7 +501,7 @@
           "frameCount60fps": 100,
           "timeRange": "01:14.8 – 01:16.5",
           "durationSec": 1.7,
-          "summary": "Arrival in the sterile white Void / Time Region: Sola stands across from an identical twin figure wearing Sora's #12 suit instead of #11, sparking immediate disorientation.",
+          "summary": "In the white Void, Sola meets an alternate self wearing Sora’s #12 suit.",
           "refThumbnail": "./thumbnails/animatic/SQ07-SH01.webp"
         },
         {
@@ -525,7 +514,7 @@
           "frameCount60fps": 80,
           "timeRange": "01:16.5 – 01:17.8",
           "durationSec": 1.3,
-          "summary": "Medium close-up at eye level: Sola turns and lowers their gaze, studying the alternate self standing below in quiet stillness.",
+          "summary": "Sola lowers their gaze toward the figure below.",
           "refThumbnail": "./thumbnails/animatic/SQ07-SH02.webp"
         },
         {
@@ -538,7 +527,7 @@
           "frameCount60fps": 60,
           "timeRange": "01:17.8 – 01:18.8",
           "durationSec": 1.0,
-          "summary": "Centered insert floating in white space: Sola's original Topaz gemstone form — a geometric golden crystal glinting before humanoid transformation.",
+          "summary": "Insert of Sola’s original Topaz form.",
           "refThumbnail": "./thumbnails/animatic/SQ07-SH03.webp"
         },
         {
@@ -551,7 +540,7 @@
           "frameCount60fps": 100,
           "timeRange": "01:18.8 – 01:20.5",
           "durationSec": 1.7,
-          "summary": "Sola looks aside once more toward the alternate self clad in Sora's #12 uniform, trying to make sense of what this region is.",
+          "summary": "Sola looks back at the alternate self in the #12 suit.",
           "refThumbnail": "./thumbnails/animatic/SQ07-SH04.webp"
         },
         {
@@ -564,7 +553,7 @@
           "frameCount60fps": 100,
           "timeRange": "01:20.5 – 01:22.2",
           "durationSec": 1.7,
-          "summary": "Reverse shot: the alternate Sola tilts their head in mirroring curiosity and confusion in the silent zero-G void.",
+          "summary": "Reverse on the alternate Sola tilting their head.",
           "refThumbnail": "./thumbnails/animatic/SQ07-SH05.webp"
         },
         {
@@ -577,7 +566,7 @@
           "frameCount60fps": 120,
           "timeRange": "01:22.2 – 01:24.2",
           "durationSec": 2.0,
-          "summary": "Recognition dawns — Sola lifts their head toward movement overhead as more echoes across time begin appearing above.",
+          "summary": "Sola looks up as more variants appear.",
           "refThumbnail": "./thumbnails/animatic/SQ07-SH06.webp"
         },
         {
@@ -590,7 +579,7 @@
           "frameCount60fps": 90,
           "timeRange": "01:24.2 – 01:25.7",
           "durationSec": 1.5,
-          "summary": "Floating upside-down in zero-G: a future version of Sola dressed in golden future attire rather than the white lab suit.",
+          "summary": "An older Sola in gold floats upside down.",
           "refThumbnail": "./thumbnails/animatic/SQ07-SH07.webp"
         },
         {
@@ -603,7 +592,7 @@
           "frameCount60fps": 290,
           "timeRange": "01:25.7 – 01:30.5",
           "durationSec": 4.8,
-          "summary": "Over Sola's shoulder: the white Void opens up to reveal rows upon rows of distinct alternate Solas stretching deep into perspective.",
+          "summary": "Over Sola’s shoulder, rows of variants stretch into the distance.",
           "refThumbnail": "./thumbnails/animatic/SQ07-SH08.webp"
         }
       ]
@@ -626,7 +615,7 @@
           "frameCount60fps": 110,
           "timeRange": "01:30.5 – 01:32.3",
           "durationSec": 1.8,
-          "summary": "Rapid continuous zoom-out across the Time Region, pulling away from a vast lattice of dozens, then hundreds of alternate Sola figures.",
+          "summary": "The camera pulls back to reveal a grid of Sola variants.",
           "refThumbnail": "./thumbnails/animatic/SQ08-SH01.webp"
         },
         {
@@ -639,7 +628,7 @@
           "frameCount60fps": 90,
           "timeRange": "01:32.3 – 01:33.8",
           "durationSec": 1.5,
-          "summary": "Continuation of the exponential pull-back until the sea of timeline variants dissolves into countless microscopic points filling the entire canvas.",
+          "summary": "The pullback continues until the variants become points of light.",
           "refThumbnail": "./thumbnails/animatic/SQ08-SH02.webp"
         },
         {
@@ -652,7 +641,7 @@
           "frameCount60fps": 130,
           "timeRange": "01:33.8 – 01:36.0",
           "durationSec": 2.2,
-          "summary": "In dark stillness ahead, a single pinpoint star brightens and stretches into a crisp horizontal ribbon of light — the exit from the Time Region.",
+          "summary": "A pinpoint of light stretches into a horizontal band, marking the exit.",
           "refThumbnail": "./thumbnails/animatic/SQ08-SH03.webp"
         },
         {
@@ -665,7 +654,7 @@
           "frameCount60fps": 80,
           "timeRange": "01:36.0 – 01:37.3",
           "durationSec": 1.3,
-          "summary": "Volumetric light shafts sweep past as Sola looks upward at surrounding timeline variants beginning to fade against the growing exit glow.",
+          "summary": "Sola watches the variants fade as light passes through the Void.",
           "refThumbnail": "./thumbnails/animatic/SQ08-SH04.webp"
         },
         {
@@ -678,7 +667,7 @@
           "frameCount60fps": 120,
           "timeRange": "01:37.3 – 01:39.3",
           "durationSec": 2.0,
-          "summary": "A pajama-clad Sola variant drifts through drifting volumetric beams, gradually dissolving with a deep crimson fade akin to black-hole redshift.",
+          "summary": "The Sola in pajamas fades to red.",
           "refThumbnail": "./thumbnails/animatic/SQ08-SH05.webp"
         },
         {
@@ -691,7 +680,7 @@
           "frameCount60fps": 80,
           "timeRange": "01:39.3 – 01:40.7",
           "durationSec": 1.3,
-          "summary": "Quick rhythmic cut on Sola turning sharply toward the exit beam as golden volumetric rays intensify across the left edge.",
+          "summary": "Sola turns sharply toward the light on the left.",
           "refThumbnail": "./thumbnails/animatic/SQ08-SH06.webp"
         },
         {
@@ -704,7 +693,7 @@
           "frameCount60fps": 120,
           "timeRange": "01:40.7 – 01:42.7",
           "durationSec": 2.0,
-          "summary": "Side profile of an inner-suit Sola variant experiencing red-tinted fading while suspended inside the strengthening volumetric wash.",
+          "summary": "In profile, the variant in the inner suit fades to red.",
           "refThumbnail": "./thumbnails/animatic/SQ08-SH07.webp"
         },
         {
@@ -717,7 +706,7 @@
           "frameCount60fps": 80,
           "timeRange": "01:42.7 – 01:44.0",
           "durationSec": 1.3,
-          "summary": "Final glance: Sola snaps focus straight into the blinding light ahead as glare starts overtaking half the frame.",
+          "summary": "Sola looks directly into the exit light.",
           "refThumbnail": "./thumbnails/animatic/SQ08-SH08.webp"
         },
         {
@@ -730,7 +719,7 @@
           "frameCount60fps": 100,
           "timeRange": "01:44.0 – 01:45.7",
           "durationSec": 1.7,
-          "summary": "Over Sola's shoulder from behind as the exit star swells brighter, drawing Sola forward into the open glare.",
+          "summary": "Over Sola’s shoulder, the light grows as they move forward.",
           "refThumbnail": "./thumbnails/animatic/SQ08-SH09.webp"
         },
         {
@@ -743,7 +732,7 @@
           "frameCount60fps": 140,
           "timeRange": "01:45.7 – 01:48.0",
           "durationSec": 2.3,
-          "summary": "Wide symmetrical crescendo: remaining silhouettes dissolve into an expanding white beacon that floods every pixel into a pure whiteout.",
+          "summary": "The remaining silhouettes dissolve into white.",
           "refThumbnail": "./thumbnails/animatic/SQ08-SH10.webp"
         }
       ]
@@ -766,7 +755,7 @@
           "frameCount60fps": 390,
           "timeRange": "01:48.0 – 01:54.5",
           "durationSec": 6.5,
-          "summary": "After two dark frames, Sola blinks awake in close-up as the fade opens. The camera whips behind Sola, pulling wide to reveal the tilted plane of a giant spiral galaxy.",
+          "summary": "Sola wakes. The camera swings behind to reveal the tilted galaxy.",
           "refThumbnail": "./thumbnails/animatic/SQ09-SH01.webp"
         },
         {
@@ -779,7 +768,7 @@
           "frameCount60fps": 170,
           "timeRange": "01:54.5 – 01:57.3",
           "durationSec": 2.8,
-          "summary": "Front medium shot: Sola stares open-eyed in awe at the vast galactic disk suspended beyond the tunnel.",
+          "summary": "Front medium on Sola looking at the galaxy.",
           "refThumbnail": "./thumbnails/animatic/SQ09-SH02.webp"
         },
         {
@@ -792,7 +781,7 @@
           "frameCount60fps": 80,
           "timeRange": "01:57.3 – 01:58.7",
           "durationSec": 1.3,
-          "summary": "Side profile: out of curiosity and wonder, Sola slowly raises one hand toward the distant galaxy.",
+          "summary": "In profile, Sola reaches toward the galaxy.",
           "refThumbnail": "./thumbnails/animatic/SQ09-SH03.webp"
         },
         {
@@ -805,7 +794,7 @@
           "frameCount60fps": 140,
           "timeRange": "01:58.7 – 02:01.0",
           "durationSec": 2.3,
-          "summary": "Over Sola's extended hand and shoulder: the sweeping galactic disk and bright core stretch diagonally across quiet deep space (orientation locked for SQ12 & SQ14).",
+          "summary": "Over Sola’s shoulder, the galactic disk cuts diagonally across frame.",
           "refThumbnail": "./thumbnails/animatic/SQ09-SH04.webp"
         }
       ]
@@ -828,7 +817,7 @@
           "frameCount60fps": 150,
           "timeRange": "02:01.0 – 02:03.5",
           "durationSec": 2.5,
-          "summary": "Meanwhile across space, Sora lies curled and still before slowly opening deep-blue eyes and waking in open vacuum.",
+          "summary": "Across the galaxy, Sora uncurls and opens their eyes.",
           "refThumbnail": "./thumbnails/animatic/SQ10-SH01.webp"
         },
         {
@@ -841,7 +830,7 @@
           "frameCount60fps": 110,
           "timeRange": "02:03.5 – 02:05.3",
           "durationSec": 1.8,
-          "summary": "Locked to the musical beat, a sharp blue spark flares in the corner of Sola's view. Sola turns abruptly toward the distant blue star.",
+          "summary": "A blue glint catches Sola’s eye on the beat.",
           "refThumbnail": "./thumbnails/animatic/SQ10-SH02.webp"
         },
         {
@@ -854,7 +843,7 @@
           "frameCount60fps": 200,
           "timeRange": "02:05.3 – 02:08.7",
           "durationSec": 3.3,
-          "summary": "Gentle shock breaks over Sola's face on a slow camera drift — realizing the distant blue glint across the cosmos is Sora.",
+          "summary": "Sola recognizes Sora in the distant blue glint.",
           "refThumbnail": "./thumbnails/animatic/SQ10-SH03.webp"
         },
         {
@@ -867,7 +856,7 @@
           "frameCount60fps": 160,
           "timeRange": "02:08.7 – 02:11.3",
           "durationSec": 2.7,
-          "summary": "Reverse reaction on Sora: touched by a gentle surprise as a golden-amber Topaz spark glints back from the far side of space.",
+          "summary": "Reverse on Sora noticing the gold glint.",
           "refThumbnail": "./thumbnails/animatic/SQ10-SH04.webp"
         },
         {
@@ -880,7 +869,7 @@
           "frameCount60fps": 140,
           "timeRange": "02:11.3 – 02:13.7",
           "durationSec": 2.3,
-          "summary": "Extreme wide panning across the tilted spiral galaxy: Sola (gold star, left) and Sora (blue star, right) shimmer on opposite sides of the galactic span.",
+          "summary": "Wide across the galaxy. Sola glows gold on the left, Sora blue on the right.",
           "refThumbnail": "./thumbnails/animatic/SQ10-SH05.webp"
         }
       ]
@@ -903,7 +892,7 @@
           "frameCount60fps": 60,
           "timeRange": "02:13.7 – 02:14.7",
           "durationSec": 1.0,
-          "summary": "Close-up of Sola hesitating briefly, eyes glancing between the nearby wonder of the galaxy and Sora's distant blue spark.",
+          "summary": "Sola looks between the galaxy and Sora.",
           "refThumbnail": "./thumbnails/animatic/SQ11-SH01.webp"
         },
         {
@@ -916,7 +905,7 @@
           "frameCount60fps": 70,
           "timeRange": "02:14.7 – 02:15.8",
           "durationSec": 1.2,
-          "summary": "Brief POV push-in on the sweeping spiral galaxy lying within reach ahead.",
+          "summary": "Sola’s POV pushes in toward the galaxy.",
           "refThumbnail": "./thumbnails/animatic/SQ11-SH02.webp"
         },
         {
@@ -929,7 +918,7 @@
           "frameCount60fps": 110,
           "timeRange": "02:15.8 – 02:17.7",
           "durationSec": 1.8,
-          "summary": "Return to Sola's close-up as resolve locks in: Sola chooses Sora over the galaxy, expression steadying just before launch.",
+          "summary": "Back on Sola, who decides to follow Sora.",
           "refThumbnail": "./thumbnails/animatic/SQ11-SH03.webp"
         },
         {
@@ -942,7 +931,7 @@
           "frameCount60fps": 180,
           "timeRange": "02:17.7 – 02:20.7",
           "durationSec": 3.0,
-          "summary": "Sola crouches in zero-G, kicks off, and flashes instantly into a golden streak of travel light rocketing toward Sora's blue star.",
+          "summary": "Sola kicks off and launches as a gold streak.",
           "refThumbnail": "./thumbnails/animatic/SQ11-SH04.webp"
         }
       ]
@@ -965,7 +954,7 @@
           "frameCount60fps": 250,
           "timeRange": "02:20.7 – 02:24.8",
           "durationSec": 4.2,
-          "summary": "Extreme wide shot: Sola travels as a steady golden comet streak crossing deep vacuum left of the galactic disk.",
+          "summary": "Wide on Sola crossing space to the left of the galactic disk.",
           "refThumbnail": "./thumbnails/animatic/SQ12-SH01.webp"
         },
         {
@@ -978,7 +967,7 @@
           "frameCount60fps": 110,
           "timeRange": "02:24.8 – 02:26.7",
           "durationSec": 1.8,
-          "summary": "Brief reaction cut on Sora — mild surprise mixed with quiet confusion — tracking the approaching golden light.",
+          "summary": "Sora tracks the approaching gold light.",
           "refThumbnail": "./thumbnails/animatic/SQ12-SH02.webp"
         },
         {
@@ -991,7 +980,7 @@
           "frameCount60fps": 130,
           "timeRange": "02:26.7 – 02:28.8",
           "durationSec": 2.2,
-          "summary": "Dynamic wide: an orange-red accretion disk looms rapidly from a point below as Sola's golden arc skims past a massive black hole.",
+          "summary": "A black hole’s accretion disk rises into frame as Sola passes.",
           "refThumbnail": "./thumbnails/animatic/SQ12-SH03.webp"
         },
         {
@@ -1004,7 +993,7 @@
           "frameCount60fps": 260,
           "timeRange": "02:28.8 – 02:33.2",
           "durationSec": 4.3,
-          "summary": "The black hole's gravity bends Sola's path and slows their velocity. Sola drops back into humanoid form mid-flight to course-correct and kick away toward Sora.",
+          "summary": "Gravity bends Sola’s path. Sola returns to humanoid form and changes course.",
           "refThumbnail": "./thumbnails/animatic/SQ12-SH04.webp"
         },
         {
@@ -1017,7 +1006,7 @@
           "frameCount60fps": 280,
           "timeRange": "02:33.2 – 02:37.8",
           "durationSec": 4.7,
-          "summary": "Sola sweeps left-to-right through the illuminated outer aura of the galactic core (not hitting the center directly), surging with a golden power-up flare that rockets their speed higher.",
+          "summary": "Sola crosses the glow around the galactic core and accelerates.",
           "refThumbnail": "./thumbnails/animatic/SQ12-SH05.webp"
         }
       ]
@@ -1040,7 +1029,7 @@
           "frameCount60fps": 40,
           "timeRange": "02:37.8 – 02:38.5",
           "durationSec": 0.7,
-          "summary": "Tight 0.7s zoom-out on Sora leaning in with growing curiosity as Sola's light tears closer after crossing the galaxy.",
+          "summary": "Sora leans in as Sola approaches. The camera pulls back.",
           "refThumbnail": "./thumbnails/animatic/SQ13-SH01.webp"
         },
         {
@@ -1053,7 +1042,7 @@
           "frameCount60fps": 100,
           "timeRange": "02:38.5 – 02:40.2",
           "durationSec": 1.7,
-          "summary": "From behind Sora, Sola's golden star swells rapidly in the upper corner, casting warm light across Sora's shoulders.",
+          "summary": "From behind Sora, the gold light grows in the upper corner.",
           "refThumbnail": "./thumbnails/animatic/SQ13-SH02.webp"
         },
         {
@@ -1066,7 +1055,7 @@
           "frameCount60fps": 340,
           "timeRange": "02:40.2 – 02:45.8",
           "durationSec": 5.7,
-          "summary": "Zooming in fast from a distant star, Sola resolves back into humanoid form mid-approach and snaps to an instant dead stop face-to-face with Sora.",
+          "summary": "Sola takes humanoid form and stops in front of Sora.",
           "refThumbnail": "./thumbnails/animatic/SQ13-SH03.webp"
         },
         {
@@ -1079,7 +1068,7 @@
           "frameCount60fps": 160,
           "timeRange": "02:45.8 – 02:48.5",
           "durationSec": 2.7,
-          "summary": "Intimate eye-level close-up: Sola looks at Sora with a relieved, happy smile after crossing space and time to reunite.",
+          "summary": "Close on Sola smiling at Sora.",
           "refThumbnail": "./thumbnails/animatic/SQ13-SH04.webp"
         },
         {
@@ -1092,7 +1081,7 @@
           "frameCount60fps": 140,
           "timeRange": "02:48.5 – 02:50.8",
           "durationSec": 2.3,
-          "summary": "Reverse close-up on Sora returning Sola's gaze with lingering, wide-eyed confusion after the sudden arrival.",
+          "summary": "Reverse on Sora, still surprised by Sola’s arrival.",
           "refThumbnail": "./thumbnails/animatic/SQ13-SH05.webp"
         },
         {
@@ -1105,7 +1094,7 @@
           "frameCount60fps": 200,
           "timeRange": "02:50.8 – 02:54.2",
           "durationSec": 3.3,
-          "summary": "Medium two-shot: Sola and Sora float side by side without touching hands, turning sequentially to look out toward the vista beside them.",
+          "summary": "The twins float side by side and turn toward the galaxy in succession.",
           "refThumbnail": "./thumbnails/animatic/SQ13-SH06.webp"
         }
       ]
@@ -1128,7 +1117,7 @@
           "frameCount60fps": 140,
           "timeRange": "02:54.2 – 02:56.5",
           "durationSec": 2.3,
-          "summary": "Over-the-shoulder drift from behind the twins — with Sora oriented upside-down — gazing together at the luminous spiral galaxy and blue nebula filaments.",
+          "summary": "From behind the twins, the galaxy and blue nebula fill their view. Sora is upside down.",
           "refThumbnail": "./thumbnails/animatic/SQ14-SH01.webp"
         },
         {
@@ -1141,7 +1130,7 @@
           "frameCount60fps": 200,
           "timeRange": "02:56.5 – 02:59.8",
           "durationSec": 3.3,
-          "summary": "Final extreme wide pullback: Sola (gold glint) and Sora (blue glint) shine as two tiny twin stars resting side by side before the galaxy, ending on an abrupt cut to black.",
+          "summary": "Pull back until the twins become two points of light. Cut to black.",
           "refThumbnail": "./thumbnails/animatic/SQ14-SH02.webp"
         }
       ]
@@ -1261,7 +1250,7 @@
       "SQ02-SH01": {
         "status": "finalizing",
         "version": "v003",
-        "note": "Fragment blocking and trails assembled in Master. Review frames 961–1110.",
+        "note": "Fragment trails are in the master edit.",
         "updatedAt": "2026-12-01T06:26:14+00:00",
         "video": {
           "fileId": "15I16j9iXuolUBLibgO8RfL2Tj8q-IsXZ",
@@ -1274,7 +1263,7 @@
       "SQ02-SH02": {
         "status": "finalizing",
         "version": "v024",
-        "note": "Impact, Sola's energy web, and separation share the combined SH02–SH03 file. Review frames 1111–1410.",
+        "note": "Impact, web, and separation. Shared file with SH03.",
         "updatedAt": "2026-12-01T06:26:14+00:00",
         "video": {
           "fileId": "1_5IHtEq_Efs2jIynNNc7AIlAZeWxu54t",
@@ -1287,7 +1276,7 @@
       "SQ02-SH03": {
         "status": "finalizing",
         "version": "v024",
-        "note": "Top-down framing and passing debris share the combined SH02–SH03 file. Review frames 1411–1590.",
+        "note": "Top-down framing and passing debris. Shared file with SH02.",
         "updatedAt": "2026-12-01T06:26:14+00:00",
         "video": {
           "fileId": "1GHhgCvMPoGYwHnamnS2NguP_w7XE4kLp",
@@ -1300,7 +1289,7 @@
       "SQ03-SH01": {
         "status": "finalizing",
         "version": "v002",
-        "note": "Combined SH01–SH02 file driven by a single camera path moving alongside Sola, with background debris passes. Frames 1591–1880.",
+        "note": "One camera for SH01–SH02. Debris passes in the background.",
         "updatedAt": "2026-12-01T06:26:14+00:00",
         "video": {
           "fileId": "1WppTDKKOU4DJdbLJpypTLiIoQYPq5RR9",
@@ -1313,7 +1302,7 @@
       "SQ03-SH02": {
         "status": "finalizing",
         "version": "v002",
-        "note": "Continues directly from SH01 in the same file; Sola and Sora's trails turn off at the Inside Tunnel marker (F1890). Frames 1881–2120.",
+        "note": "Trails turn off at Inside Tunnel (F1890).",
         "updatedAt": "2026-12-01T06:26:14+00:00",
         "video": {
           "fileId": "1biFZkOodVLSmLmR8fOx_mQtIU-YgNI7R",
@@ -1326,7 +1315,7 @@
       "SQ03-SH03": {
         "status": "finalizing",
         "version": "v002",
-        "note": "Sola and Sora set up with separate tumble pivots following Tunnel_path with the camera. Frames 2121–2210.",
+        "note": "Both rigs and the camera follow Tunnel_path. Each rig has a tumble pivot.",
         "updatedAt": "2026-12-01T06:26:14+00:00",
         "video": {
           "fileId": "1jdeBsT_M9bFe83bIuMBQLfh17_GgIJaO",
@@ -1339,7 +1328,7 @@
       "SQ04-SH01": {
         "status": "finalizing",
         "version": "v006",
-        "note": "Sola's awakening, cosmic tangle wave, explosion flash, and tunnel transition blocked and approved on frames 2211–2700.",
+        "note": "Awakening, Cosmic Tangle, explosion, and tunnel transition.",
         "updatedAt": "2026-12-01T06:26:14+00:00",
         "video": {
           "fileId": "1E8fFmxctkk_VRgDtspEoGPF-VIewaogq",
@@ -1352,7 +1341,7 @@
       "SQ04-SH02": {
         "status": "finalizing",
         "version": "v006",
-        "note": "Straight Tunnel re-engaged from SH01's starting position. Blocking completed on frames 2701–2770.",
+        "note": "Straight Tunnel resets to its SH01 start.",
         "updatedAt": "2026-12-01T06:26:14+00:00",
         "video": {
           "fileId": "1SAz453GGOK3yApm9FiYGoRt4BsgMA5ha",
@@ -1365,7 +1354,7 @@
       "SQ04-SH03": {
         "status": "finalizing",
         "version": "v006",
-        "note": "Sola POV inside Straight Tunnel with Sora's barrier and dedicated SH03 cloud path. Blocking completed on frames 2771–2870.",
+        "note": "Sola POV. Dedicated cloud path for SH03.",
         "updatedAt": "2026-12-01T06:26:14+00:00",
         "video": {
           "fileId": "11xE-ujVdewXh8mZDGgBirEdpkuX9ZeMD",
@@ -1402,259 +1391,214 @@
         }
       },
       "SQ05-SH01": {
-        "status": "todo",
+        "status": "in_progress",
         "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "note": "SH01–SH03 share TWINkle_SQ05_SH01_Range_v001.blend.",
+        "updatedAt": "2026-12-02T04:25:02+00:00"
       },
       "SQ05-SH02": {
-        "status": "todo",
+        "status": "in_progress",
         "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "note": "SH01–SH03 share TWINkle_SQ05_SH01_Range_v001.blend.",
+        "updatedAt": "2026-12-02T04:25:02+00:00"
       },
       "SQ05-SH03": {
-        "status": "todo",
+        "status": "in_progress",
         "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "note": "SH01–SH03 share TWINkle_SQ05_SH01_Range_v001.blend.",
+        "updatedAt": "2026-12-02T04:25:02+00:00"
       },
       "SQ06-SH01": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ06-SH02": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ06-SH03": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ06-SH04": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ07-SH01": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ07-SH02": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ07-SH03": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ07-SH04": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ07-SH05": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ07-SH06": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ07-SH07": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ07-SH08": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ08-SH01": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ08-SH02": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ08-SH03": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ08-SH04": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ08-SH05": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ08-SH06": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ08-SH07": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ08-SH08": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ08-SH09": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ08-SH10": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ09-SH01": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ09-SH02": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ09-SH03": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ09-SH04": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ10-SH01": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ10-SH02": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ10-SH03": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ10-SH04": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ10-SH05": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ11-SH01": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ11-SH02": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ11-SH03": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ11-SH04": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ12-SH01": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ12-SH02": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ12-SH03": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ12-SH04": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ12-SH05": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ13-SH01": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ13-SH02": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ13-SH03": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ13-SH04": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ13-SH05": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ13-SH06": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ14-SH01": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       },
       "SQ14-SH02": {
         "status": "todo",
-        "version": "v001",
-        "note": "Scene range scaffold ready for blocking."
+        "version": "v001"
       }
     },
     "animation": {

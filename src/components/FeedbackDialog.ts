@@ -181,7 +181,7 @@ export class FeedbackDialog {
       bodyHtml = `
         <div class="feedback-sheet-toolbar">
           <p class="about-muted-note" style="margin:0;">
-            Embedded from your private Google Sheet (<strong>TWINkle — Feedback Responses</strong>). Only visible to your signed-in Google account.
+            Sign in to Google to view the response sheet.
           </p>
           <button type="button" class="btn btn-chip" id="btn-refresh-sheet">↻ Refresh Sheet</button>
         </div>
@@ -211,9 +211,9 @@ export class FeedbackDialog {
         <div class="sync-card">
           <div class="feedback-import-row">
             <div>
-              <h3 style="margin:0 0 4px;">Card Review Inbox</h3>
+              <h3 style="margin:0 0 4px;">Responses</h3>
               <p class="about-muted-note" style="margin:0;">
-                Import CSV exported from Google Sheets (<em>File → Download → CSV</em>) to filter, search, and check off reviewed critiques locally.
+                Import a CSV from Google Sheets. Review marks are saved in this browser.
               </p>
             </div>
             <div class="dialog-actions" style="margin:0;">
@@ -228,7 +228,7 @@ export class FeedbackDialog {
           ${
             this.items.length > 0
               ? `<div class="feedback-filter-bar">
-                   <input type="search" id="feedback-search-input" class="feedback-inline-input" value="${escapeHtml(this.searchQuery)}" placeholder="Search critique, shot, or reviewer..." />
+                   <input type="search" id="feedback-search-input" class="feedback-inline-input" value="${escapeHtml(this.searchQuery)}" placeholder="Search notes, shots, or reviewers" />
                    ${renderCosmicSelect({
                      id: 'feedback-topic-filter',
                      value: this.topicFilter,
@@ -250,7 +250,7 @@ export class FeedbackDialog {
           this.items.length === 0
             ? `<div class="empty-media-card">
                  <strong>No CSV loaded yet</strong>
-                 <p>Use the <strong>Live Sheet</strong> tab to view responses immediately, or download the Sheet as CSV and import it here for card-by-card triage.</p>
+                 <p>Import a CSV to review responses here.</p>
                </div>`
             : filtered.length === 0
               ? `<div class="empty-media-card">
@@ -287,8 +287,8 @@ export class FeedbackDialog {
     this.content.innerHTML = `
       <header class="dialog-header">
         <div>
-          <h1 class="dialog-title" id="feedback-dialog-title">Admin Feedback Inbox · TWINkle</h1>
-          <p class="dialog-subtitle">Google Form responses stored privately in Drive folder <code>TWINkle / Feedback</code></p>
+          <h1 class="dialog-title" id="feedback-dialog-title">Feedback Inbox</h1>
+          <p class="dialog-subtitle">Google Form responses</p>
         </div>
         <div class="dialog-header-actions">
           <a class="btn btn-chip" href="${escapeHtml(getFeedbackSheetEditUrl())}" target="_blank" rel="noopener noreferrer">Open Sheet ↗</a>
