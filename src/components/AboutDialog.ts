@@ -17,7 +17,7 @@ export class AboutDialog {
 
   private fbAnonymous = true;
   private fbReviewer = '';
-  private fbTopic = FEEDBACK_CONFIG.topics[0];
+  private fbTopic = FEEDBACK_CONFIG.topics[0].value;
   private fbTargetRef = '';
   private fbMessage = '';
   private fbSubmitting = false;
@@ -134,12 +134,8 @@ export class AboutDialog {
     } else {
       const adminUnlocked = store.isAdminUnlocked();
       const doc = store.getDoc();
-      const topicSelectOptions: CosmicSelectOption[] = FEEDBACK_CONFIG.topics.map((t) => ({
-        value: t,
-        label: t,
-      }));
       const targetSelectOptions: CosmicSelectOption[] = [
-        { value: '', label: 'General / Not shot-specific' },
+        { value: '', label: 'General' },
       ];
       if (doc) {
         for (const seq of doc.sequences) {
@@ -203,7 +199,7 @@ export class AboutDialog {
               ${renderCosmicSelect({
                 id: 'fb-topic-select',
                 value: this.fbTopic,
-                options: topicSelectOptions,
+                options: FEEDBACK_CONFIG.topics,
                 ariaLabel: 'Topic or area',
               })}
             </div>
@@ -340,7 +336,7 @@ export class AboutDialog {
       if (this.fbSubmitting) return;
       const msg = this.fbMessage.trim();
       if (msg.length < 3) {
-        this.fbBanner = { kind: 'error', text: 'Please write your feedback or critique before submitting.' };
+        this.fbBanner = { kind: 'error', text: 'Enter a note of at least 3 characters.' };
         this.render();
         return;
       }
@@ -367,12 +363,12 @@ export class AboutDialog {
         this.fbTargetRef = '';
         this.fbBanner = {
           kind: 'success',
-          text: '✓ Feedback submitted! Thank you for helping shape TWINkle.',
+          text: 'Feedback request sent to Google Forms.',
         };
       } catch {
         this.fbBanner = {
           kind: 'error',
-          text: 'Could not reach Google Forms directly (blocked by network/extension). Please use the "Open Google Form ↗" button above.',
+          text: 'Could not send feedback. Try opening the Google Form.',
         };
       } finally {
         this.fbSubmitting = false;

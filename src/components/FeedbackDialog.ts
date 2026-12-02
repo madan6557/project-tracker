@@ -4,6 +4,7 @@ import {
   getFeedbackFormResponsesUrl,
   getFeedbackSheetEditUrl,
   getFeedbackSheetPreviewUrl,
+  getFeedbackTopicLabel,
 } from '../config/feedbackConfig';
 import { store } from '../state/store';
 import { escapeHtml, wireModalDialog } from '../utils/dialogHelpers';
@@ -167,7 +168,7 @@ export class FeedbackDialog {
       if (this.showFilter === 'reviewed' && !isRev) return false;
       if (this.searchQuery.trim()) {
         const q = this.searchQuery.trim().toLowerCase();
-        const hay = `${it.reviewer} ${it.topic} ${it.targetRef} ${it.message}`.toLowerCase();
+        const hay = `${it.reviewer} ${getFeedbackTopicLabel(it.topic)} ${it.targetRef} ${it.message}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -197,9 +198,9 @@ export class FeedbackDialog {
     } else {
       const topicSelectOptions: CosmicSelectOption[] = [
         { value: 'all', label: 'All Topics' },
-        ...Array.from(new Set([...FEEDBACK_CONFIG.topics, ...this.items.map((i) => i.topic)])).map((t) => ({
+        ...Array.from(new Set([...FEEDBACK_CONFIG.topics.map((topic) => topic.value), ...this.items.map((i) => i.topic)])).map((t) => ({
           value: t,
-          label: t,
+          label: getFeedbackTopicLabel(t),
         })),
       ];
       const stateSelectOptions: CosmicSelectOption[] = [
@@ -266,7 +267,7 @@ export class FeedbackDialog {
                            <div class="feedback-item-head">
                              <div class="feedback-item-meta">
                                <strong>${escapeHtml(item.reviewer)}</strong>
-                               <span class="version-pill">${escapeHtml(item.topic)}</span>
+                               <span class="version-pill">${escapeHtml(getFeedbackTopicLabel(item.topic))}</span>
                                ${item.targetRef ? `<span class="version-pill status-finalizing">${escapeHtml(item.targetRef)}</span>` : ''}
                                ${item.timestamp ? `<span class="feedback-item-time">${escapeHtml(item.timestamp)}</span>` : ''}
                              </div>

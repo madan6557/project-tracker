@@ -94,8 +94,8 @@ export class DataSyncDialog {
 
       <div class="sync-card">
         <h3>Sync Shot Plan</h3>
-        <p>Refresh shot data and Blender file versions.</p>
-        <code class="code-block">python "d:\\MiKy LiRa\\Project\\Morneven Project\\Blender Project\\Twinkle\\07_Tools\\Scripts\\sync_twinkle_tracker.py"</code>
+        <p>Run from the TWINkle project folder.</p>
+        <code class="code-block">python "07_Tools/Scripts/sync_twinkle_tracker.py"</code>
       </div>
 
       <div class="sync-card">

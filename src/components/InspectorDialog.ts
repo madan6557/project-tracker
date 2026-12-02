@@ -111,22 +111,14 @@ export class InspectorDialog {
       ${
         hasPlayable
           ? `<div id="stage-video-host"></div>`
-          : adminUnlocked
-            ? `<div class="empty-media-card">
-                 <strong>No stage reel linked</strong>
-
-               </div>`
-            : `<div class="empty-media-card">
-                 <strong>No preview video published for ${escapeHtml(activeStage.shortName)} yet</strong>
-                 <p>Stage reels and shot previews will appear here as this stage progresses.</p>
-               </div>`
+          : `<div class="empty-media-card">No preview available.</div>`
       }
 
       <div class="sync-card">
-        <h3>Pipeline Goal &amp; Stage Deliverables</h3>
+        <h3>Deliverables</h3>
         <p>${escapeHtml(activeStage.description)}</p>
         ${deliverablesHtml ? `<div class="deliverables-row">${deliverablesHtml}</div>` : ''}
-        ${stageMedia.note ? `<p class="stage-note-line"><strong>Lead Note:</strong> ${escapeHtml(stageMedia.note)}</p>` : ''}
+        ${stageMedia.note ? `<p class="stage-note-line"><strong>Note:</strong> ${escapeHtml(stageMedia.note)}</p>` : ''}
       </div>
 
       <div class="spec-grid">
@@ -164,7 +156,7 @@ export class InspectorDialog {
                </label>
                <label class="form-field">
                  <span>Stage Note (public)</span>
-                 <textarea id="stage-note-input" rows="2" placeholder="Optional stage-level review focus for Blender reviewers...">${escapeHtml(stageMedia.note ?? '')}</textarea>
+                 <textarea id="stage-note-input" rows="2" placeholder="Stage note">${escapeHtml(stageMedia.note ?? '')}</textarea>
                </label>
                <div class="dialog-actions">
                  <button type="button" class="btn btn-primary" id="save-stage-media">Save Stage Media</button>
@@ -308,15 +300,7 @@ export class InspectorDialog {
       ${
         hasPlayable
           ? `<div id="sq-video-host"></div>`
-          : adminUnlocked
-            ? `<div class="empty-media-card">
-                 <strong>No sequence reel linked</strong>
-
-               </div>`
-            : `<div class="empty-media-card">
-                 <strong>No preview video published for ${escapeHtml(seq.id)} in ${escapeHtml(activeStage.shortName)} yet</strong>
-                 <p>Select a shot below to view its storyboard reference and production details.</p>
-               </div>`
+          : `<div class="empty-media-card">No preview available.</div>`
       }
 
       <div class="spec-grid">
@@ -565,7 +549,7 @@ export class InspectorDialog {
       ${
         shot.summary
           ? `<div class="sync-card">
-               <h3>Shot Direction &amp; Action</h3>
+               <h3>Shot Summary</h3>
                <p>${escapeHtml(shot.summary)}</p>
              </div>`
           : ''
@@ -573,7 +557,7 @@ export class InspectorDialog {
 
       <div>
         <div style="font-size:0.8rem; font-weight:600; margin-bottom:6px; color:var(--text-secondary);">
-          Shot Progress Across All 8 Stages (click to switch stage)
+          Stage Status
         </div>
         <div class="cross-stage-grid">${crossStageHtml}</div>
       </div>
@@ -584,12 +568,12 @@ export class InspectorDialog {
                <div style="font-size:0.84rem; font-weight:600; color:var(--sola-topaz);">Edit Shot (${escapeHtml(activeStage.shortName)})</div>
                <div class="status-picker">${statusBtns}</div>
                <label class="form-field">
-                 <span>File Version / Milestone (e.g. v006, Light_v017)</span>
+                 <span>Version</span>
                  <input type="text" id="shot-version-input" value="${escapeHtml(entry.version ?? '')}" placeholder="v001" />
                </label>
                <label class="form-field">
-                 <span>Review / Technical Note</span>
-                 <textarea id="shot-note-input" rows="2" placeholder="Camera framing, render budget, or review feedback...">${escapeHtml(entry.note ?? '')}</textarea>
+                 <span>Review Note</span>
+                 <textarea id="shot-note-input" rows="2">${escapeHtml(entry.note ?? '')}</textarea>
                </label>
                <label class="form-field">
                  <span>Google Drive Video URL / File ID (optional)</span>
@@ -603,10 +587,13 @@ export class InspectorDialog {
                  <button type="button" class="btn btn-primary" id="save-shot-edit">Save Changes</button>
                </div>
              </div>`
-          : `<div class="sync-card">
-               <p><strong>Version:</strong> ${escapeHtml(entry.version || '—')} · <strong>Notes:</strong> ${escapeHtml(entry.note || 'No notes yet.')}</p>
-               ${adminUnlocked ? `<div><button type="button" class="btn btn-toggle" id="enable-edit-from-modal">✎ Enable Edit Mode to Update Shot</button></div>` : ''}
-             </div>`
+          : entry.version || entry.note || adminUnlocked
+            ? `<div class="sync-card">
+                 ${entry.version ? `<p><strong>Version:</strong> ${escapeHtml(entry.version)}</p>` : ''}
+                 ${entry.note ? `<p><strong>Note:</strong> ${escapeHtml(entry.note)}</p>` : ''}
+                 ${adminUnlocked ? `<div><button type="button" class="btn btn-toggle" id="enable-edit-from-modal">Edit Shot</button></div>` : ''}
+               </div>`
+            : ''
       }
     `;
 

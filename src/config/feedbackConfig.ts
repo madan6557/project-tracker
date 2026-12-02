@@ -12,7 +12,7 @@ export interface FeedbackFormConfig {
     targetRef: string;
     message: string;
   };
-  topics: string[];
+  topics: Array<{ value: string; label: string }>;
 }
 
 export const FEEDBACK_CONFIG: FeedbackFormConfig = {
@@ -33,15 +33,19 @@ export const FEEDBACK_CONFIG: FeedbackFormConfig = {
     message: 'entry.250417509',
   },
   topics: [
-    'General / Overall',
-    '60 fps Blocking, Scale & Camera Staging',
-    'Cycles OptiX Performance on an 8 GB Laptop GPU',
-    'Procedural Geometry Nodes & Stylization',
-    'Open R&D: Forms & Lookdev Integration',
-    'Music, Audio & Timing',
-    'Specific Sequence or Shot',
+    { value: 'General / Overall', label: 'General' },
+    { value: '60 fps Blocking, Scale & Camera Staging', label: 'Blocking & Camera' },
+    { value: 'Cycles OptiX Performance on an 8 GB Laptop GPU', label: 'Render Performance' },
+    { value: 'Procedural Geometry Nodes & Stylization', label: 'Geometry Nodes & FX' },
+    { value: 'Open R&D: Forms & Lookdev Integration', label: 'Lookdev' },
+    { value: 'Music, Audio & Timing', label: 'Music & Timing' },
+    { value: 'Specific Sequence or Shot', label: 'Sequence or Shot' },
   ],
 };
+
+export function getFeedbackTopicLabel(value: string): string {
+  return FEEDBACK_CONFIG.topics.find((topic) => topic.value === value)?.label ?? value;
+}
 
 export function getFeedbackSheetPreviewUrl(): string {
   return `https://docs.google.com/spreadsheets/d/${FEEDBACK_CONFIG.responsesSheetId}/preview?gid=${FEEDBACK_CONFIG.responsesSheetGid}`;

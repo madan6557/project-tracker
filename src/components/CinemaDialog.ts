@@ -49,7 +49,7 @@ export class CinemaDialog {
       <header class="dialog-header">
         <div>
           <h1 class="dialog-title" id="cinema-title">${escapeHtml(bundle.title)}</h1>
-          <p class="dialog-subtitle">${escapeHtml(bundle.subtitle)} · Cinema Preview</p>
+          <p class="dialog-subtitle">${escapeHtml(bundle.subtitle)}</p>
         </div>
         <button type="button" class="btn" id="cinema-close-btn" autofocus>Close</button>
       </header>
