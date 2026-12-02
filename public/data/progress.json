@@ -11,7 +11,7 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-12-02T04:25:02+00:00"
+    "updatedAt": "2026-12-02T12:59:10+08:00"
   },
   "drive": {
     "rootFolderId": "1H0i5avPzvEcv7XsEic6-7kNs5FrOsoGo",
@@ -1190,6 +1190,16 @@
           "updatedAt": "2026-12-01T06:26:14+00:00"
         },
         "updatedAt": "2026-12-01T06:26:14+00:00"
+      },
+      "SQ05": {
+        "reelVideo": {
+          "fileId": "18sxDA2JMRt2ZhjYbLRs1AmCOUvSyYjGN",
+          "name": "SQ05_Reel.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 5.667,
+          "updatedAt": "2026-12-02T12:59:10+08:00"
+        },
+        "updatedAt": "2026-12-02T12:59:10+08:00"
       }
     }
   },
@@ -1391,22 +1401,43 @@
         }
       },
       "SQ05-SH01": {
-        "status": "in_progress",
+        "status": "review",
         "version": "v001",
         "note": "SH01–SH03 share TWINkle_SQ05_SH01_Range_v001.blend.",
-        "updatedAt": "2026-12-02T04:25:02+00:00"
+        "updatedAt": "2026-12-02T12:59:10+08:00",
+        "video": {
+          "fileId": "1GlkMtJWUAWg5rjjAVbQhukKf-vGWWPtH",
+          "name": "SH01.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 3.0,
+          "updatedAt": "2026-12-02T12:59:10+08:00"
+        }
       },
       "SQ05-SH02": {
-        "status": "in_progress",
+        "status": "review",
         "version": "v001",
         "note": "SH01–SH03 share TWINkle_SQ05_SH01_Range_v001.blend.",
-        "updatedAt": "2026-12-02T04:25:02+00:00"
+        "updatedAt": "2026-12-02T12:59:10+08:00",
+        "video": {
+          "fileId": "1fDaqKbbp1HJj6rWadXevnLtUgpeRUYHr",
+          "name": "SH02.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 1.333,
+          "updatedAt": "2026-12-02T12:59:10+08:00"
+        }
       },
       "SQ05-SH03": {
-        "status": "in_progress",
+        "status": "review",
         "version": "v001",
         "note": "SH01–SH03 share TWINkle_SQ05_SH01_Range_v001.blend.",
-        "updatedAt": "2026-12-02T04:25:02+00:00"
+        "updatedAt": "2026-12-02T12:59:10+08:00",
+        "video": {
+          "fileId": "1d6BQLCXAX_0aVe0MFSGZQTzTXYQ5hZXN",
+          "name": "SH03.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 1.333,
+          "updatedAt": "2026-12-02T12:59:10+08:00"
+        }
       },
       "SQ06-SH01": {
         "status": "todo",
