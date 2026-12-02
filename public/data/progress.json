@@ -1193,8 +1193,8 @@
       },
       "SQ05": {
         "reelVideo": {
-          "fileId": "18sxDA2JMRt2ZhjYbLRs1AmCOUvSyYjGN",
-          "name": "SQ05_Reel.mp4",
+          "fileId": "1B3TBqzxbiyRqnZGJnDNzJjF7EZPhxmrn",
+          "name": "SQ05_Reel_Wire.mp4",
           "mimeType": "video/mp4",
           "durationSec": 5.667,
           "updatedAt": "2026-12-02T12:59:10+08:00"
@@ -1406,8 +1406,8 @@
         "note": "SH01–SH03 share TWINkle_SQ05_SH01_Range_v001.blend.",
         "updatedAt": "2026-12-02T12:59:10+08:00",
         "video": {
-          "fileId": "1GlkMtJWUAWg5rjjAVbQhukKf-vGWWPtH",
-          "name": "SH01.mp4",
+          "fileId": "1Q5B94bjNYc4ypx_o-QKgfui1szibDKFc",
+          "name": "SH01_Wire.mp4",
           "mimeType": "video/mp4",
           "durationSec": 3.0,
           "updatedAt": "2026-12-02T12:59:10+08:00"
@@ -1419,8 +1419,8 @@
         "note": "SH01–SH03 share TWINkle_SQ05_SH01_Range_v001.blend.",
         "updatedAt": "2026-12-02T12:59:10+08:00",
         "video": {
-          "fileId": "1fDaqKbbp1HJj6rWadXevnLtUgpeRUYHr",
-          "name": "SH02.mp4",
+          "fileId": "1Ln7RVA8CEyU5NLCXmfWRGC-tnr4H38R5",
+          "name": "SH02_Wire.mp4",
           "mimeType": "video/mp4",
           "durationSec": 1.333,
           "updatedAt": "2026-12-02T12:59:10+08:00"
@@ -1432,8 +1432,8 @@
         "note": "SH01–SH03 share TWINkle_SQ05_SH01_Range_v001.blend.",
         "updatedAt": "2026-12-02T12:59:10+08:00",
         "video": {
-          "fileId": "1d6BQLCXAX_0aVe0MFSGZQTzTXYQ5hZXN",
-          "name": "SH03.mp4",
+          "fileId": "1AbB7v6LXlcSvepNHhonCu3ESTi6CSAYj",
+          "name": "SH03_Wire.mp4",
           "mimeType": "video/mp4",
           "durationSec": 1.333,
           "updatedAt": "2026-12-02T12:59:10+08:00"
