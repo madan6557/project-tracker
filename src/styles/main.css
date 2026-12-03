@@ -449,6 +449,14 @@ select {
   color: var(--text-primary);
 }
 
+.stage-label,
+.shot-label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: calc(6px * var(--z, 1));
+}
+
 .stage-name {
   font-family: var(--font-display);
   font-size: 0.84rem;
@@ -1716,15 +1724,29 @@ button.stage-core-node:hover {
   opacity: 0.92;
 }
 
-.node-video-dot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 calc(4px * var(--z));
-  border-radius: calc(4px * var(--z));
-  font-size: calc(0.62rem * var(--z));
-  background: rgb(89 214 255 / 0.18);
+.media-play-badge {
+  --badge-scale: var(--z, 1);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: calc(16px * var(--badge-scale));
+  height: calc(14px * var(--badge-scale));
+  border-radius: calc(4px * var(--badge-scale));
+  background: var(--sora-zircon-soft);
   color: var(--sora-zircon);
+}
+
+.media-play-badge::before {
+  content: '';
+  width: calc(7px * var(--badge-scale));
+  height: calc(8px * var(--badge-scale));
+  margin-left: calc(1px * var(--badge-scale));
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.stage-label .media-play-badge {
+  --badge-scale: 1;
 }
 
 .dialog-header-actions,

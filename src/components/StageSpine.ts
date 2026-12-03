@@ -57,6 +57,7 @@ export class StageSpine {
         <button
           type="button"
           role="tab"
+          aria-label="${escapeHtml(stage.shortName)}, ${stats.done}/${stats.total} shots completed${hasVideo ? ', video available' : ''}"
           aria-selected="${isActive ? 'true' : 'false'}"
           tabindex="${isActive ? '0' : '-1'}"
           class="stage-node ${isActive ? 'is-active' : ''}"
@@ -78,7 +79,7 @@ export class StageSpine {
             </svg>
             <span class="stage-num">${stageNum}</span>
           </span>
-          <span class="stage-name">${escapeHtml(stage.shortName)}${hasVideo ? ' ▶' : ''}</span>
+          <span class="stage-label"><span class="stage-name">${escapeHtml(stage.shortName)}</span>${hasVideo ? '<span class="media-play-badge" aria-hidden="true"></span>' : ''}</span>
           <span class="stage-meta">${stats.done}/${stats.total} · ${stats.percent}%</span>
         </button>
       `);

@@ -471,12 +471,12 @@ export class ProgressionCanvas {
             type="button"
             class="sq-node status-${sqStats.derivedStatus}"
             data-sq-btn="${escapeHtml(item.seq.id)}"
-            aria-label="${escapeHtml(item.seq.id)} ${escapeHtml(item.seq.title)}, ${STATUS_LABELS[sqStats.derivedStatus]}, ${sqStats.done} of ${sqStats.total} shots completed"
+            aria-label="${escapeHtml(item.seq.id)} ${escapeHtml(item.seq.title)}, ${STATUS_LABELS[sqStats.derivedStatus]}, ${sqStats.done} of ${sqStats.total} shots completed${sqHasVideo ? ', video available' : ''}"
           >
             <div class="sq-code-row">
               <span class="status-glyph" aria-hidden="true">${glyph}</span>
               <span class="sq-code">${escapeHtml(item.seq.id)}</span>
-              ${sqHasVideo ? `<span class="node-video-dot" title="Video ready" aria-label="Video ready">▶</span>` : ''}
+              ${sqHasVideo ? `<span class="media-play-badge" aria-hidden="true"></span>` : ''}
             </div>
             <span class="sq-count">${sqStats.done}/${sqStats.total}</span>
             <div class="sq-title" title="${escapeHtml(item.seq.title)}">${escapeHtml(item.seq.title)}</div>
@@ -521,10 +521,10 @@ export class ProgressionCanvas {
             style="--nx:${x}px; --ny:${y}px;"
             data-sq-id="${escapeHtml(item.seq.id)}"
             data-shot-id="${escapeHtml(shot.id)}"
-            aria-label="${escapeHtml(shot.fullCode)}, status ${STATUS_LABELS[entry.status]}, duration ${shot.durationSec.toFixed(1)} seconds"
+            aria-label="${escapeHtml(shot.fullCode)}, status ${STATUS_LABELS[entry.status]}, duration ${shot.durationSec.toFixed(1)} seconds${shHasVideo ? ', video available' : ''}"
           >
             <div class="shot-top">
-              <span class="shot-code">${escapeHtml(shot.code)}${shHasVideo ? ' ▶' : ''}</span>
+              <span class="shot-label"><span class="shot-code">${escapeHtml(shot.code)}</span>${shHasVideo ? '<span class="media-play-badge" aria-hidden="true"></span>' : ''}</span>
               <span class="status-glyph" aria-hidden="true">${sGlyph}</span>
             </div>
             <div class="shot-bottom">
