@@ -11,7 +11,7 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-12-03T11:28:01+08:00"
+    "updatedAt": "2026-12-04T20:47:09+08:00"
   },
   "drive": {
     "rootFolderId": "1H0i5avPzvEcv7XsEic6-7kNs5FrOsoGo",
@@ -1456,36 +1456,44 @@
         "version": "v001"
       },
       "SQ07-SH01": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-04T20:47:09+08:00"
       },
       "SQ07-SH02": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-04T20:47:09+08:00"
       },
       "SQ07-SH03": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-04T20:47:09+08:00"
       },
       "SQ07-SH04": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-04T20:47:09+08:00"
       },
       "SQ07-SH05": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-04T20:47:09+08:00"
       },
       "SQ07-SH06": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-04T20:47:09+08:00"
       },
       "SQ07-SH07": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-04T20:47:09+08:00"
       },
       "SQ07-SH08": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-04T20:47:09+08:00"
       },
       "SQ08-SH01": {
         "status": "todo",
