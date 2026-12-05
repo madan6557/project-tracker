@@ -1,4 +1,4 @@
-import { getDriveEmbedUrl, getDriveOpenUrl, getDriveStreamUrl } from '../services/googleDrive';
+import { getDriveEmbedUrl, getDriveOpenUrl, getDriveStreamUrl, getDriveThumbUrl } from '../services/googleDrive';
 import { store } from '../state/store';
 import type { PlaybackBundle, PlaylistItem } from '../types';
 import { escapeHtml } from '../utils/dialogHelpers';
@@ -133,6 +133,7 @@ export class VideoPlayer {
     const adminUnlocked = store.isAdminUnlocked();
     const streamUrl = getDriveStreamUrl(activeItem.fileId, driveCfg.apiKey);
     const showEmbed = this.useEmbedFallback || !streamUrl;
+    const compactDrivePreview = showEmbed && this.allowCinemaExpand && Boolean(this.onExpandCinema);
     const hasBothModes = Boolean(this.bundle.reel && this.bundle.playlist.length > 0);
     const hasPlaylistNav = this.mode === 'playlist' && this.bundle.playlist.length > 1;
 
@@ -150,13 +151,18 @@ export class VideoPlayer {
     const mediaSurfaceHtml = showEmbed
       ? `<iframe
            class="vp-embed-frame"
+           loading="lazy"
            src="${escapeHtml(getDriveEmbedUrl(activeItem.fileId))}"
            width="1280"
            height="720"
            allow="autoplay; fullscreen"
            allowfullscreen
            title="${escapeHtml(activeItem.label)}"
-         ></iframe>`
+         ></iframe>
+         ${compactDrivePreview
+           ? `<img class="vp-drive-poster" src="${escapeHtml(getDriveThumbUrl(activeItem.fileId, 640))}"
+                  alt="" loading="lazy" decoding="async" />`
+           : ''}`
       : `<video
            class="vp-video"
            id="vp-video-el"
@@ -199,7 +205,10 @@ export class VideoPlayer {
              <a class="btn btn-chip" href="${escapeHtml(getDriveOpenUrl(activeItem.fileId))}" target="_blank" rel="noopener noreferrer">Open in Drive ↗</a>
              ${
                this.allowCinemaExpand
-                 ? `<button type="button" class="btn btn-primary btn-chip" id="vp-expand-cinema">⛶ Cinema View</button>`
+                 ? `<button type="button" class="btn btn-primary btn-chip" id="vp-expand-cinema">
+                      <span class="vp-cinema-label">⛶ Cinema View</span>
+                      ${compactDrivePreview ? '<span class="vp-mobile-cinema-label">▶ Play in Cinema</span>' : ''}
+                    </button>`
                  : ''
              }
            </div>
@@ -279,7 +288,7 @@ export class VideoPlayer {
         : '';
 
     this.host.innerHTML = `
-      <div class="video-player-shell" tabindex="0">
+      <div class="video-player-shell${compactDrivePreview ? ' vp-compact-drive' : ''}" tabindex="0">
         <div class="vp-top-meta">
           <div class="vp-now-playing">
             <span class="thumb-badge">▶ ${escapeHtml(activeItem.label)}</span>
@@ -300,6 +309,10 @@ export class VideoPlayer {
   private wireEvents(activeItem: PlaylistItem, showEmbed: boolean): void {
     const shell = this.host.querySelector<HTMLElement>('.video-player-shell');
     const stage = this.host.querySelector<HTMLElement>('#vp-stage');
+    this.host.querySelector('.vp-drive-poster')?.addEventListener('error', (event) => {
+      stage?.classList.add('vp-stage-no-poster');
+      (event.currentTarget as HTMLImageElement).remove();
+    });
 
     this.host.querySelectorAll<HTMLButtonElement>('[data-vp-mode]').forEach((btn) => {
       btn.addEventListener('click', () => {

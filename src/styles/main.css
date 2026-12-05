@@ -1982,6 +1982,36 @@ button.stage-core-node:hover {
   background: #02040a;
 }
 
+.vp-drive-poster,
+.vp-mobile-cinema-label {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .vp-compact-drive .vp-embed-frame,
+  .vp-compact-drive .vp-cinema-label,
+  .vp-stage .vp-center-play,
+  .vp-compact-drive .vp-stage-no-poster {
+    display: none;
+  }
+
+  .vp-compact-drive .vp-drive-poster {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .vp-compact-drive .vp-mobile-cinema-label {
+    display: inline;
+  }
+
+  .cinema-stage-host .vp-stage:has(.vp-embed-frame) {
+    aspect-ratio: auto;
+    height: min(58dvh, 480px);
+  }
+}
+
 .vp-center-play {
   position: absolute;
   inset: 0;
