@@ -11,7 +11,7 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-12-04T20:47:09+08:00"
+    "updatedAt": "2026-12-05T03:14:00+00:00"
   },
   "drive": {
     "rootFolderId": "1H0i5avPzvEcv7XsEic6-7kNs5FrOsoGo",
@@ -1200,6 +1200,17 @@
           "updatedAt": "2026-12-03T11:28:01+08:00"
         },
         "updatedAt": "2026-12-03T11:28:01+08:00"
+      },
+      "SQ07": {
+        "reelVideo": {
+          "fileId": "16N1tEa8aa6YDY56IddqTfQySx1nE4gvw",
+          "name": "SQ07_Reel.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 15.67,
+          "updatedAt": "2026-12-05T03:14:00+00:00"
+        },
+        "note": "SQ07 Blocking Over Animatic (SolaDerp 60fps).",
+        "updatedAt": "2026-12-05T03:14:00+00:00"
       }
     }
   },
@@ -1458,42 +1469,106 @@
       "SQ07-SH01": {
         "status": "review",
         "version": "v001",
-        "updatedAt": "2026-12-04T20:47:09+08:00"
+        "updatedAt": "2026-12-05T03:14:00+00:00",
+        "note": "SH01–SH08 share TWINkle_SQ07_SH01_Range_v001.blend (Blocking Over Animatic).",
+        "video": {
+          "fileId": "1rDnHfLH65YS5BD2BicT-PL8ANq7EHPL9",
+          "name": "SQ07_SH01.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 1.67,
+          "updatedAt": "2026-12-05T03:14:00+00:00"
+        }
       },
       "SQ07-SH02": {
         "status": "review",
         "version": "v001",
-        "updatedAt": "2026-12-04T20:47:09+08:00"
+        "updatedAt": "2026-12-05T03:14:00+00:00",
+        "note": "SH01–SH08 share TWINkle_SQ07_SH01_Range_v001.blend (Blocking Over Animatic).",
+        "video": {
+          "fileId": "1iY78QNQZzVAbbVBSwSLygPnkYHFQRY7s",
+          "name": "SQ07_SH02.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 1.33,
+          "updatedAt": "2026-12-05T03:14:00+00:00"
+        }
       },
       "SQ07-SH03": {
         "status": "review",
         "version": "v001",
-        "updatedAt": "2026-12-04T20:47:09+08:00"
+        "updatedAt": "2026-12-05T03:14:00+00:00",
+        "note": "SH01–SH08 share TWINkle_SQ07_SH01_Range_v001.blend (Blocking Over Animatic).",
+        "video": {
+          "fileId": "175R6Lm_TZ-0GMIcBQq9JJCeDT7BxhpQJ",
+          "name": "SQ07_SH03.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 1.0,
+          "updatedAt": "2026-12-05T03:14:00+00:00"
+        }
       },
       "SQ07-SH04": {
         "status": "review",
         "version": "v001",
-        "updatedAt": "2026-12-04T20:47:09+08:00"
+        "updatedAt": "2026-12-05T03:14:00+00:00",
+        "note": "SH01–SH08 share TWINkle_SQ07_SH01_Range_v001.blend (Blocking Over Animatic).",
+        "video": {
+          "fileId": "1wSTt_cZvQj9PiP-nYTB5PNMgay3rO5YV",
+          "name": "SQ07_SH04.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 1.67,
+          "updatedAt": "2026-12-05T03:14:00+00:00"
+        }
       },
       "SQ07-SH05": {
         "status": "review",
         "version": "v001",
-        "updatedAt": "2026-12-04T20:47:09+08:00"
+        "updatedAt": "2026-12-05T03:14:00+00:00",
+        "note": "SH01–SH08 share TWINkle_SQ07_SH01_Range_v001.blend (Blocking Over Animatic).",
+        "video": {
+          "fileId": "1plKi_i50aLxq4pQBYLtKAScDbZ8D_Euo",
+          "name": "SQ07_SH05.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 1.67,
+          "updatedAt": "2026-12-05T03:14:00+00:00"
+        }
       },
       "SQ07-SH06": {
         "status": "review",
         "version": "v001",
-        "updatedAt": "2026-12-04T20:47:09+08:00"
+        "updatedAt": "2026-12-05T03:14:00+00:00",
+        "note": "SH01–SH08 share TWINkle_SQ07_SH01_Range_v001.blend (Blocking Over Animatic).",
+        "video": {
+          "fileId": "1NgoLmh9gr3ZG3Mjsr1SZhZN7zY-Toemt",
+          "name": "SQ07_SH06.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 2.0,
+          "updatedAt": "2026-12-05T03:14:00+00:00"
+        }
       },
       "SQ07-SH07": {
         "status": "review",
         "version": "v001",
-        "updatedAt": "2026-12-04T20:47:09+08:00"
+        "updatedAt": "2026-12-05T03:14:00+00:00",
+        "note": "SH01–SH08 share TWINkle_SQ07_SH01_Range_v001.blend (Blocking Over Animatic).",
+        "video": {
+          "fileId": "1t9Y7tsP8DFQB6g3OLhlkADbqoFwJ_g_p",
+          "name": "SQ07_SH07.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 1.5,
+          "updatedAt": "2026-12-05T03:14:00+00:00"
+        }
       },
       "SQ07-SH08": {
         "status": "review",
         "version": "v001",
-        "updatedAt": "2026-12-04T20:47:09+08:00"
+        "updatedAt": "2026-12-05T03:14:00+00:00",
+        "note": "SH01–SH08 share TWINkle_SQ07_SH01_Range_v001.blend (Blocking Over Animatic).",
+        "video": {
+          "fileId": "1XutVFddEJh8-mmlb2WHhFumY9_Zx8L_i",
+          "name": "SQ07_SH08.mp4",
+          "mimeType": "video/mp4",
+          "durationSec": 4.83,
+          "updatedAt": "2026-12-05T03:14:00+00:00"
+        }
       },
       "SQ08-SH01": {
         "status": "todo",
