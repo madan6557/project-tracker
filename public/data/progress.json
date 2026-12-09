@@ -11,7 +11,7 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-12-05T21:37:58+08:00"
+    "updatedAt": "2026-12-09T12:05:28+08:00"
   },
   "drive": {
     "rootFolderId": "1H0i5avPzvEcv7XsEic6-7kNs5FrOsoGo",
@@ -1228,10 +1228,10 @@
   "progress": {
     "blocking": {
       "SQ01-SH01": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v006",
         "note": "TWINkle_SQ01_SH01_Range_v006.blend + viewport_rendersq01.mp4",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-09T12:05:28+08:00",
         "video": {
           "fileId": "1ELAJk0hdPS53K8iW2xIX4Fn6mbpvlK-I",
           "name": "SQ01_SH01.mp4",
@@ -1241,10 +1241,10 @@
         }
       },
       "SQ01-SH02": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v006",
         "note": "TWINkle_SQ01_SH01_Range_v006.blend + viewport_rendersq01.mp4",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-09T12:05:28+08:00",
         "video": {
           "fileId": "1iHGc1afuWMKkJkEC-9tmgP1NvWRwCaRb",
           "name": "SQ01_SH02.mp4",
@@ -1254,10 +1254,10 @@
         }
       },
       "SQ01-SH03": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v006",
         "note": "TWINkle_SQ01_SH01_Range_v006.blend + viewport_rendersq01.mp4",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-09T12:05:28+08:00",
         "video": {
           "fileId": "1fzuWwQhcvm3nItneBiSjzWFnTE8Cpamq",
           "name": "SQ01_SH03.mp4",
@@ -1267,10 +1267,10 @@
         }
       },
       "SQ01-SH04": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v006",
         "note": "TWINkle_SQ01_SH01_Range_v006.blend + viewport_rendersq01.mp4",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-09T12:05:28+08:00",
         "video": {
           "fileId": "1UTOtlkT_IPFd9zP1TQ7YFeqGwRh_vgPA",
           "name": "SQ01_SH04.mp4",
@@ -1280,10 +1280,10 @@
         }
       },
       "SQ02-SH01": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v003",
         "note": "Fragment trails are in the master edit.",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-09T12:05:28+08:00",
         "video": {
           "fileId": "15I16j9iXuolUBLibgO8RfL2Tj8q-IsXZ",
           "name": "SQ02_SH01.mp4",
@@ -1293,10 +1293,10 @@
         }
       },
       "SQ02-SH02": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v024",
         "note": "Impact, web, and separation. Shared file with SH03.",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-09T12:05:28+08:00",
         "video": {
           "fileId": "1_5IHtEq_Efs2jIynNNc7AIlAZeWxu54t",
           "name": "SQ02_SH02.mp4",
@@ -1306,10 +1306,10 @@
         }
       },
       "SQ02-SH03": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v024",
         "note": "Top-down framing and passing debris. Shared file with SH02.",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-09T12:05:28+08:00",
         "video": {
           "fileId": "1GHhgCvMPoGYwHnamnS2NguP_w7XE4kLp",
           "name": "SQ02_SH03.mp4",
@@ -1319,10 +1319,10 @@
         }
       },
       "SQ03-SH01": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v002",
         "note": "One camera for SH01–SH02. Debris passes in the background.",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-09T12:05:28+08:00",
         "video": {
           "fileId": "1WppTDKKOU4DJdbLJpypTLiIoQYPq5RR9",
           "name": "SQ03_SH01.mp4",
@@ -1332,10 +1332,10 @@
         }
       },
       "SQ03-SH02": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v002",
         "note": "Trails turn off at Inside Tunnel (F1890).",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-09T12:05:28+08:00",
         "video": {
           "fileId": "1biFZkOodVLSmLmR8fOx_mQtIU-YgNI7R",
           "name": "SQ03_SH02.mp4",
@@ -1345,10 +1345,10 @@
         }
       },
       "SQ03-SH03": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v002",
         "note": "Both rigs and the camera follow Tunnel_path. Each rig has a tumble pivot.",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-09T12:05:28+08:00",
         "video": {
           "fileId": "1jdeBsT_M9bFe83bIuMBQLfh17_GgIJaO",
           "name": "SQ03_SH03.mp4",
