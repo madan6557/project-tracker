@@ -11,7 +11,7 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-12-09T19:06:43+08:00"
+    "updatedAt": "2026-12-09T19:20:47+08:00"
   },
   "drive": {
     "rootFolderId": "1H0i5avPzvEcv7XsEic6-7kNs5FrOsoGo",
@@ -1838,12 +1838,12 @@
       "SQ01-SH01": {
         "status": "review",
         "version": "Lookdev_v001",
-        "note": "Environment still · F0157. Stage video is the earlier Light_v017 test.",
-        "updatedAt": "2026-12-09T19:06:43+08:00",
+        "note": "Environment still · F0157.",
+        "updatedAt": "2026-12-09T19:20:47+08:00",
         "thumbnail": "./thumbnails/lookdev/SQ01-SH01_Lookdev_v001.webp",
-        "video": {
+        "referenceVideo": {
           "fileId": "1svHRCnoMICaNjMi_ewYASLTxu5Fqouct",
-          "name": "SQ01_SH01.mp4",
+          "name": "Light_v017",
           "mimeType": "video/mp4",
           "durationSec": 3.04,
           "updatedAt": "2026-12-01T06:26:14+00:00"

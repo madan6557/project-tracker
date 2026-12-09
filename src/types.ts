@@ -74,6 +74,7 @@ export interface ProgressEntry {
   thumbnail?: string;
   thumbDriveId?: string;
   video?: DriveVideoRef;
+  referenceVideo?: DriveVideoRef;
   updatedAt?: string;
 }
 

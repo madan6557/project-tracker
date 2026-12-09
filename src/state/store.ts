@@ -654,6 +654,7 @@ class TrackerStore {
       if (!this.doc.progress[sid]) this.doc.progress[sid] = {};
       for (const [shotKey, video] of Object.entries(shMap)) {
         const prev = this.doc.progress[sid][shotKey] ?? { status: 'todo' };
+        if (video.fileId === prev.referenceVideo?.fileId) continue;
         this.doc.progress[sid][shotKey] = { ...prev, video, updatedAt: new Date().toISOString() };
       }
     }

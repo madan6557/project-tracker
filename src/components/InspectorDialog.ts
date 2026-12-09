@@ -1,4 +1,4 @@
-import { extractDriveId } from '../services/googleDrive';
+import { extractDriveId, getDriveOpenUrl } from '../services/googleDrive';
 import { STATUS_GLYPHS, STATUS_LABELS, STATUS_ORDER, store } from '../state/store';
 import type { ProgressStatus, SequenceDefinition, ShotDefinition } from '../types';
 import { escapeHtml, wireModalDialog } from '../utils/dialogHelpers';
@@ -587,10 +587,11 @@ export class InspectorDialog {
                  <button type="button" class="btn btn-primary" id="save-shot-edit">Save Changes</button>
                </div>
              </div>`
-          : entry.version || entry.note || adminUnlocked
+          : entry.version || entry.note || entry.referenceVideo || adminUnlocked
             ? `<div class="sync-card">
                  ${entry.version ? `<p><strong>Version:</strong> ${escapeHtml(entry.version)}</p>` : ''}
                  ${entry.note ? `<p><strong>Note:</strong> ${escapeHtml(entry.note)}</p>` : ''}
+                 ${entry.referenceVideo ? `<a class="btn btn-chip" href="${escapeHtml(getDriveOpenUrl(entry.referenceVideo.fileId))}" target="_blank" rel="noopener noreferrer">Reference · ${escapeHtml(entry.referenceVideo.name || 'Video')} ↗</a>` : ''}
                  ${adminUnlocked ? `<div><button type="button" class="btn btn-toggle" id="enable-edit-from-modal">Edit Shot</button></div>` : ''}
                </div>`
             : ''
