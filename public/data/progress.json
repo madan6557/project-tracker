@@ -11,7 +11,7 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-12-09T19:20:47+08:00"
+    "updatedAt": "2026-12-12T02:18:23+08:00"
   },
   "drive": {
     "rootFolderId": "1H0i5avPzvEcv7XsEic6-7kNs5FrOsoGo",
@@ -1872,38 +1872,38 @@
       },
       "SQ02-SH01": {
         "status": "review",
-        "version": "Lookdev_v001",
+        "version": "Lookdev_v002",
         "note": "Environment still · F1041.",
-        "thumbnail": "./thumbnails/lookdev/SQ02-SH01_Lookdev_v001.webp",
-        "updatedAt": "2026-12-09T19:06:43+08:00"
+        "thumbnail": "./thumbnails/lookdev/SQ02-SH01_Lookdev_v002.webp",
+        "updatedAt": "2026-12-12T02:18:23+08:00"
       },
       "SQ02-SH02": {
         "status": "review",
-        "version": "Lookdev_v001",
+        "version": "Lookdev_v002",
         "note": "Environment still · F1264.",
-        "thumbnail": "./thumbnails/lookdev/SQ02-SH02_Lookdev_v001.webp",
-        "updatedAt": "2026-12-09T19:06:43+08:00"
+        "thumbnail": "./thumbnails/lookdev/SQ02-SH02_Lookdev_v002.webp",
+        "updatedAt": "2026-12-12T02:18:23+08:00"
       },
       "SQ02-SH03": {
         "status": "review",
-        "version": "Lookdev_v001",
+        "version": "Lookdev_v002",
         "note": "Environment still · F1490.",
-        "thumbnail": "./thumbnails/lookdev/SQ02-SH03_Lookdev_v001.webp",
-        "updatedAt": "2026-12-09T19:06:43+08:00"
+        "thumbnail": "./thumbnails/lookdev/SQ02-SH03_Lookdev_v002.webp",
+        "updatedAt": "2026-12-12T02:18:23+08:00"
       },
       "SQ03-SH01": {
         "status": "review",
-        "version": "Lookdev_v001",
+        "version": "Lookdev_v002",
         "note": "Environment still · F1851.",
-        "thumbnail": "./thumbnails/lookdev/SQ03-SH01_Lookdev_v001.webp",
-        "updatedAt": "2026-12-09T19:06:43+08:00"
+        "thumbnail": "./thumbnails/lookdev/SQ03-SH01_Lookdev_v002.webp",
+        "updatedAt": "2026-12-12T02:18:23+08:00"
       },
       "SQ03-SH02": {
         "status": "review",
-        "version": "Lookdev_v001",
+        "version": "Lookdev_v002",
         "note": "Environment still · F2020.",
-        "thumbnail": "./thumbnails/lookdev/SQ03-SH02_Lookdev_v001.webp",
-        "updatedAt": "2026-12-09T19:06:43+08:00"
+        "thumbnail": "./thumbnails/lookdev/SQ03-SH02_Lookdev_v002.webp",
+        "updatedAt": "2026-12-12T02:18:23+08:00"
       },
       "SQ03-SH03": {
         "status": "review",
