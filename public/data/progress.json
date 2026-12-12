@@ -11,7 +11,7 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-12-12T19:20:16+08:00"
+    "updatedAt": "2026-12-13T00:10:14+08:00"
   },
   "drive": {
     "rootFolderId": "1H0i5avPzvEcv7XsEic6-7kNs5FrOsoGo",
@@ -1471,20 +1471,32 @@
         }
       },
       "SQ06-SH01": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:11+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ06-SH01_v001.webp",
+        "note": "SH01–SH04 share TWINkle_SQ06_SH01_Range_v001.blend."
       },
       "SQ06-SH02": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:11+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ06-SH02_v001.webp",
+        "note": "SH01–SH04 share TWINkle_SQ06_SH01_Range_v001.blend."
       },
       "SQ06-SH03": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:11+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ06-SH03_v001.webp",
+        "note": "SH01–SH04 share TWINkle_SQ06_SH01_Range_v001.blend."
       },
       "SQ06-SH04": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:11+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ06-SH04_v001.webp",
+        "note": "SH01–SH04 share TWINkle_SQ06_SH01_Range_v001.blend."
       },
       "SQ07-SH01": {
         "status": "review",
@@ -1721,108 +1733,186 @@
         }
       },
       "SQ09-SH01": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:12+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ09-SH01_v001.webp",
+        "note": "SH01–SH04 share TWINkle_SQ09_SH01_Range_v001.blend."
       },
       "SQ09-SH02": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:12+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ09-SH02_v001.webp",
+        "note": "SH01–SH04 share TWINkle_SQ09_SH01_Range_v001.blend."
       },
       "SQ09-SH03": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:12+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ09-SH03_v001.webp",
+        "note": "SH01–SH04 share TWINkle_SQ09_SH01_Range_v001.blend."
       },
       "SQ09-SH04": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ09-SH04_v001.webp",
+        "note": "SH01–SH04 share TWINkle_SQ09_SH01_Range_v001.blend."
       },
       "SQ10-SH01": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ10-SH01_v001.webp",
+        "note": "SH01–SH05 share TWINkle_SQ10_SH01_Range_v001.blend."
       },
       "SQ10-SH02": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ10-SH02_v001.webp",
+        "note": "SH01–SH05 share TWINkle_SQ10_SH01_Range_v001.blend."
       },
       "SQ10-SH03": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ10-SH03_v001.webp",
+        "note": "SH01–SH05 share TWINkle_SQ10_SH01_Range_v001.blend."
       },
       "SQ10-SH04": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ10-SH04_v001.webp",
+        "note": "SH01–SH05 share TWINkle_SQ10_SH01_Range_v001.blend."
       },
       "SQ10-SH05": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ10-SH05_v001.webp",
+        "note": "SH01–SH05 share TWINkle_SQ10_SH01_Range_v001.blend."
       },
       "SQ11-SH01": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ11-SH01_v001.webp",
+        "note": "SH01–SH04 share TWINkle_SQ11_SH01_Range_v001.blend."
       },
       "SQ11-SH02": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ11-SH02_v001.webp",
+        "note": "SH01–SH04 share TWINkle_SQ11_SH01_Range_v001.blend."
       },
       "SQ11-SH03": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ11-SH03_v001.webp",
+        "note": "SH01–SH04 share TWINkle_SQ11_SH01_Range_v001.blend."
       },
       "SQ11-SH04": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ11-SH04_v001.webp",
+        "note": "SH01–SH04 share TWINkle_SQ11_SH01_Range_v001.blend."
       },
       "SQ12-SH01": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ12-SH01_v001.webp",
+        "note": "SH01–SH05 share TWINkle_SQ12_SH01_Range_v001.blend."
       },
       "SQ12-SH02": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ12-SH02_v001.webp",
+        "note": "SH01–SH05 share TWINkle_SQ12_SH01_Range_v001.blend."
       },
       "SQ12-SH03": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ12-SH03_v001.webp",
+        "note": "SH01–SH05 share TWINkle_SQ12_SH01_Range_v001.blend."
       },
       "SQ12-SH04": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:13+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ12-SH04_v001.webp",
+        "note": "SH01–SH05 share TWINkle_SQ12_SH01_Range_v001.blend."
       },
       "SQ12-SH05": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:14+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ12-SH05_v001.webp",
+        "note": "SH01–SH05 share TWINkle_SQ12_SH01_Range_v001.blend."
       },
       "SQ13-SH01": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:14+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ13-SH01_v001.webp",
+        "note": "SH01–SH06 share TWINkle_SQ13_SH01_Range_v001.blend."
       },
       "SQ13-SH02": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:14+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ13-SH02_v001.webp",
+        "note": "SH01–SH06 share TWINkle_SQ13_SH01_Range_v001.blend."
       },
       "SQ13-SH03": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:14+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ13-SH03_v001.webp",
+        "note": "SH01–SH06 share TWINkle_SQ13_SH01_Range_v001.blend."
       },
       "SQ13-SH04": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:14+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ13-SH04_v001.webp",
+        "note": "SH01–SH06 share TWINkle_SQ13_SH01_Range_v001.blend."
       },
       "SQ13-SH05": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:14+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ13-SH05_v001.webp",
+        "note": "SH01–SH06 share TWINkle_SQ13_SH01_Range_v001.blend."
       },
       "SQ13-SH06": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:14+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ13-SH06_v001.webp",
+        "note": "SH01–SH06 share TWINkle_SQ13_SH01_Range_v001.blend."
       },
       "SQ14-SH01": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:14+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ14-SH01_v001.webp",
+        "note": "SH01–SH02 share TWINkle_SQ14_SH01_Range_v001.blend."
       },
       "SQ14-SH02": {
-        "status": "todo",
-        "version": "v001"
+        "status": "review",
+        "version": "v001",
+        "updatedAt": "2026-12-13T00:10:14+08:00",
+        "thumbnail": "./thumbnails/viewport/SQ14-SH02_v001.webp",
+        "note": "SH01–SH02 share TWINkle_SQ14_SH01_Range_v001.blend."
       }
     },
     "animation": {
