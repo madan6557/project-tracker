@@ -11,7 +11,7 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-12-12T02:18:23+08:00"
+    "updatedAt": "2026-12-12T13:17:33+08:00"
   },
   "drive": {
     "rootFolderId": "1H0i5avPzvEcv7XsEic6-7kNs5FrOsoGo",
@@ -303,7 +303,7 @@
           "summary": "Sola wakes. The Cosmic Tangle pulls straight and erupts into an infinity-shaped burst.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH01.webp",
           "stages": {
-            "blocking": "finalizing"
+            "blocking": "done"
           }
         },
         {
@@ -319,7 +319,7 @@
           "summary": "Front medium on Sola as rings pass through the straight tunnel.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH02.webp",
           "stages": {
-            "blocking": "finalizing"
+            "blocking": "done"
           }
         },
         {
@@ -335,7 +335,7 @@
           "summary": "Sola’s POV. A shield forms around Sora as they approach the Cosmic Cloud.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH03.webp",
           "stages": {
-            "blocking": "finalizing"
+            "blocking": "done"
           }
         },
         {
@@ -351,7 +351,7 @@
           "summary": "Sola covers their face as they enter the cloud. Lightning and debris pass through frame.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH04.webp",
           "stages": {
-            "blocking": "finalizing"
+            "blocking": "done"
           }
         },
         {
@@ -367,7 +367,7 @@
           "summary": "Sora disappears in the cloud, then enters a warp in another tunnel branch. Sola turns forward.",
           "refThumbnail": "./thumbnails/animatic/SQ04-SH05.webp",
           "stages": {
-            "blocking": "finalizing"
+            "blocking": "done"
           }
         }
       ]
@@ -1358,10 +1358,10 @@
         }
       },
       "SQ04-SH01": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v006",
         "note": "Awakening, Cosmic Tangle, explosion, and tunnel transition.",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-12T13:17:33+08:00",
         "video": {
           "fileId": "1E8fFmxctkk_VRgDtspEoGPF-VIewaogq",
           "name": "SQ04_SH01.mp4",
@@ -1371,10 +1371,10 @@
         }
       },
       "SQ04-SH02": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v006",
         "note": "Straight Tunnel resets to its SH01 start.",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-12T13:17:33+08:00",
         "video": {
           "fileId": "1SAz453GGOK3yApm9FiYGoRt4BsgMA5ha",
           "name": "SQ04_SH02.mp4",
@@ -1384,10 +1384,10 @@
         }
       },
       "SQ04-SH03": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v006",
         "note": "Sola POV. Dedicated cloud path for SH03.",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-12T13:17:33+08:00",
         "video": {
           "fileId": "11xE-ujVdewXh8mZDGgBirEdpkuX9ZeMD",
           "name": "SQ04_SH03.mp4",
@@ -1397,10 +1397,10 @@
         }
       },
       "SQ04-SH04": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v006",
         "note": "Sola menahan benturan di Cosmic Cloud. Blocking selesai pada frame 2871–2970.",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-12T13:17:33+08:00",
         "video": {
           "fileId": "1MsmW7VmYyQyPekH1P-KS0M2RxE6wj-QD",
           "name": "SQ04_SH04.mp4",
@@ -1410,10 +1410,10 @@
         }
       },
       "SQ04-SH05": {
-        "status": "finalizing",
+        "status": "done",
         "version": "v006",
         "note": "Sola melihat Sora masuk warp di cabang tunnel, lalu melewati transition ring. Blocking selesai pada frame 2971–3270.",
-        "updatedAt": "2026-12-01T06:26:14+00:00",
+        "updatedAt": "2026-12-12T13:17:33+08:00",
         "video": {
           "fileId": "1Wpyb7O5c_6M5v07FAiAAZe3Qu_v2-4J-",
           "name": "SQ04_SH05.mp4",
