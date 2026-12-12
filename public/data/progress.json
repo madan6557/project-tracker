@@ -11,7 +11,7 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-12-12T13:17:33+08:00"
+    "updatedAt": "2026-12-12T13:18:55+08:00"
   },
   "drive": {
     "rootFolderId": "1H0i5avPzvEcv7XsEic6-7kNs5FrOsoGo",
@@ -391,7 +391,10 @@
           "timeRange": "00:54.5 – 00:57.5",
           "durationSec": 3.0,
           "summary": "A warped opening gives way to regular tunnel rings and rising debris.",
-          "refThumbnail": "./thumbnails/animatic/SQ05-SH01.webp"
+          "refThumbnail": "./thumbnails/animatic/SQ05-SH01.webp",
+          "stages": {
+            "blocking": "done"
+          }
         },
         {
           "id": "SQ05-SH02",
@@ -404,7 +407,10 @@
           "timeRange": "00:57.5 – 00:58.8",
           "durationSec": 1.3,
           "summary": "Medium on Sola looking up as fragments streak past.",
-          "refThumbnail": "./thumbnails/animatic/SQ05-SH02.webp"
+          "refThumbnail": "./thumbnails/animatic/SQ05-SH02.webp",
+          "stages": {
+            "blocking": "done"
+          }
         },
         {
           "id": "SQ05-SH03",
@@ -417,7 +423,10 @@
           "timeRange": "00:58.8 – 01:00.2",
           "durationSec": 1.3,
           "summary": "Rear three-quarter on Sola. Rings approach one at a time as debris passes.",
-          "refThumbnail": "./thumbnails/animatic/SQ05-SH03.webp"
+          "refThumbnail": "./thumbnails/animatic/SQ05-SH03.webp",
+          "stages": {
+            "blocking": "done"
+          }
         }
       ]
     },
@@ -1423,10 +1432,10 @@
         }
       },
       "SQ05-SH01": {
-        "status": "review",
+        "status": "done",
         "version": "v001",
         "note": "SH01–SH03 share TWINkle_SQ05_SH01_Range_v001.blend.",
-        "updatedAt": "2026-12-02T12:59:10+08:00",
+        "updatedAt": "2026-12-12T13:18:55+08:00",
         "video": {
           "fileId": "1Q5B94bjNYc4ypx_o-QKgfui1szibDKFc",
           "name": "SH01_Wire.mp4",
@@ -1436,10 +1445,10 @@
         }
       },
       "SQ05-SH02": {
-        "status": "review",
+        "status": "done",
         "version": "v001",
         "note": "SH01–SH03 share TWINkle_SQ05_SH01_Range_v001.blend.",
-        "updatedAt": "2026-12-02T20:27:57+08:00",
+        "updatedAt": "2026-12-12T13:18:55+08:00",
         "video": {
           "fileId": "1Ln7RVA8CEyU5NLCXmfWRGC-tnr4H38R5",
           "name": "SH02_Wire.mp4",
@@ -1449,10 +1458,10 @@
         }
       },
       "SQ05-SH03": {
-        "status": "review",
+        "status": "done",
         "version": "v001",
         "note": "SH01–SH03 share TWINkle_SQ05_SH01_Range_v001.blend.",
-        "updatedAt": "2026-12-03T11:28:01+08:00",
+        "updatedAt": "2026-12-12T13:18:55+08:00",
         "video": {
           "fileId": "1AbB7v6LXlcSvepNHhonCu3ESTi6CSAYj",
           "name": "SH03_Wire.mp4",
