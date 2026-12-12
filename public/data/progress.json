@@ -11,7 +11,7 @@
     "totalFrames": 10790,
     "totalDurationSec": 179.8,
     "sourceShotPlan": "TWINkle_Shot_Plan_v004.docx",
-    "updatedAt": "2026-12-12T13:18:55+08:00"
+    "updatedAt": "2026-12-12T13:36:05+08:00"
   },
   "drive": {
     "rootFolderId": "1H0i5avPzvEcv7XsEic6-7kNs5FrOsoGo",
@@ -1920,6 +1920,62 @@
         "note": "Environment still · F2165.",
         "thumbnail": "./thumbnails/lookdev/SQ03-SH03_Lookdev_v001.webp",
         "updatedAt": "2026-12-09T19:06:43+08:00"
+      },
+      "SQ04-SH01": {
+        "status": "review",
+        "version": "Lookdev_v001",
+        "note": "Environment still · F2453.",
+        "thumbnail": "./thumbnails/lookdev/SQ04-SH01_Lookdev_v001.webp",
+        "updatedAt": "2026-12-12T13:36:05+08:00"
+      },
+      "SQ04-SH02": {
+        "status": "review",
+        "version": "Lookdev_v001",
+        "note": "Environment still · F2738.",
+        "thumbnail": "./thumbnails/lookdev/SQ04-SH02_Lookdev_v001.webp",
+        "updatedAt": "2026-12-12T13:36:05+08:00"
+      },
+      "SQ04-SH03": {
+        "status": "review",
+        "version": "Lookdev_v001",
+        "note": "Environment still · F2829.",
+        "thumbnail": "./thumbnails/lookdev/SQ04-SH03_Lookdev_v001.webp",
+        "updatedAt": "2026-12-12T13:36:05+08:00"
+      },
+      "SQ04-SH04": {
+        "status": "review",
+        "version": "Lookdev_v001",
+        "note": "Environment still · F2926.",
+        "thumbnail": "./thumbnails/lookdev/SQ04-SH04_Lookdev_v001.webp",
+        "updatedAt": "2026-12-12T13:36:05+08:00"
+      },
+      "SQ04-SH05": {
+        "status": "review",
+        "version": "Lookdev_v001",
+        "note": "Environment still · F3172.",
+        "thumbnail": "./thumbnails/lookdev/SQ04-SH05_Lookdev_v001.webp",
+        "updatedAt": "2026-12-12T13:36:05+08:00"
+      },
+      "SQ05-SH01": {
+        "status": "review",
+        "version": "Lookdev_v001",
+        "note": "Environment still · F3370.",
+        "thumbnail": "./thumbnails/lookdev/SQ05-SH01_Lookdev_v001.webp",
+        "updatedAt": "2026-12-12T13:36:05+08:00"
+      },
+      "SQ05-SH02": {
+        "status": "review",
+        "version": "Lookdev_v001",
+        "note": "Environment still · F3490.",
+        "thumbnail": "./thumbnails/lookdev/SQ05-SH02_Lookdev_v001.webp",
+        "updatedAt": "2026-12-12T13:36:05+08:00"
+      },
+      "SQ05-SH03": {
+        "status": "review",
+        "version": "Lookdev_v001",
+        "note": "Environment still · F3564.",
+        "thumbnail": "./thumbnails/lookdev/SQ05-SH03_Lookdev_v001.webp",
+        "updatedAt": "2026-12-12T13:36:05+08:00"
       }
     },
     "vfx": {},
